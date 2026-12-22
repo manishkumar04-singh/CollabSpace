@@ -420,10 +420,10 @@ const transporter = nodemailer.createTransport({
 
 
 
-
+app.set("trust proxy", 1);
 const db=require("./routes/db.js")
 
-const PORT=3000;
+const PORT=process.env.PORT || 3000;;
 
 const {Auth}=require("./middleware/auth.js");
 const checkObjectId = require("./middleware/checkObjectId.js");
@@ -484,7 +484,7 @@ const sessionMiddleware = session({
     cookie: {
         httpOnly: true,
         sameSite: 'lax',
-        secure: false,
+        secure: process.env.NODE_ENV === "production",
         maxAge: 24 * 60 * 60 * 1000
     }
 });
@@ -2640,8 +2640,8 @@ async function startServer() {
         console.log("Socket.IO Redis clients connected");
         io.adapter(createAdapter(pubClient, subClient));
 
-        server.listen(PORT, () => {
-            console.log(`CollabSpace running at http://localhost:${PORT}`);
+        server.listen(PORT, "0.0.0.0",() => {
+            console.log(`CollabSpace Server running on port:${PORT}`);
         });
 
     } catch (err) {
