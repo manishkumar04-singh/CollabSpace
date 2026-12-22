@@ -2620,6 +2620,10 @@ app.post("/settings/sessions/revoke-others",Auth,async (req,res)=>{
     }
 })
 
+app.get("/",Auth,(req,res)=>{
+    return res.redirect("/login");
+})
+
 app.use((req, res, next) => {
     res.status(404).render("errors/404");
 });
