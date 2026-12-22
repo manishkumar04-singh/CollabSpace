@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Sessions | CollabSpace</title>
+
+    <link rel="stylesheet" href="/css/manage-sessions.css">
+</head>
+<body>
+
+    <div class="sessions-page">
+
+        <!-- Header -->
+        <header class="sessions-header">
+            <a href="/settings" class="back-link">
+                <span>&larr;</span> Back to Settings
+            </a>
+
+            <div class="sessions-heading">
+                <div class="heading-icon">🛡️</div>
+
+                <div>
+                    <h1>Manage Sessions</h1>
+                    <p>Manage the devices where your account is currently signed in.</p>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- Main Content -->
+        <main class="sessions-container">
+
+            <!-- Session Summary -->
+            <section class="sessions-summary">
+                <div>
+                    <h2>Active Sessions</h2>
+                    <p>Review and manage your active login sessions.</p>
+                </div>
+
+                <div class="session-count">
+                    <span class="count-dot"></span>
+                    <%= sessions.length %>
+                    <%= sessions.length === 1 ? "Active Session" : "Active Sessions" %>
+                </div>
+            </section>
+
+            <% if (revokeError || revokeSuccess) { %>
+                <div class="session-alert <%= revokeError ? 'error' : 'success' %>" id="sessionAlert">
+            
+                    <span class="alert-icon">
+                        <% if (revokeError) { %>
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <% } else { %>
+                                <i class="fa-solid fa-circle-check"></i>
+                                <% } %>
+                    </span>
+            
+                    <p>
+                        <%= revokeError || revokeSuccess %>
+                    </p>
+            
+                    <button type="button" class="alert-close" onclick="document.getElementById('sessionAlert').remove()">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+            
+                </div>
+                <% } %>
+
+
+            <!-- Session Cards -->
+            <section class="sessions-list">
+
+                <% if (sessions.length > 0) { %>
+
+                    <% sessions.forEach(session => { %>
+
+                        <article class="session-card">
+
+                            <div class="session-card-top">
+
+                                <div class="device-icon">
+                                    <% if (session.device && session.device.type === "Mobile") { %>
+                                        📱
+                                    <% } else if (session.device && session.device.type === "Tablet") { %>
+                                        📟
+                                    <% } else { %>
+                                        💻
+                                    <% } %>
+                                </div>
+
+                                <div class="device-info">
+                                    <h3>
+                                        <%= session.device && session.device.browser
+                                            ? session.device.browser
+                                            : "Unknown Browser" %>
+                                    </h3>
+
+                                    <p>
+                                        <%= session.device && session.device.os
+                                            ? session.device.os
+                                            : "Unknown Operating System" %>
+                                        ·
+                                        <%= session.device && session.device.type
+                                            ? session.device.type
+                                            : "Unknown Device" %>
+                                    </p>
+                                </div>
+
+                                <% if (session.isCurrent) { %>
+                                    <span class="current-badge">This Device</span>
+                                <% } else { %>
+                                    <span class="active-badge">Active</span>
+                                <% } %>
+
+                            </div>
+
+
+                            <div class="session-details">
+
+                                <div class="detail-item">
+                                    <span class="detail-label">IP Address</span>
+                                    <span class="detail-value">
+                                        <%= session.ipAddress || "Unavailable" %>
+                                    </span>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span class="detail-label">Login Date</span>
+                                    <span class="detail-value">
+                                        <%= new Date(session.createdAt).toLocaleString("en-IN") %>
+                                    </span>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span class="detail-label">Last Active</span>
+                                    <span class="detail-value">
+                                        <%= new Date(session.lastActiveAt).toLocaleString("en-IN") %>
+                                    </span>
+                                </div>
+
+                            </div>
+
+
+                            <% if (!session.isCurrent) { %>
+
+                                <div class="session-card-footer">
+
+                                    <form action="/settings/sessions/<%= session._id %>/revoke"
+                                          method="POST">
+
+                                        <input type="hidden"
+                                               name="_csrf"
+                                               value="<%= csrfToken %>">
+
+                                        <button type="submit" class="revoke-btn">
+                                            Revoke Session
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            <% } %>
+
+                        </article>
+
+                    <% }); %>
+
+                <% } else { %>
+
+                    <div class="empty-sessions">
+                        <div class="empty-icon">💻</div>
+                        <h3>No Active Sessions Found</h3>
+                        <p>Your active login sessions will appear here.</p>
+                    </div>
+
+                <% } %>
+
+            </section>
+
+
+            <!-- Logout Other Sessions -->
+            <% if (sessions.some(session => !session.isCurrent)) { %>
+
+                <section class="logout-others-section">
+
+                    <div class="logout-info">
+                        <h3>Log out of all other devices</h3>
+                        <p>
+                            This will terminate all other login sessions.
+                            Your current device will remain signed in.
+                        </p>
+                    </div>
+
+                    <button type="button" class="logout-others-btn" onclick="openLogoutModel()">
+                        Log Out Other Sessions
+                    </button>
+
+                </section>
+
+            <% } %>
+
+        </main>
+
+    </div>
+
+
+<!-- Logout Other Sessions Confirmation Modal -->
+
+    <div class="logout-modal-overlay" id="logoutSessionsModal">
+    
+        <div class="logout-modal">
+    
+            <!-- Modal Header -->
+            <div class="logout-modal-header">
+                <div class="logout-modal-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+    
+                <button type="button" class="logout-modal-close" id="closeLogoutModal" onclic="closeLogoutModel()">
+                    &times;
+                </button>
+            </div>
+    
+            <!-- Modal Content -->
+            <div class="logout-modal-body">
+    
+                <h2>Log Out Other Sessions?</h2>
+    
+                <p>
+                    Are you sure you want to log out of all other devices
+                    where your CollabSpace account is currently signed in?
+                </p>
+    
+                <div class="logout-warning">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>
+                        All other devices will be signed out immediately.
+                        Your current device will remain logged in.
+                    </span>
+                </div>
+    
+            </div>
+    
+            <!-- Modal Footer -->
+            <div class="logout-modal-footer">
+    
+                <button type="button" class="cancel-logout-btn" id="cancelLogoutModal" onclick="closeLogoutModel()">
+                    Cancel
+                </button>
+    
+                <form action="/settings/sessions/revoke-others" method="POST">
+    
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    
+                    <button type="submit" class="confirm-logout-btn">
+                        Yes, Log Out
+                    </button>
+    
+                </form>
+    
+            </div>
+    
+        </div>
+    
+    </div>
+
+
+<script>
+    const logoutSessionsModal=document.getElementById("logoutSessionsModal")
+
+    function openLogoutModel() {
+        logoutSessionsModal.classList.add("active");
+    }
+    function closeLogoutModel() {
+        logoutSessionsModal.classList.remove("active");
+    }
+</script>
+
+</body>
+</html>

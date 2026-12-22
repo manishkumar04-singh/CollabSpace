@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overview | CollabSpace</title>
+
+    <link rel="stylesheet" href="/css/sidebar.css">
+    <link rel="stylesheet" href="/css/overview.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <%- include("partials/sidebar",{currentPath:'/overview'}) %>
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="overview-header">
+
+            <div class="welcome-text">
+                <p class="header-subtitle">YOUR WORKSPACE</p>
+
+                <h1>
+                    Welcome back, <%= user.name %>!
+                    <span class="wave">👋</span>
+                </h1>
+
+                <p class="welcome-description">
+                    Here's what's happening across your workspaces today.
+                </p>
+            </div>
+
+            <div class="header-date">
+                <i class="fa-regular fa-calendar"></i>
+                <span><%= new Date().toLocaleDateString("en-IN", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                }) %></span>
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="overview-stats">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-folder"></i>
+                    </div>
+                    <span class="stat-label">Workspaces</span>
+                </div>
+
+                <h2><%= stats.workspaceCount %></h2>
+                <p>Workspaces you're part of</p>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <span class="stat-label">Projects</span>
+                </div>
+
+                <h2><%= stats.projectCount %></h2>
+                <p>Projects across workspaces</p>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <span class="stat-label">My Tasks</span>
+                </div>
+
+                <h2><%= stats.myTaskCount %></h2>
+                <p>Tasks assigned to you</p>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <span class="stat-label">Pending Tasks</span>
+                </div>
+
+                <h2><%= stats.pendingTaskCount %></h2>
+                <p>Tasks yet to be completed</p>
+            </div>
+
+        </section>
+
+
+        <!-- MAIN DASHBOARD GRID -->
+        <section class="overview-grid">
+
+            <!-- MY TASKS -->
+            <div class="overview-panel tasks-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p>Tasks assigned to you</p>
+                    </div>
+
+                    <a href="/my-tasks" class="view-all">
+                        View all <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+
+                <div class="task-list">
+
+                    <% if (myTasks.length > 0) { %>
+
+                        <% myTasks.forEach(task => { %>
+
+                            <div class="task-item">
+
+                                <div class="task-info">
+
+                                    <h3><%= task.title %></h3>
+
+                                    <p>
+                                        <i class="fa-regular fa-folder"></i>
+                                        <%= task.projectName %>
+                                    </p>
+
+                                </div>
+
+                                <span class="task-status
+                                    <%= task.status === 'Completed' ? 'completed' :
+                                        task.status === 'In-Progress' ? 'in-progress' : 'todo' %>">
+
+                                    <%= task.Status %>
+
+                                </span>
+
+                            </div>
+
+                        <% }) %>
+
+                    <% } else { %>
+
+                        <div class="empty-state">
+                            <div class="empty-icon">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                            </div>
+
+                            <h3>You're all caught up!</h3>
+                            <p>No tasks have been assigned to you yet.</p>
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT WORKSPACES -->
+            <div class="overview-panel workspaces-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Recent Workspaces</h2>
+                        <p>Jump back into your work</p>
+                    </div>
+
+                    <a href="/workspaces" class="view-all">
+                        View all <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+
+                <div class="workspace-list">
+
+                    <% if (recentWorkspaces.length > 0) { %>
+
+                        <% recentWorkspaces.forEach(workspace => { %>
+
+                            <a href="/workspace/<%= workspace._id %>"
+                                class="workspace-item">
+
+                                <div class="workspace-avatar">
+                                    <%= workspace.name.charAt(0).toUpperCase() %>
+                                </div>
+
+                                <div class="workspace-info">
+                                    <h3><%= workspace.name %></h3>
+                                    <p>
+                                        <%= workspace.projectCount %> projects
+                                    </p>
+                                </div>
+
+                                <i class="fa-solid fa-chevron-right workspace-arrow"></i>
+
+                            </a>
+
+                        <% }) %>
+
+                    <% } else { %>
+
+                        <div class="empty-state">
+                            <div class="empty-icon">
+                                <i class="fa-solid fa-folder-open"></i>
+                            </div>
+
+                            <h3>No workspaces yet</h3>
+                            <p>Create or join a workspace to get started.</p>
+
+                            <a href="/workspaces" class="empty-action">
+                                Explore Workspaces
+                            </a>
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECENT ACTIVITY -->
+            <div class="overview-panel activity-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Recent Activity</h2>
+                        <p>What's happening across your workspaces</p>
+                    </div>
+                </div>
+
+
+                <div class="activity-list">
+
+                    <% if (recentActivities.length > 0) { %>
+
+                        <% recentActivities.forEach(activity => { %>
+
+                            <div class="activity-item">
+
+                                <div class="activity-marker">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+
+                                <div class="activity-info">
+                                    <p><%= activity.action %></p>
+
+                                    <span>
+                                        <%= activity.workspaceName %>
+                                        <span class="activity-separator">·</span>
+                                        <%= new Date(activity.createdAt).toLocaleString("en-IN") %>
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        <% }) %>
+
+                    <% } else { %>
+
+                        <div class="empty-state">
+                            <div class="empty-icon">
+                                <i class="fa-solid fa-bell"></i>
+                            </div>
+
+                            <h3>No recent activity</h3>
+                            <p>Your workspace activities will appear here.</p>
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTION -->
+            <div class="quick-action-panel">
+
+                <div class="quick-action-content">
+
+                    <div class="quick-action-icon">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+
+                    <h2>Ready to get things done?</h2>
+
+                    <p>
+                        Create a workspace, collaborate with your team
+                        and keep your projects moving forward.
+                    </p>
+
+                    <a href="/workspaces" class="quick-action-btn">
+                        Explore Workspaces
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+                <div class="quick-decoration decoration-one"></div>
+                <div class="quick-decoration decoration-two"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="/js/sidebar.js"></script>
+
+</body>
+</html>

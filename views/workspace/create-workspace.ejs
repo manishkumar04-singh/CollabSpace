@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Workspace | CollabSpace</title>
+
+    <link rel="stylesheet" href="/css/create-workspace.css">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+
+            <div>
+
+                <a href="/overview" class="brand">
+
+                    <div class="brand-icon">C</div>
+
+                    <span>CollabSpace</span>
+
+                </a>
+
+
+                <nav class="sidebar-nav">
+
+                    <a href="/overview" class="nav-item">
+
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/>
+                            </svg>
+                        </span>
+
+                        <span>Overview</span>
+
+                    </a>
+
+
+                    <a href="/workspaces" class="nav-item active">
+
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 5a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/>
+                            </svg>
+                        </span>
+
+                        <span>Workspaces</span>
+
+                    </a>
+
+
+                    <a href="/my-tasks" class="nav-item">
+
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
+                            </svg>
+                        </span>
+
+                        <span>My Task</span>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="help-card">
+
+                    <div class="help-icon">?</div>
+
+                    <div>
+                        <strong>Need help?</strong>
+                        <span>Create a space for your team and projects.</span>
+                    </div>
+
+                </div>
+
+
+                <a href="/logout" class="nav-item logout-item">
+
+                    <span class="nav-icon">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5v-2H5V6h5V4Zm7 3 5 5-5 5v-3h-5v-4h5V7Z"/>
+                        </svg>
+
+                    </span>
+
+                    <span>Logout</span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================= MAIN ================= -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <a href="/workspaces" class="back-link">
+
+                    <span class="back-arrow">←</span>
+
+                    <span>Back to workspaces</span>
+
+                </a>
+
+
+                <div class="topbar-right">
+
+                    <div class="avatar">
+
+                        <%= typeof user !== "undefined" && user.name
+                            ? user.name.charAt(0).toUpperCase()
+                            : "U" %>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ================= PAGE ================= -->
+
+            <div class="page-wrapper">
+
+
+                <!-- PAGE INTRO -->
+
+                <section class="page-intro">
+
+                    <div class="intro-badge">
+
+                        <span class="badge-dot"></span>
+
+                        NEW WORKSPACE
+
+                    </div>
+
+
+                    <h1>
+                        Create a space for
+                        <span>great work.</span>
+                    </h1>
+
+
+                    <p>
+                        Bring your team, projects, tasks and conversations
+                        together in one focused workspace.
+                    </p>
+
+                </section>
+
+
+                <!-- ================= CONTENT ================= -->
+
+                <section class="create-layout">
+
+
+                    <!-- FORM CARD -->
+
+                    <div class="form-card">
+
+                        <div class="card-heading">
+
+                            <div class="heading-icon">
+
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M4 5a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/>
+                                </svg>
+
+                            </div>
+
+
+                            <div>
+
+                                <h2>Workspace details</h2>
+
+                                <p>
+                                    Give your workspace a clear name and description.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SERVER ERROR -->
+
+                        <% if (typeof error !== "undefined" && error) { %>
+
+                            <div class="form-message error">
+
+                                <span class="message-icon">!</span>
+
+                                <span><%= error %></span>
+
+                            </div>
+
+                        <% } %>
+
+
+                        <!-- FORM -->
+
+                        <form
+                            action="/workspace/create"
+                            method="POST"
+                            class="workspace-form"
+                        >
+
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+
+                            <!-- WORKSPACE NAME -->
+
+                            <div class="form-group">
+
+                                <div class="label-row">
+
+                                    <label for="name">
+                                        Workspace name
+                                    </label>
+
+                                    <span>Required</span>
+
+                                </div>
+
+
+                                <div class="input-wrapper">
+
+                                    <input
+                                        type="text"
+                                        id="name"
+                                        name="name"
+                                        placeholder="e.g. Product Development"
+                                        maxlength="60"
+                                        autocomplete="off"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <p class="field-help">
+                                    Choose something your team will easily recognize.
+                                </p>
+
+                            </div>
+
+
+                            <!-- DESCRIPTION -->
+
+                            <div class="form-group">
+
+                                <div class="label-row">
+
+                                    <label for="description">
+                                        Description
+                                    </label>
+
+                                    <span>Optional</span>
+
+                                </div>
+
+
+                                <div class="textarea-wrapper">
+
+                                    <textarea
+                                        id="description"
+                                        name="description"
+                                        rows="5"
+                                        maxlength="300"
+                                        placeholder="What will your team use this workspace for?"
+                                    ></textarea>
+
+                                </div>
+
+
+                                <p class="field-help">
+                                    A short description helps members understand
+                                    the purpose of this workspace.
+                                </p>
+
+                            </div>
+
+
+                            <!-- OWNER INFO -->
+
+                            <div class="owner-box">
+
+                                <div class="owner-icon">
+
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0H5Z"/>
+                                    </svg>
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>You’ll be the workspace owner</strong>
+
+                                    <p>
+                                        You can manage members, projects and workspace
+                                        settings after creation.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ACTIONS -->
+
+                            <div class="form-actions">
+
+                                <a href="/workspaces" class="cancel-button">
+                                    Cancel
+                                </a>
+
+
+                                <button type="submit" class="create-button">
+
+                                    <span>Create workspace</span>
+
+                                    <span class="button-arrow">→</span>
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- ================= PREVIEW ================= -->
+
+                    <aside class="preview-column">
+
+                        <div class="preview-label">
+                            WORKSPACE PREVIEW
+                        </div>
+
+
+                        <div class="preview-card">
+
+                            <div class="preview-glow"></div>
+
+
+                            <div class="preview-top">
+
+                                <div class="workspace-logo">
+                                    W
+                                </div>
+
+
+                                <span class="owner-badge">
+                                    OWNER
+                                </span>
+
+                            </div>
+
+
+                            <div class="preview-content">
+
+                                <span class="preview-small">
+                                    YOUR NEW WORKSPACE
+                                </span>
+
+                                <h3>Workspace name</h3>
+
+                                <p>
+                                    Your workspace description will appear here
+                                    once your team starts collaborating.
+                                </p>
+
+                            </div>
+
+
+                            <div class="preview-members">
+
+                                <div class="avatar-stack">
+
+                                    <span>Y</span>
+                                    <span>+</span>
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>Start with you</strong>
+
+                                    <p>Invite your team after creation</p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="preview-footer">
+
+                                <span>
+                                    Ready for collaboration
+                                </span>
+
+                                <div class="status-dot"></div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- FEATURES -->
+
+                        <div class="feature-box">
+
+                            <span class="feature-title">
+                                WHAT COMES NEXT
+                            </span>
+
+
+                            <div class="feature">
+
+                                <div class="check">✓</div>
+
+                                <div>
+                                    <strong>Create projects</strong>
+                                    <p>Organize your team's work.</p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="feature">
+
+                                <div class="check">✓</div>
+
+                                <div>
+                                    <strong>Invite members</strong>
+                                    <p>Build your collaboration space.</p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="feature">
+
+                                <div class="check">✓</div>
+
+                                <div>
+                                    <strong>Manage tasks</strong>
+                                    <p>Track progress from one place.</p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- MOBILE BOTTOM NAV -->
+
+    <nav class="mobile-nav">
+
+        <a href="/workspaces">
+
+            <span>←</span>
+
+            <span>Workspaces</span>
+
+        </a>
+
+
+        <span class="mobile-page-title">
+            Create workspace
+        </span>
+
+    </nav>
+
+    <% if ( (typeof removeMsg !=="undefined" && removeMsg) ) { %>
+        
+        <div id="memberToast" class="member-toast <%= (typeof removeMsg !== " undefined" && removeMsg)
+            ? "toast-success" : "toast-error" %>"
+            role="alert"
+            >
+    
+            <div class="toast-status-icon">
+    
+                <% if (typeof removeSuccess !=="undefined" && removeSuccess) { %>
+                    ✓
+                    <% } else { %>
+                        !
+                        <% } %>
+    
+            </div>
+    
+    
+            <div class="toast-content">
+    
+                <strong>
+                    <%= (typeof removeMsg !=="undefined" && removeMsg) ? removeMsg : "" %>
+                </strong>
+    
+            </div>
+    
+    
+            <button type="button" class="toast-close" id="memberToastClose" aria-label="Close notification" onclick="this.parentElement.remove()">
+                ×
+            </button>
+    
+            <div class="toast-progress"></div>
+    
+        </div>
+    
+    <% } %>
+
+    <script>
+        const removeMsgOverlay=document.getElementById("memberToast");
+        <% if (typeof inviteError !== "undefined" && inviteError ) { %>
+            removeMsgOverlay.classList.add("show");
+        <% } %>    
+
+    </script>
+    
+
+</body>
+
+</html>

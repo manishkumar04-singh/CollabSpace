@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing & Subscription | CollabSpace</title>
+
+    <link rel="stylesheet" href="/css/subscription.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<%
+    const isPro = subscription.plan === "PRO";
+    const currentPlan = plans[subscription.plan];
+
+    function formatLimit(value){
+        return value === Infinity ? "Unlimited" : value;
+    };
+
+    const workspacePercentage = currentPlan.maxWorkspaces === Infinity
+        ? 0
+        : Math.min((workspaceCount / currentPlan.maxWorkspaces) * 100, 100);
+
+    function formatDate(date){
+        if (!date) return "Not available";
+        return new Date(date).toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        });
+    };
+%>
+
+<!-- Main Navbar -->
+<header class="main-navbar">
+    <a href="/workspaces" class="brand">
+        <span class="brand-icon">
+            <i class="fa-solid fa-layer-group"></i>
+        </span>
+        <span>Collab<span>Space</span></span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="/workspaces">
+            <i class="fa-solid fa-house"></i>
+            Workspaces
+        </a>
+
+        <a href="/subscription" class="active">
+            <i class="fa-solid fa-credit-card"></i>
+            Billing & Subscription
+        </a>
+    </nav>
+
+    <div class="nav-right">
+        <a href="/logout" class="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+    </div>
+</header>
+
+
+<main class="page-container">
+
+    <!-- Page Heading -->
+    <section class="page-heading">
+        <div>
+            <div class="breadcrumb">
+                <span>Account</span>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span>Billing & Subscription</span>
+            </div>
+
+            <h1>Billing & Subscription</h1>
+            <p>Manage your plan, monitor usage and explore available upgrades.</p>
+        </div>
+
+        <div class="heading-icon">
+            <i class="fa-solid fa-credit-card"></i>
+        </div>
+    </section>
+
+
+    <!-- Current Plan -->
+    <section class="current-plan-card">
+
+        <div class="current-plan-content">
+
+            <div class="plan-topline">
+                <span class="current-label">
+                    <i class="fa-solid fa-circle-check"></i>
+                    CURRENT PLAN
+                </span>
+
+                <span class="status-badge <%= subscription.status.toLowerCase() %>">
+                    <span class="status-dot"></span>
+                    <%= subscription.status %>
+                </span>
+            </div>
+
+            <div class="plan-title-row">
+                <div>
+                    <h2><%= subscription.plan %> Plan</h2>
+                    <p>
+                        <%= isPro
+                            ? "Enjoy enhanced collaboration and higher workspace limits."
+                            : "You're currently using the free CollabSpace plan."
+                        %>
+                    </p>
+                </div>
+
+                <div class="plan-symbol <%= isPro ? 'pro-symbol' : '' %>">
+                    <i class="fa-solid <%= isPro ? 'fa-crown' : 'fa-rocket' %>"></i>
+                </div>
+            </div>
+
+            <div class="plan-meta">
+                <div>
+                    <span>Started on</span>
+                    <strong><%= formatDate(subscription.startDate) %></strong>
+                </div>
+
+                <div>
+                    <span>Billing cycle</span>
+                    <strong>
+                        <%= subscription.billingCycle || "Free plan" %>
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Renewal / Expiry</span>
+                    <strong><%= formatDate(subscription.endDate) %></strong>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="plan-price-side">
+            <% if (isPro) { %>
+                <span class="price-label">YOUR PLAN</span>
+                <h2>PRO</h2>
+                <p>Premium access</p>
+            <% } else { %>
+                <span class="price-label">YOUR PLAN</span>
+                <h2>FREE</h2>
+                <p>₹0 / forever</p>
+            <% } %>
+
+            <% if (!isPro) { %>
+                <a href="#plans" class="upgrade-btn">
+                    Upgrade to Pro
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            <% } else { %>
+                <span class="pro-active-label">
+                    <i class="fa-solid fa-crown"></i>
+                    Pro Member
+                </span>
+            <% } %>
+        </div>
+
+    </section>
+
+
+    <!-- Usage Overview -->
+    <section class="section-block">
+
+        <div class="section-heading">
+            <div>
+                <h2>Plan usage</h2>
+                <p>Monitor your current workspace allowance.</p>
+            </div>
+
+            <span class="usage-plan-label">
+                <i class="fa-solid fa-shield-halved"></i>
+                <%= subscription.plan %> limits
+            </span>
+        </div>
+
+
+        <div class="usage-grid">
+
+            <!-- Workspaces -->
+            <div class="usage-card">
+                <div class="usage-card-top">
+                    <div class="usage-icon workspace-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <span class="usage-tag">Account level</span>
+                </div>
+
+                <h3>Workspaces</h3>
+
+                <div class="usage-number">
+                    <strong><%= workspaceCount %></strong>
+                    <span>/ <%= formatLimit(currentPlan.maxWorkspaces) %></span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill workspace-progress"
+                         style="width: <%= workspacePercentage %>%">
+                    </div>
+                </div>
+
+                <p>
+                    <%= currentPlan.maxWorkspaces === Infinity
+                        ? "Unlimited workspaces available"
+                        : Math.max(currentPlan.maxWorkspaces - workspaceCount, 0) + " workspaces remaining"
+                    %>
+                </p>
+            </div>
+
+
+            <!-- Members -->
+            <div class="usage-card">
+                <div class="usage-card-top">
+                    <div class="usage-icon member-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <span class="usage-tag">Per workspace</span>
+                </div>
+
+                <h3>Workspace Members</h3>
+
+                <div class="usage-number">
+                    <strong><%= currentPlan.maxMembers %></strong>
+                    <span>maximum</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill member-progress" style="width: 100%"></div>
+                </div>
+
+                <p>Including the workspace owner</p>
+            </div>
+
+
+            <!-- Projects -->
+            <div class="usage-card">
+                <div class="usage-card-top">
+                    <div class="usage-icon project-icon">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+
+                    <span class="usage-tag">Per workspace</span>
+                </div>
+
+                <h3>Projects</h3>
+
+                <div class="usage-number">
+                    <strong><%= formatLimit(currentPlan.maxProjects) %></strong>
+                    <span>maximum</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill project-progress" style="width: 100%"></div>
+                </div>
+
+                <p>Projects allowed in each workspace</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Plans Comparison -->
+    <section class="section-block" id="plans">
+
+        <div class="section-heading">
+            <div>
+                <h2>Choose your plan</h2>
+                <p>Find the right plan for your collaboration needs.</p>
+            </div>
+        </div>
+
+
+        <div class="pricing-grid">
+
+            <!-- FREE -->
+            <div class="pricing-card <%= !isPro ? 'selected-plan' : '' %>">
+
+                <div class="pricing-card-header">
+                    <div class="pricing-icon free-icon">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+
+                    <% if (!isPro) { %>
+                        <span class="selected-label">CURRENT PLAN</span>
+                    <% } %>
+                </div>
+
+                <h3>Free</h3>
+                <p class="pricing-description">
+                    Perfect for individuals and small teams getting started.
+                </p>
+
+                <div class="pricing-amount">
+                    <strong>₹0</strong>
+                    <span>/ forever</span>
+                </div>
+
+                <a href="#plans"
+                   class="pricing-btn free-btn"
+                   <%= !isPro ? 'aria-disabled="true"' : '' %>>
+                    <%= !isPro ? 'Current Plan' : 'Free Plan' %>
+                </a>
+
+                <div class="feature-divider"></div>
+
+                <h4>What's included</h4>
+
+                <ul class="feature-list">
+                    <li><i class="fa-solid fa-check"></i> 1 workspace</li>
+                    <li><i class="fa-solid fa-check"></i> 5 members per workspace</li>
+                    <li><i class="fa-solid fa-check"></i> 3 projects per workspace</li>
+                    <li><i class="fa-solid fa-check"></i> Task management</li>
+                    <li><i class="fa-solid fa-check"></i> Real-time team chat</li>
+                    <li><i class="fa-solid fa-check"></i> Activity history</li>
+                </ul>
+
+            </div>
+
+
+            <!-- PRO -->
+            <div class="pricing-card pro-card <%= isPro ? 'selected-plan' : '' %>">
+
+                <div class="popular-label">
+                    <i class="fa-solid fa-star"></i>
+                    RECOMMENDED
+                </div>
+
+                <div class="pricing-card-header">
+                    <div class="pricing-icon pro-icon">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+
+                    <% if (isPro) { %>
+                        <span class="selected-label">CURRENT PLAN</span>
+                    <% } %>
+                </div>
+
+                <h3>Pro</h3>
+                <p class="pricing-description">
+                    More room to grow, manage and collaborate with your team.
+                </p>
+
+                <div class="pricing-amount">
+                    <strong>₹499</strong>
+                    <span>/ month</span>
+                </div>
+
+                <a href="<%= isPro ? '#plans' : '#plans' %>"
+                   class="pricing-btn pro-btn"
+                   <%= isPro ? 'aria-disabled="true"' : '' %>>
+                    <%= isPro ? 'Current Plan' : 'Upgrade to Pro' %>
+                    <% if (!isPro) { %>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    <% } %>
+                </a>
+
+                <div class="feature-divider"></div>
+
+                <h4>Everything in Free, plus</h4>
+
+                <ul class="feature-list">
+                    <li><i class="fa-solid fa-check"></i> Up to 50 workspaces</li>
+                    <li><i class="fa-solid fa-check"></i> 50 members per workspace</li>
+                    <li><i class="fa-solid fa-check"></i> Unlimited projects</li>
+                    <li><i class="fa-solid fa-check"></i> Advanced collaboration</li>
+                    <li><i class="fa-solid fa-check"></i> Full activity history</li>
+                    <li><i class="fa-solid fa-check"></i> Priority support</li>
+                </ul>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Subscription Information -->
+    <section class="section-block">
+
+        <div class="section-heading">
+            <div>
+                <h2>Subscription details</h2>
+                <p>Information about your current subscription.</p>
+            </div>
+        </div>
+
+        <div class="details-card">
+
+            <div class="detail-row">
+                <div class="detail-label">
+                    <i class="fa-solid fa-crown"></i>
+                    Subscription plan
+                </div>
+                <strong><%= subscription.plan %></strong>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Subscription status
+                </div>
+                <strong><%= subscription.status %></strong>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">
+                    <i class="fa-solid fa-calendar-plus"></i>
+                    Start date
+                </div>
+                <strong><%= formatDate(subscription.startDate) %></strong>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                    End date
+                </div>
+                <strong><%= formatDate(subscription.endDate) %></strong>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">
+                    <i class="fa-solid fa-repeat"></i>
+                    Billing cycle
+                </div>
+                <strong><%= subscription.billingCycle || "Not applicable" %></strong>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Billing History -->
+    <section class="section-block">
+
+        <div class="section-heading">
+            <div>
+                <h2>Billing history</h2>
+                <p>View your previous subscription payments.</p>
+            </div>
+        </div>
+
+        <div class="billing-card">
+
+            <% if (billingHistory && billingHistory.length > 0) { %>
+
+                <div class="billing-table-wrapper">
+                    <table class="billing-table">
+                        <thead>
+                            <tr>
+                                <th>Transaction</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <% billingHistory.forEach(item => { %>
+                                <tr>
+                                    <td><%= item.transactionId %></td>
+                                    <td><%= formatDate(item.createdAt) %></td>
+                                    <td>₹<%= item.amount %></td>
+                                    <td>
+                                        <span class="payment-status <%= item.status.toLowerCase() %>">
+                                            <%= item.status %>
+                                        </span>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+
+            <% } else { %>
+
+                <div class="empty-billing">
+                    <div class="empty-billing-icon">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+
+                    <h3>No billing history yet</h3>
+                    <p>Your payment transactions will appear here when available.</p>
+                </div>
+
+            <% } %>
+
+        </div>
+    </section>
+
+
+    <!-- Help -->
+    <section class="help-card">
+        <div class="help-icon">
+            <i class="fa-solid fa-circle-question"></i>
+        </div>
+
+        <div>
+            <h3>Need help with your subscription?</h3>
+            <p>Contact our support team if you have questions about billing or plans.</p>
+        </div>
+
+        <a href="mailto:support@collabspace.com">
+            Contact Support
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </section>
+
+
+    <footer class="page-footer">
+        <p>© <%= new Date().getFullYear() %> CollabSpace. All rights reserved.</p>
+    </footer>
+
+</main>
+
+</body>
+</html>

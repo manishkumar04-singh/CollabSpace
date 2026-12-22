@@ -1,0 +1,95 @@
+
+<!-- Mobile menu button -->
+<button type="button" class="sidebar-menu-btn" id="sidebarMenuBtn"
+    aria-label="Open navigation menu" aria-expanded="false">
+    <i class="fa-solid fa-bars"></i>
+</button>
+
+<!-- Mobile overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Sidebar -->
+<aside class="app-sidebar" id="appSidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-brand">
+        <a href="/overview" class="brand-link">
+            <div class="brand-icon">
+                <i class="fa-solid fa-shapes"></i>
+            </div>
+            <span>CollabSpace</span>
+        </a>
+
+        <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn"
+            aria-label="Close navigation menu">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-navigation">
+
+        <p class="sidebar-section-title">MENU</p>
+
+        <a href="/overview"
+           class="sidebar-link <%= currentPath === '/overview' ? 'active' : '' %>">
+            <i class="fa-solid fa-table-columns"></i>
+            <span>Overview</span>
+        </a>
+
+        <a href="/workspaces"
+           class="sidebar-link <%= currentPath.startsWith('/workspaces') || currentPath.startsWith('/workspace') ? 'active' : '' %>">
+            <i class="fa-solid fa-folder"></i>
+            <span>Workspaces</span>
+        </a>
+
+        <a href="/my-tasks"
+           class="sidebar-link <%= currentPath.startsWith('/my-tasks') ? 'active' : '' %>">
+            <i class="fa-solid fa-list-check"></i>
+            <span>My Tasks</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <p class="sidebar-section-title">ACCOUNT</p>
+
+        <a href="/subscription"
+           class="sidebar-link <%= currentPath.startsWith('/subscription') ? 'active' : '' %>">
+            <i class="fa-solid fa-credit-card"></i>
+            <span>Subscription</span>
+        </a>
+
+        <a href="/settings"
+           class="sidebar-link <%= currentPath.startsWith('/settings') ? 'active' : '' %>">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+        </a>
+
+    </nav>
+
+    <!-- Bottom section -->
+    <div class="sidebar-bottom">
+
+        <div class="sidebar-help">
+            <div class="help-icon">
+                <i class="fa-regular fa-circle-question"></i>
+            </div>
+
+            <div class="help-content">
+                <h4>Need help?</h4>
+                <p>We're here to help you.</p>
+            </div>
+
+            <a href="/help" aria-label="Get help">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <span class="footer-dot"></span>
+            <span>CollabSpace Workspace</span>
+        </div>
+
+    </div>
+
+</aside>

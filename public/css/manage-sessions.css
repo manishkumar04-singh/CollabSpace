@@ -1,0 +1,713 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+    color: #202938;
+}
+
+.sessions-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 45px 7%;
+}
+
+/* Header */
+
+.sessions-header {
+    margin-bottom: 35px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    transition: 0.2s;
+}
+
+.back-link:hover {
+    color: #2563eb;
+}
+
+.back-link span {
+    font-size: 20px;
+}
+
+.sessions-heading {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.heading-icon {
+    width: 58px;
+    height: 58px;
+    background: #e8efff;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+}
+
+.sessions-heading h1 {
+    font-size: 29px;
+    font-weight: 700;
+    color: #172033;
+    margin-bottom: 7px;
+}
+
+.sessions-heading p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* Main Container */
+
+.sessions-container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+
+/* Session Summary */
+
+.sessions-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.sessions-summary h2 {
+    font-size: 19px;
+    margin-bottom: 6px;
+    color: #263247;
+}
+
+.sessions-summary p {
+    font-size: 13px;
+    color: #8490a2;
+}
+
+.session-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #e8f8ef;
+    color: #16834c;
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.count-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+
+/* Session List */
+
+.sessions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.session-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 13px;
+    padding: 23px;
+    transition: 0.25s ease;
+}
+
+.session-card:hover {
+    border-color: #cbd8ed;
+    box-shadow: 0 5px 18px rgba(20, 40, 80, 0.05);
+}
+
+
+/* Device Information */
+
+.session-card-top {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.device-icon {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    background: #f0f4ff;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+}
+
+.device-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.device-info h3 {
+    font-size: 16px;
+    color: #253148;
+    margin-bottom: 6px;
+}
+
+.device-info p {
+    font-size: 12px;
+    color: #8a95a6;
+    overflow-wrap: anywhere;
+}
+
+.current-badge,
+.active-badge {
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.current-badge {
+    background: #e8efff;
+    color: #2859c5;
+}
+
+.active-badge {
+    background: #e9f8ef;
+    color: #16834c;
+}
+
+
+/* Session Details */
+
+.session-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px 0;
+    margin-top: 18px;
+    border-top: 1px solid #edf0f5;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.detail-label {
+    color: #929cad;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.detail-value {
+    color: #39465a;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+
+/* Revoke Button */
+
+.session-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid #edf0f5;
+    padding-top: 15px;
+}
+
+.revoke-btn {
+    background: #fff;
+    color: #dc3545;
+    border: 1px solid #f0b9bf;
+    padding: 9px 17px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.revoke-btn:hover {
+    background: #dc3545;
+    border-color: #dc3545;
+    color: #fff;
+}
+
+
+/* Log Out Other Sessions */
+
+.logout-others-section {
+    background: #fff;
+    border: 1px solid #f1d5d8;
+    border-radius: 13px;
+    padding: 23px;
+    margin-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logout-info h3 {
+    font-size: 15px;
+    color: #293548;
+    margin-bottom: 7px;
+}
+
+.logout-info p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #8490a2;
+    max-width: 500px;
+}
+
+.logout-others-btn {
+    background: #fff;
+    border: 1px solid #dc3545;
+    color: #dc3545;
+    border-radius: 7px;
+    padding: 11px 17px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.logout-others-btn:hover {
+    background: #dc3545;
+    color: #fff;
+}
+
+
+/* Empty State */
+
+.empty-sessions {
+    background: #fff;
+    border: 1px solid #e5eaf1;
+    border-radius: 13px;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.empty-sessions h3 {
+    font-size: 17px;
+    color: #293548;
+    margin-bottom: 8px;
+}
+
+.empty-sessions p {
+    font-size: 13px;
+    color: #8a95a6;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .sessions-page {
+        padding: 30px 5%;
+    }
+
+    .sessions-heading h1 {
+        font-size: 24px;
+    }
+
+    .session-details {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 18px;
+    }
+
+    .logout-others-section {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .logout-others-btn {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .sessions-page {
+        padding: 23px 16px;
+    }
+
+    .back-link {
+        margin-bottom: 24px;
+    }
+
+    .sessions-heading {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .heading-icon {
+        width: 46px;
+        height: 46px;
+        min-width: 46px;
+        font-size: 22px;
+        border-radius: 12px;
+    }
+
+    .sessions-heading h1 {
+        font-size: 21px;
+    }
+
+    .sessions-heading p {
+        font-size: 12px;
+    }
+
+    .sessions-summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .session-card {
+        padding: 17px;
+    }
+
+    .session-card-top {
+        flex-wrap: wrap;
+        gap: 11px;
+    }
+
+    .device-icon {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        font-size: 21px;
+    }
+
+    .device-info h3 {
+        font-size: 14px;
+    }
+
+    .device-info p {
+        font-size: 11px;
+    }
+
+    .current-badge,
+    .active-badge {
+        font-size: 10px;
+        padding: 6px 9px;
+    }
+
+    .session-details {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .detail-value {
+        font-size: 12px;
+    }
+
+    .session-card-footer form,
+    .revoke-btn {
+        width: 100%;
+    }
+
+    .logout-others-section {
+        padding: 18px;
+    }
+
+}
+
+
+/* Logout Confirmation Modal */
+
+.logout-modal-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.60);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    z-index: 9999;
+    backdrop-filter: blur(3px);
+}
+
+.logout-modal-overlay.active {
+    display: flex;
+}
+
+.logout-modal {
+    background: #ffffff;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18);
+
+    animation: logoutModalOpen 0.25s ease;
+}
+
+@keyframes logoutModalOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Header */
+
+.logout-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logout-modal-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    background: #fff0f0;
+    color: #dc3545;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 22px;
+}
+
+.logout-modal-close {
+    border: none;
+    background: transparent;
+    color: #8993a2;
+    font-size: 27px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.logout-modal-close:hover {
+    color: #dc3545;
+}
+
+/* Body */
+
+.logout-modal-body {
+    margin-top: 23px;
+}
+
+.logout-modal-body h2 {
+    font-size: 21px;
+    color: #202b3d;
+    margin-bottom: 11px;
+}
+
+.logout-modal-body p {
+    font-size: 13px;
+    color: #758195;
+    line-height: 1.7;
+}
+
+.logout-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    background: #fff8e9;
+    border: 1px solid #f5dfad;
+    border-radius: 9px;
+
+    padding: 13px;
+    margin-top: 19px;
+
+    color: #9a6914;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.logout-warning i {
+    margin-top: 2px;
+}
+
+/* Footer */
+
+.logout-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 11px;
+    margin-top: 25px;
+}
+
+.logout-modal-footer form {
+    margin: 0;
+}
+
+.cancel-logout-btn,
+.confirm-logout-btn {
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cancel-logout-btn {
+    background: #ffffff;
+    border: 1px solid #dce2eb;
+    color: #526075;
+}
+
+.cancel-logout-btn:hover {
+    background: #f3f5f8;
+}
+
+.confirm-logout-btn {
+    background: #dc3545;
+    border: 1px solid #dc3545;
+    color: #ffffff;
+}
+
+.confirm-logout-btn:hover {
+    background: #bd2635;
+    border-color: #bd2635;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+
+    .logout-modal {
+        padding: 21px;
+        border-radius: 13px;
+    }
+
+    .logout-modal-body h2 {
+        font-size: 19px;
+    }
+
+    .logout-modal-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .logout-modal-footer form,
+    .cancel-logout-btn,
+    .confirm-logout-btn {
+        width: 100%;
+    }
+
+}
+/* Session alert messages */
+
+.session-alert {
+    width: 100%;
+    padding: 14px 18px;
+    margin: 18px 0 24px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    animation: alertSlide 0.3s ease;
+}
+
+.session-alert p {
+    flex: 1;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.session-alert.error {
+    background: #fff0f0;
+    color: #c62828;
+    border: 1px solid #ffcaca;
+}
+
+.session-alert.success {
+    background: #edfff3;
+    color: #168443;
+    border: 1px solid #b9edca;
+}
+
+.alert-icon {
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+}
+
+.alert-close {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 17px;
+    cursor: pointer;
+    padding: 4px;
+    opacity: 0.7;
+}
+
+.alert-close:hover {
+    opacity: 1;
+}
+
+@keyframes alertSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .session-alert {
+        padding: 12px;
+        font-size: 13px;
+    }
+}

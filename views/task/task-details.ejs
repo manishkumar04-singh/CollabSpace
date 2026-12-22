@@ -1,0 +1,999 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="<%= csrfToken %>">
+    <meta name="theme-color" content="#f8fafc">
+    <title><%= task.title %> | CollabSpace</title>
+    <link rel="stylesheet" href="/css/task-details.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="/workspace/<%= workspace._id %>" class="brand">
+            <span class="brand-logo">C</span>
+            <span class="brand-text">
+                <strong>CollabSpace</strong>
+                <small>Team workspace</small>
+            </span>
+        </a>
+
+        <div class="workspace-switcher">
+            <div class="workspace-icon">
+                <%= workspace.name.charAt(0).toUpperCase() %>
+            </div>
+            <div class="workspace-switcher-text">
+                <strong><%= workspace.name %></strong>
+                <small>Workspace</small>
+            </div>
+            <span class="switcher-arrow">⌄</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/workspace/<%= workspace._id %>" class="nav-item">
+                <span class="nav-icon">⌂</span>
+                Overview
+            </a>
+
+            <a href="/workspace/<%= workspace._id %>/project/<%= project._id %>" class="nav-item active">
+                <span class="nav-icon">▦</span>
+                Projects
+            </a>
+
+            <a href="/workspace/<%= workspace._id %>/project/<%= project._id %>/tasks" class="nav-item">
+                <span class="nav-icon">✓</span>
+                Tasks
+            </a>
+
+            <a href="/workspace/<%=workspace._id %>/chat" class="nav-item">
+                <span class="nav-icon">◉</span>
+                Messages
+            </a>
+
+            <a href="/workspace/<%=workspace._id %>/activity" class="nav-item">
+                <span class="nav-icon">◷</span>
+                Activity
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="/settings" class="nav-item">
+                <span class="nav-icon">⚙</span>
+                Settings
+            </a>
+            <a href="/logout" class="nav-item logout-link">
+                <span class="nav-icon">↪</span>
+                Log out
+            </a>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-project">
+                <span>Project</span>
+                <strong><%= project.name %></strong>
+            </div>
+
+            <div class="topbar-right">
+                <button class="icon-button" type="button" aria-label="Notifications">♧</button>
+                <div class="user-avatar">
+                    <%= user.name ? user.name.charAt(0).toUpperCase() : "U" %>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
+
+            <!-- BREADCRUMB -->
+            <div class="breadcrumb">
+                <a href="/workspace/<%= workspace._id %>"><%= workspace.name %></a>
+                <span>/</span>
+                <a href="/workspace/<%= workspace._id %>/project/<%= project._id %>"><%= project.name %></a>
+                <span>/</span>
+                <a href="/workspace/<%= workspace._id %>/project/<%= project._id %>/tasks">Tasks</a>
+                <span>/</span>
+                <strong>Task details</strong>
+            </div>
+
+
+            <!-- PAGE HEADER -->
+            <section class="page-heading">
+                <div class="heading-left">
+                    <a href="/workspace/<%= workspace._id %>/project/<%= project._id %>/tasks"
+                       class="back-button" aria-label="Back to tasks">
+                        ←
+                    </a>
+
+                    <div>
+                        <div class="heading-eyebrow">TASK DETAILS</div>
+                        <h1>Task overview</h1>
+                        <p>View task information and track its progress.</p>
+                    </div>
+                </div>
+
+                <span class="task-id">
+                    #<%= task._id.toString().slice(-6).toUpperCase() %>
+                </span>
+            </section>
+
+
+            <!-- TASK MAIN GRID -->
+            <div class="details-grid">
+
+                <!-- LEFT COLUMN -->
+                <div class="details-main">
+
+                    <!-- TASK INFORMATION -->
+                    <section class="panel task-overview-panel">
+
+                        <div class="task-topline">
+                            <span class="section-label">TASK INFORMATION</span>
+
+                            <span class="status-badge
+                                <%= task.status === 'TODO' ? 'status-todo' :
+                                    task.status === 'IN_PROGRESS' ? 'status-progress' :
+                                    task.status === 'COMPLETED' ? 'status-completed' : 'status-todo' %>">
+
+                                <span class="status-dot"></span>
+
+                                <%= task.status === 'TO-DO' ? 'To Do' :
+                                    task.status === 'In-Progress' ? 'In Progress' :
+                                    task.status === 'Completed' ? 'Completed' : task.status %>
+                            </span>
+                        </div>
+                        <div class="edit-task-div">
+                            <h2 class="task-title">
+                                <%= task.title %>
+                            </h2>
+                            <div class="two-btn-edit">
+                                <button type="button" class="edit-task-button" id="open-edit-task">
+                                    <span>✎</span>
+                                    Edit Task
+                                </button>
+                                <% if (ownerShip) { %>
+                                    <button type="button" class="delete-task-button" id="open-delete-task">
+                                        <span>🗑</span>
+                                        Delete Task
+                                    </button>
+                                    <% } %>
+                                <% if (ownerShip || (assignee && String(assignee._id)===String(user._id))) { %>
+                                
+                                    <button type="button" class="change-status-button" id="open-status-modal">
+                                
+                                        <span>↻</span>
+                                        Change Status
+                                
+                                    </button>
+                                
+                                    <% } %>
+                            </div>
+                        </div>
+                        <div class="task-priority-row">
+                            <span class="priority-label">Priority</span>
+
+                            <span class="priority-badge
+                                <%= task.priority === 'High' ? 'priority-high' :
+                                    task.priority === 'Low' ? 'priority-low' : 'priority-medium' %>">
+                                <%= task.priority || 'Medium' %>
+                            </span>
+                        </div>
+
+                        <div class="section-divider"></div>
+
+                        <div class="description-section">
+                            <h3>Description</h3>
+
+                            <% if (task.description) { %>
+                                <p class="task-description"><%= task.description %></p>
+                            <% } else { %>
+                                <p class="empty-description">No description has been added to this task.</p>
+                            <% } %>
+                        </div>
+
+                    </section>
+
+
+                    <!-- TASK ACTIVITY / DATES -->
+                    <section class="panel timeline-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Task timeline</h2>
+                                <p>Important dates associated with this task.</p>
+                            </div>
+                            <span class="heading-icon">◷</span>
+                        </div>
+
+                        <div class="timeline">
+
+                            <div class="timeline-item">
+                                <span class="timeline-icon created-icon">＋</span>
+                                <div class="timeline-content">
+                                    <strong>Task created</strong>
+                                    <p>
+                                        <%= task.createdAt
+                                            ? new Date(task.createdAt).toLocaleString('en-IN', {
+                                                day: 'numeric',
+                                                month: 'short',
+                                                year: 'numeric',
+                                                hour: '2-digit',
+                                                minute: '2-digit'
+                                            })
+                                            : 'Not available' %>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <span class="timeline-icon updated-icon">↻</span>
+                                <div class="timeline-content">
+                                    <strong>Last updated</strong>
+                                    <p>
+                                        <%= task.updatedAt
+                                            ? new Date(task.updatedAt).toLocaleString('en-IN', {
+                                                day: 'numeric',
+                                                month: 'short',
+                                                year: 'numeric',
+                                                hour: '2-digit',
+                                                minute: '2-digit'
+                                            })
+                                            : 'Not available' %>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <span class="timeline-icon deadline-icon">◷</span>
+                                <div class="timeline-content">
+                                    <strong>Deadline</strong>
+                                    <p>
+                                        <% if (task.deadline) { %>
+                                            <%= new Date(task.deadline + 'T00:00:00').toLocaleDateString('en-IN', {
+                                                day: 'numeric',
+                                                month: 'long',
+                                                year: 'numeric'
+                                            }) %>
+                                        <% } else { %>
+                                            No deadline set
+                                        <% } %>
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </div>
+
+
+                <!-- RIGHT COLUMN -->
+                <aside class="details-sidebar">
+
+                    <!-- ASSIGNMENT PANEL -->
+                    <section class="panel assignment-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Assignment</h2>
+                                <p>Task ownership information.</p>
+                            </div>
+                        </div>                            
+
+                            <!-- ASSIGNEE SECTION -->
+                            
+                        <section class="assignee-section">
+                        
+                            <div class="assignee-section-heading">
+                                <div>
+                                    <h3>Assignee</h3>
+                                    <p>Person responsible for completing this task</p>
+                                </div>
+                        
+                                <button type="button" class="assign-task-button" id="open-assign-task">
+                        
+                                    <span>＋</span>
+                                    <%= assignee ? "Change Assignee" : "Assign Task" %>
+                        
+                                </button>
+                            </div>
+                        
+                        
+                            <div class="current-assignee">
+                        
+                                <% if (assignee) { %>
+                        
+                                    <div class="assignee-avatar">
+                        
+                                        <% if (assignee.profileImage) { %>
+                                            <img src="<%= assignee.profileImage %>" alt="Assignee">
+                                            <% } else { %>
+                                                <span>
+                                                    <%= assignee.name.charAt(0).toUpperCase() %>
+                                                </span>
+                                                <% } %>
+                        
+                                    </div>
+                        
+                                    <div class="assignee-information">
+                                        <h4>
+                                            <%= assignee.name %>
+                                        </h4>
+                                        <p>
+                                            <%= assignee.email %>
+                                        </p>
+                                    </div>
+                        
+                                    <span class="assigned-status">Assigned</span>
+                        
+                                    <% } else { %>
+                        
+                                        <div class="unassigned-avatar">
+                                            <span>?</span>
+                                        </div>
+                        
+                                        <div class="assignee-information">
+                                            <h4>Not Assigned</h4>
+                                            <p>No team member is assigned to this task yet.</p>
+                                        </div>
+                        
+                                        <span class="unassigned-status">Unassigned</span>
+                        
+                                        <% } %>
+                        
+                            </div>
+                        
+                        </section>
+                        
+
+                        <div class="section-divider"></div>
+
+                        <div class="assignment-block">
+                            <span class="field-label">Created by</span>
+
+                            <div class="person-row">
+                                <% if (typeof creator !== 'undefined' && creator) { %>
+                                    <div class="person-avatar creator-avatar">
+                                        <%= creator.name.charAt(0).toUpperCase() %>
+                                    </div>
+                                    <div class="person-info">
+                                        <strong><%= creator.name %></strong>
+                                        <small>Task creator</small>
+                                    </div>
+                                <% } else { %>
+                                    <div class="person-avatar creator-avatar">U</div>
+                                    <div class="person-info">
+                                        <strong>Unknown user</strong>
+                                        <small>Creator information unavailable</small>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                    </section>
+
+
+                    <!-- PROJECT INFORMATION -->
+                    <section class="panel project-info-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Project information</h2>
+                                <p>Where this task belongs.</p>
+                            </div>
+                        </div>
+
+                        <div class="project-info-row">
+                            <span class="info-icon">▦</span>
+                            <div>
+                                <span class="field-label">Project</span>
+                                <strong><%= project.name %></strong>
+                            </div>
+                        </div>
+
+                        <div class="project-info-row">
+                            <span class="info-icon workspace-info-icon">⌂</span>
+                            <div>
+                                <span class="field-label">Workspace</span>
+                                <strong><%= workspace.name %></strong>
+                            </div>
+                        </div>
+                    </section>
+
+
+                    <!-- HELP CARD -->
+                    <section class="help-card">
+                        <div class="help-icon">✦</div>
+                        <h3>Keep things moving</h3>
+                        <p>Track your work, collaborate with members and complete tasks on time.</p>
+                        <a href="/workspace/<%= workspace._id %>/project/<%= project._id %>/tasks">
+                            Back to task board <span>→</span>
+                        </a>
+                    </section>
+
+                </aside>
+
+            </div>
+
+            <footer class="page-footer">
+                <span>CollabSpace</span>
+                <span>Teamwork, made simpler.</span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-bottom-nav">
+    <a href="/workspace/<%= workspace._id %>" class="mobile-nav-item">
+        <span>⌂</span>
+        <small>Home</small>
+    </a>
+
+    <a href="/workspace/<%= workspace._id %>/project/<%= project._id %>" class="mobile-nav-item">
+        <span>▦</span>
+        <small>Projects</small>
+    </a>
+
+    <a href="/workspace/<%= workspace._id %>/project/<%= project._id %>/tasks"
+       class="mobile-nav-item mobile-nav-active">
+        <span>✓</span>
+        <small>Tasks</small>
+    </a>
+
+    <a href="/logout" class="mobile-nav-item">
+        <span>↪</span>
+        <small>Logout</small>
+    </a>
+</nav>
+
+
+<!-- EDIT TASK MODAL -->
+<div class="edit-modal-overlay" id="edit-task-overlay">
+
+    <div class="edit-task-modal" role="dialog" aria-modal="true" aria-labelledby="edit-task-heading">
+
+        <!-- MODAL HEADER -->
+        <div class="edit-modal-header">
+            <div class="edit-modal-heading">
+                <div class="edit-modal-icon">✎</div>
+                <div>
+                    <h2 id="edit-task-heading">Edit task</h2>
+                    <p>Update the details of your task.</p>
+                </div>
+            </div>
+
+            <button type="button" class="edit-modal-close" id="close-edit-task" aria-label="Close modal">
+                &times;
+            </button>
+        </div>
+
+
+        <!-- MODAL FORM -->
+        <form action="/workspace/<%= workspace._id %>/project/<%= project._id %>/task/<%= task._id %>/edit"
+            method="POST" class="edit-task-form" id="edit-task-form">
+
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+            <% if (typeof editTaskError !=="undefined" && editTaskError) { %>
+                <div class="edit-form-error" id="edit-form-error">
+                    <span class="error-symbol">!</span>
+                    <span>
+                        <%= editTaskError %>
+                    </span>
+                </div>
+                <% } %>
+
+                    <!-- TASK TITLE -->
+                    <div class="edit-form-group">
+                        <label for="edit-title">
+                            Task title <span>*</span>
+                        </label>
+
+                        <input type="text" id="edit-title" name="title" value="<%= task.title %>"
+                            placeholder="Enter task title" maxlength="120" required>
+
+                        <small>Give your task a clear and meaningful title.</small>
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+                    <div class="edit-form-group">
+                        <label for="edit-description">Description</label>
+
+                        <textarea id="edit-description" name="description" rows="5" maxlength="1000"
+                            placeholder="Describe what needs to be done..."><%= task.description || "" %></textarea>
+
+                        <small>Provide additional information about this task.</small>
+                    </div>
+
+
+                    <!-- PRIORITY AND DEADLINE -->
+                    <div class="edit-form-row">
+
+                        <div class="edit-form-group">
+                            <label for="edit-priority">Priority</label>
+
+                            <select name="priority" id="edit-priority">
+                                <option value="Low" <%=task.priority==="Low" ? "selected" : "" %>>
+                                    Low
+                                </option>
+
+                                <option value="Medium" <%=(!task.priority || task.priority==="Medium" ) ? "selected"
+                                    : "" %>>
+                                    Medium
+                                </option>
+
+                                <option value="High" <%=task.priority==="High" ? "selected" : "" %>>
+                                    High
+                                </option>
+                            </select>
+                        </div>
+
+
+                        <div class="edit-form-group">
+                            <label for="edit-deadline">Deadline</label>
+
+                            <input type="date" id="edit-deadline" name="deadline" value="<%= task.deadline || '' %>">
+                        </div>
+
+                    </div>
+
+
+                    <!-- MODAL FOOTER -->
+                    <div class="edit-modal-footer">
+
+                        <button type="button" class="edit-cancel-button" id="cancel-edit-task">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="edit-save-button" id="save-edit-task">
+                            <span>✓</span>
+                            Save Changes
+                        </button>
+
+                    </div>
+
+        </form>
+
+    </div>
+</div>
+
+<% if ( (typeof taskUpdateMsg !=="undefined" && taskUpdateMsg) || (typeof assignTaskMsg !== "undefined" && assignTaskMsg) || (typeof statusUpdateMsg !== "undefined" && statusUpdateMsg)) { %>
+
+    <div id="memberToast" class="member-toast <%= (typeof taskUpdateMsg !== " undefined" && taskUpdateMsg ) ? "toast-success"
+        : "toast-error" %>"
+        role="alert"
+        >
+
+        <div class="toast-status-icon">
+
+            <% if (typeof taskUpdateMsg !=="undefined" && taskUpdateMsg) { %>
+                ✓
+                <% } else { %>
+                    !
+                    <% } %>
+
+        </div>
+
+
+        <div class="toast-content">
+
+            <strong>
+                <%= (typeof taskUpdateMsg !=="undefined" && taskUpdateMsg) ? taskUpdateMsg : assignTaskMsg ? assignTaskMsg:statusUpdateMsg %>
+            </strong>
+
+        </div>
+
+
+        <button type="button" class="toast-close" id="memberToastClose" aria-label="Close notification"
+            onclick="this.parentElement.remove()">
+            ×
+        </button>
+
+        <div class="toast-progress"></div>
+
+    </div>
+
+    <% } %>
+
+<% if (ownerShip) { %>
+    <div class="delete-task-overlay" id="delete-task-overlay">
+
+        <div class="delete-task-modal">
+
+            <div class="delete-modal-icon">
+                🗑
+            </div>
+
+            <h2>Delete Task?</h2>
+
+            <p class="delete-modal-message">
+                Are you sure you want to permanently delete
+                <strong>
+                    <%= task.title %>
+                </strong>?
+            </p>
+
+            <p class="delete-modal-warning">
+                This action cannot be undone. The task will be permanently removed.
+            </p>
+
+            <div class="delete-modal-actions">
+
+                <button type="button" class="cancel-delete-button" id="cancel-delete-task">
+                    Cancel
+                </button>
+
+                <form method="POST"
+                    action="/workspace/<%= workspace._id %>/project/<%= project._id %>/task/<%= task._id %>/delete">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                    <button type="submit" class="confirm-delete-button">
+                        Yes, Delete Task
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+    <% } %>
+
+<!-- ASSIGN TASK OVERLAY -->
+<div class="assign-task-overlay" id="assign-task-overlay">
+
+    <div class="assign-task-modal">
+
+        <div class="assign-modal-header">
+
+            <div>
+                <h2>Assign Task</h2>
+                <p>Select a project member to take responsibility.</p>
+            </div>
+
+            <button type="button" class="close-assign-modal" id="close-assign-task">
+                &times;
+            </button>
+
+        </div>
+
+
+        <div class="assign-task-info">
+
+            <span class="assign-info-icon">✓</span>
+
+            <div>
+                <h4>
+                    <%= task.title %>
+                </h4>
+                <p>Choose one member from this project's team.</p>
+            </div>
+
+        </div>
+
+
+        <form method="POST"
+            action="/workspace/<%= workspace._id %>/project/<%= project._id %>/task/<%= task._id %>/assign">
+
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+            <div class="assign-form-group">
+
+                <label for="assignedTo">Select Assignee</label>
+
+                <select name="assignedTo" id="assignedTo" required>
+
+                    <option value="" disabled <%=assignee ? "" : "selected" %>>
+                        Choose a project member
+                    </option>
+
+                    <% projectMembers.forEach(member=> { %>
+
+                        <option value="<%= member._id %>" <%=assignee && String(assignee._id)===String(member._id)
+                            ? "selected" : "" %>>
+
+                            <%= member.name %> — <%= member.email %>
+
+                        </option>
+
+                        <% }) %>
+
+                </select>
+
+                <p class="assign-field-hint">
+                    Only members of this project can be assigned.
+                </p>
+
+            </div>
+
+
+            <div class="assign-modal-actions">
+
+                <button type="button" class="cancel-assign-button" id="cancel-assign-task">
+                    Cancel
+                </button>
+
+                <button type="submit" class="save-assign-button">
+                    Save Assignment
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<% if (ownerShip || (assignee && String(assignee._id)===String(user._id))) { %>
+
+    <div class="status-modal-overlay" id="status-modal-overlay">
+
+        <div class="status-modal">
+
+            <div class="status-modal-header">
+
+                <div>
+                    <h2>Change Task Status</h2>
+                    <p>Update the progress of this task.</p>
+                </div>
+
+                <button type="button" class="close-status-modal" id="close-status-modal">
+                    &times;
+                </button>
+
+            </div>
+
+            <div class="status-error-message" id="status-error-message">
+                <% if (statusErrorMsg) { %>
+                    <%= statusErrorMsg %>
+                        <% } %>
+            </div>
+
+
+            <div class="status-task-info">
+
+                <span class="status-task-icon">✓</span>
+
+                <div>
+                    <h4>
+                        <%= task.title %>
+                    </h4>
+                    <p>Choose the current task status.</p>
+                </div>
+
+            </div>
+
+
+            <form method="POST"
+                action="/workspace/<%= workspace._id %>/project/<%= project._id %>/task/<%= task._id %>/status">
+
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                <div class="status-form-group">
+
+                    <label for="new-task-status">Select Status</label>
+
+                    <select name="status" id="new-task-status" required>
+
+                        <option value="TO-DO" <%=task.status==="TO-DO" ? "selected" : "" %>>
+                            To Do
+                        </option>
+
+                        <option value="In-Progress" <%=task.status==="In-Progress" ? "selected" : "" %>>
+                            In Progress
+                        </option>
+
+                        <option value="Completed" <%=task.status==="Completed" ? "selected" : "" %>>
+                            Completed
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="status-modal-actions">
+
+                    <button type="button" class="cancel-status-button" id="cancel-status-modal">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-status-button">
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+<% } %>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    const openEditTaskBtn=document.getElementById("open-edit-task");
+    const editTaskOverlay=document.getElementById("edit-task-overlay");
+    const closeEditTask=document.getElementById("close-edit-task");
+    const cancelEditBtn=document.getElementById("cancel-edit-task");
+
+    function openTaskModel(){
+        editTaskOverlay.classList.add("show");
+        document.body.style.overflow="hidden";
+    }
+    function closeTaskModel(){
+        editTaskOverlay.classList.remove("show");
+        document.body.style.overflow="";
+    }
+    
+    openEditTaskBtn.addEventListener("click",openTaskModel);
+    closeEditTask.addEventListener("click",closeTaskModel);
+    cancelEditBtn.addEventListener("click",closeTaskModel)
+
+    const openDeleteTask=document.getElementById("open-delete-task");
+    const deleteTaskOverlay=document.getElementById("delete-task-overlay");
+    const cancelDeleteBtn=document.getElementById("cancel-delete-task");
+
+    function openDeleteTaskOverlay () {
+        deleteTaskOverlay.classList.add("active");
+        document.body.style.overflow="hidden"
+    }
+    function closeDeleteTaskOverlay () {
+        deleteTaskOverlay.classList.remove("active");
+        document.body.style.overflow="";
+    }
+
+
+    const openAssignBtn=document.getElementById("open-assign-task");
+    const assignTaskOverlay=document.getElementById("assign-task-overlay");
+    const cancelAssignTask=document.getElementById("cancel-assign-task");
+    const closeAssignBtn=document.getElementById("close-assign-task");
+
+    function openAssigneeTask(){
+        assignTaskOverlay.classList.add("active");
+        document.body.style.overflow="hidden";
+    }
+    function closeAssignModal () {
+        assignTaskOverlay.classList.remove("active");
+        document.body.style.overflow=""
+    }
+
+    openAssignBtn.addEventListener("click",openAssigneeTask);
+    cancelAssignTask.addEventListener("click",closeAssignModal);
+    closeAssignBtn.addEventListener("click",closeAssignModal);
+
+    const openStatusBtn=document.getElementById("open-status-modal")
+    const statusModal=document.getElementById("status-modal-overlay")
+    const cancelStatusBtn=document.getElementById("cancel-status-modal")
+    const closeStatusBtn=document.getElementById("close-status-modal");
+    const socket=io();
+    function openStatusModalOverlay() {
+        statusModal.classList.add("active");
+        document.body.style.overflow="hidden";
+    }
+    function closeStatusModalOverlay() {
+        statusModal.classList.remove("active")
+        document.body.style.overflow="";
+    }
+
+
+    socket.on("projectRoomError",(message)=>{
+        console.log("The project room error is--",message)
+    })
+    socket.on("projectRoomJoined",(message)=>{
+        console.log("Message = ",message)
+    })
+    socket.on("deleteUpdatedMsg",(data)=>{
+        console.log("DELETE EVENT RECEIVED!");
+        console.log("DATA:", data);
+        if(data){
+            try {
+                window.location.replace(`/workspace/<%= workspace._id %>/project/<%= project._id %>/task`)
+            }
+            catch (error){
+                console.log("THe error is :-----",error)
+                alert("Unable to update task status. Please try again.");
+            }
+        }
+    })
+    socket.on("statusUpadtedMsg",(data)=>{
+        if(data){
+            fetch(
+                `/workspace/<%= workspace._id %>/project/<%= project._id %>/task/${data.taskId}/status`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded",
+                        "x-csrf-token": document.querySelector('meta[name="csrf-token"]').content
+                    },
+                    body: new URLSearchParams({
+                        status: data.newStatus
+                    })
+                }
+            ).then(response=>{
+                if(!response.ok){
+                    throw new Error("Failed to update task status.");
+                }
+
+                window.location.roload();
+            }).catch (error=>{
+                console.log("THe error is :-----",error)
+                alert("Unable to update task status. Please try again.");
+            })
+        }
+    })
+
+    socket.on("editTaskMsg",(data)=>{
+        try {
+            if(data){
+                window.location.reload();
+            }
+        }catch(err){
+            if(err) {
+                alert ("The error in upadating task is:-",err);
+            }
+        }
+    })
+
+    socket.on("taskAssigned",(data)=>{
+        try {
+            if(data){
+                window.location.reload()
+            }
+        }catch(err) {
+            if(err) {
+                alert ("Error in assigning task !",err)
+            }
+        }
+    })
+
+    socket.on("connect",()=>{
+        console.log("Connected to Socket.IO server:", socket.id);
+        socket.emit("joinProjectRoom",{
+            projectId: "<%= project._id %>",
+            workspaceId:"<%= workspace._id %>"
+        })
+    })
+    socket.on("disconnect",(reason)=>{
+            if(reason === "io server disconnect") {
+                window.location.href="/login";
+            }
+        })
+
+    <% if (statusErrorMsg) { %>
+        openStatusModalOverlay();
+    <% } %> 
+    <% if(ownerShip) { %>
+
+        openDeleteTask.addEventListener("click",openDeleteTaskOverlay);
+        cancelDeleteBtn.addEventListener("click",closeDeleteTaskOverlay);
+    <% } %>    
+
+    <% if (ownerShip || (assignee && String(assignee._id)===String(user._id))) { %>
+        openStatusBtn.addEventListener("click",openStatusModalOverlay);
+        closeStatusBtn.addEventListener("click",closeStatusModalOverlay);
+        cancelStatusBtn.addEventListener("click",closeStatusModalOverlay);
+    <% } %>
+    
+</script>
+
+</body>
+</html>

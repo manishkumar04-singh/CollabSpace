@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity History | CollabSpace</title>
+
+    <link rel="stylesheet" href="/css/activity-history.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <span>CollabSpace</span>
+        </div>
+
+        <div class="workspace-info">
+            <div class="workspace-avatar">
+                <%= workspace.name.charAt(0).toUpperCase() %>
+            </div>
+
+            <div class="workspace-details">
+                <h3><%= workspace.name %></h3>
+                <p>Workspace</p>
+            </div>
+
+            <span class="workspace-arrow">⌄</span>
+        </div>
+
+        <div class="nav-section">
+            <p class="nav-heading">WORKSPACE</p>
+
+            <a href="/workspaces" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>All Workspaces</span>
+            </a>
+
+            <a href="/workspace/<%= workspace._id %>" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Overview</span>
+            </a>
+
+            <a href="/workspace/<%= workspace._id %>/activity"
+               class="nav-link active">
+                <span class="nav-icon">◷</span>
+                <span>Activity</span>
+            </a>
+
+            <a href="/workspace/<%= workspace._id %>/chat" class="nav-link">
+                <span class="nav-icon">☏</span>
+                <span>Team Chat</span>
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <%= user.name.charAt(0).toUpperCase() %>
+                </div>
+
+                <div class="user-info">
+                    <h4><%= user.name %></h4>
+                    <p>Workspace Member</p>
+                </div>
+
+                <a href="/logout" class="logout-icon" title="Logout">↗</a>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span class="breadcrumb-separator">/</span>
+                <strong>Activity History</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="topbar-workspace">
+                    <span class="online-dot"></span>
+                    <span>Workspace Activity</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Page Content -->
+        <section class="page-container">
+
+            <!-- Page Heading -->
+            <div class="page-heading">
+
+                <div>
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        WORKSPACE INSIGHTS
+                    </div>
+
+                    <h1>Activity History</h1>
+
+                    <p class="page-description">
+                        Stay updated with everything happening in your workspace.
+                        Track tasks, projects and team activities in one place.
+                    </p>
+                </div>
+
+                <a href="/workspace/<%= workspace._id %>"
+                   class="back-button">
+                    <span>←</span> Back to Workspace
+                </a>
+
+            </div>
+
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon total-icon">◷</div>
+                    <div class="stat-content">
+                        <p>Total Activities</p>
+                        <h2><%= activities.length %></h2>
+                        <span>Recorded in this workspace</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon task-icon">✓</div>
+                    <div class="stat-content">
+                        <p>Task Activities</p>
+                        <h2>
+                            <%= activities.filter(a => a.entityType === "Task").length %>
+                        </h2>
+                        <span>Task-related actions</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon project-icon">▦</div>
+                    <div class="stat-content">
+                        <p>Project Activities</p>
+                        <h2>
+                            <%= activities.filter(a => a.entityType === "Project").length %>
+                        </h2>
+                        <span>Project-related actions</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Activity History -->
+            <div class="activity-card">
+
+                <div class="activity-card-header">
+
+                    <div>
+                        <h2>All Activities</h2>
+                        <p>A chronological record of workspace actions</p>
+                    </div>
+
+                    <div class="activity-count">
+                        <span class="online-dot"></span>
+                        <%= activities.length %> Records
+                    </div>
+
+                </div>
+
+
+                <% if (activities.length > 0) { %>
+
+                    <div class="activity-list">
+
+                        <% activities.forEach((activity) => { %>
+
+                            <div class="activity-item">
+
+                                <div class="activity-icon
+                                    <%= activity.entityType === 'Task' ? 'task-activity' :
+                                        activity.entityType === 'Project' ? 'project-activity' :
+                                        'member-activity' %>">
+
+                                    <% if (activity.action.toLowerCase().includes("delete")) { %>
+                                        <span>✕</span>
+
+                                    <% } else if (activity.action.toLowerCase().includes("assign")) { %>
+                                        <span>♧</span>
+
+                                    <% } else if (activity.action.toLowerCase().includes("status")) { %>
+                                        <span>↻</span>
+
+                                    <% } else if (activity.action.toLowerCase().includes("create")) { %>
+                                        <span>＋</span>
+
+                                    <% } else if (activity.action.toLowerCase().includes("edit")) { %>
+                                        <span>✎</span>
+
+                                    <% } else { %>
+                                        <span>●</span>
+                                    <% } %>
+
+                                </div>
+
+
+                                <div class="activity-details">
+
+                                    <div class="activity-description">
+
+                                        <div class="activity-title">
+                                            <span class="activity-user">
+                                                <%= activity.userName || "A team member" %>
+                                            </span>
+
+                                            <span class="activity-action">
+                                                <%= activity.action %>
+                                            </span>
+                                        </div>
+
+                                        <span class="entity-badge">
+                                            <%= activity.entityType %>
+                                        </span>
+
+                                    </div>
+
+
+                                    <% if (activity.oldStatus && activity.newStatus) { %>
+
+                                        <div class="status-change">
+
+                                            <span class="status-label old-status">
+                                                <%= activity.oldStatus %>
+                                            </span>
+
+                                            <span class="status-arrow">→</span>
+
+                                            <span class="status-label new-status">
+                                                <%= activity.newStatus %>
+                                            </span>
+
+                                        </div>
+
+                                    <% } %>
+
+
+                                    <div class="activity-meta">
+                                        <span class="activity-time">
+                                            <%= new Date(activity.createdAt).toLocaleString("en-IN", {
+                                                day: "2-digit",
+                                                month: "short",
+                                                year: "numeric",
+                                                hour: "2-digit",
+                                                minute: "2-digit"
+                                            }) %>
+                                        </span>
+
+                                        <span class="meta-dot">•</span>
+
+                                        <span>
+                                            <%= activity.entityType %> activity
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        <% }) %>
+
+                    </div>
+
+                <% } else { %>
+
+                    <!-- Empty State -->
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            ◷
+                        </div>
+
+                        <h3>No activities yet</h3>
+
+                        <p>
+                            Your workspace activity will appear here as
+                            members create projects, manage tasks and
+                            collaborate with each other.
+                        </p>
+
+                        <a href="/workspace/<%= workspace._id %>"
+                           class="empty-button">
+                            Go to Workspace
+                        </a>
+
+                    </div>
+
+                <% } %>
+
+            </div>
+
+
+            <footer class="page-footer">
+                <p>© <%= new Date().getFullYear() %> CollabSpace. Built for better teamwork.</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

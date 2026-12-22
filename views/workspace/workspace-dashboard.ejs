@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= workspace.name %> | CollabSpace</title>
+
+    <link rel="stylesheet" href="/css/workspace-dashboard.css">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- ==================================================
+             SIDEBAR
+        =================================================== -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-top">
+
+                <a href="/overview" class="brand">
+                    <div class="brand-icon">C</div>
+                    <span>CollabSpace</span>
+                </a>
+
+
+                <!-- CURRENT WORKSPACE -->
+
+                <div class="workspace-switcher">
+
+                    <div class="switcher-logo">
+                        <%= workspace.name.charAt(0).toUpperCase() %>
+                    </div>
+
+                    <div class="switcher-info">
+                        <span>WORKSPACE</span>
+
+                        <strong>
+                            <%= workspace.name %>
+                        </strong>
+                    </div>
+
+                    <span class="switcher-arrow">⌄</span>
+
+                </div>
+
+
+                <!-- NAVIGATION -->
+
+                <nav class="sidebar-nav">
+
+                    <a href="/workspace/<%= workspace._id %>" class="nav-item active">
+
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/>
+                            </svg>
+                        </span>
+
+                        <span>Overview</span>
+
+                    </a>
+
+
+
+
+                    <a href="/my-tasks" class="nav-item">
+
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 4v2h8V7H8Zm0 4v2h8v-2H8Zm0 4v2h5v-2H8Z"/>
+                            </svg>
+                        </span>
+
+                        <span>Tasks</span>
+
+                        <span class="coming-badge">SOON</span>
+
+                    </a>
+
+
+                    <a href="/workspace/<%=workspace._id %>/chat" class="nav-item">
+
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
+                            </svg>
+                        </span>
+
+                        <span>Team Chat</span>
+
+                        <span class="coming-badge">SOON</span>
+
+                    </a>
+
+                </nav>
+
+
+                <div class="nav-divider"></div>
+
+
+                <nav class="sidebar-nav secondary-nav">
+
+                    <a href="/workspace/<%=workspace._id %>/activity" class="nav-item">
+
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2 15 8l7 .9-5 4.8 1.3 6.8L12 17.3 5.7 20.5 7 13.7 2 8.9 9 8l3-6Z"/>
+                            </svg>
+                        </span>
+
+                        <span>Activity</span>
+
+                    </a>
+
+
+                    <a href="/settings" class="nav-item">
+
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M19.4 13a7.7 7.7 0 0 0 .1-1 7.7 7.7 0 0 0-.1-1l2.1-1.6-2-3.4-2.5 1a8 8 0 0 0-1.7-1L15 3h-4l-.4 3a8 8 0 0 0-1.7 1L6.5 6l-2 3.4L6.6 11a7.7 7.7 0 0 0-.1 1 7.7 7.7 0 0 0 .1 1l-2.1 1.6 2 3.4 2.4-1a8 8 0 0 0 1.7 1l.4 3h4l.4-3a8 8 0 0 0 1.7-1l2.4 1 2-3.4L19.4 13ZM13 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/>
+                            </svg>
+                        </span>
+
+                        <span>Settings</span>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+
+            <!-- SIDEBAR BOTTOM -->
+
+            <div class="sidebar-bottom">
+
+                <a href="/workspaces" class="all-workspaces">
+
+                    <span>←</span>
+
+                    <span>All workspaces</span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ==================================================
+             MAIN
+        =================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="mobile-workspace">
+
+                    <div class="mobile-workspace-logo">
+                        <%= workspace.name.charAt(0).toUpperCase() %>
+                    </div>
+
+                    <div>
+                        <span>Workspace</span>
+                        <strong><%= workspace.name %></strong>
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+                    <button class="icon-button" type="button" aria-label="Search">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="m21 21-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/>
+                        </svg>
+
+                    </button>
+
+
+                    <button class="icon-button" type="button" aria-label="Notifications">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 11a2 2 0 0 0 4 0h-4Z"/>
+                        </svg>
+
+                        <span class="notification-dot"></span>
+
+                    </button>
+
+
+                    <div class="profile">
+
+                        <div class="profile-avatar">
+
+                            <%= typeof user !== "undefined" && user.name
+                                ? user.name.charAt(0).toUpperCase()
+                                : "U" %>
+
+                        </div>
+
+
+                        <div class="profile-info">
+
+                            <strong>
+                                <%= typeof user !== "undefined" && user.name
+                                    ? user.name
+                                    : "User" %>
+                            </strong>
+
+                            <span>
+                                <%= workspace.ownerId &&
+                                    typeof user !== "undefined" &&
+                                    workspace.ownerId.toString() === user._id.toString()
+                                    ? "Workspace Owner"
+                                    : "Workspace Member" %>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ==================================================
+                 PAGE
+            =================================================== -->
+
+            <div class="page-container">
+
+
+                <!-- HERO -->
+
+                <section class="workspace-hero">
+
+                    <div class="hero-left">
+
+                        <div class="workspace-title-row">
+
+                            <div class="hero-workspace-logo">
+                                <%= workspace.name.charAt(0).toUpperCase() %>
+                            </div>
+
+
+                            <div>
+
+                                <div class="workspace-label">
+                                    WORKSPACE
+                                </div>
+
+                                <div class="title-line">
+
+                                    <h1><%= workspace.name %></h1>
+
+
+                                    <span class="role-badge">
+
+                                        <%= workspace.ownerId &&
+                                            typeof user !== "undefined" &&
+                                            workspace.ownerId.toString() === user._id.toString()
+                                            ? "OWNER"
+                                            : "MEMBER" %>
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <p class="workspace-description">
+
+                            <% if (workspace.description) { %>
+
+                                <%= workspace.description %>
+
+                            <% } else { %>
+
+                                Organize projects, manage tasks and collaborate
+                                with your team from one shared workspace.
+
+                            <% } %>
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="hero-actions">
+
+                        <button type="button" class="secondary-button">
+
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0H4Zm16-11v-2h2V6h-2V4h-2v2h-2v2h2v2h2Z"/>
+                            </svg>
+
+                            Invite member
+
+                        </button>
+
+
+                        <button type="button" class="primary-button" id="project-create1">
+
+                            <span>+</span>
+
+                            New project
+
+                        </button>
+
+                        <% if (ownerShip) { %>
+                            <details class="workspace-menu">
+                        
+                                <summary class="workspace-menu-button" aria-label="Workspace options">
+                                    ⋮
+                                </summary>
+                        
+                                <div class="workspace-menu-dropdown">
+                        
+                                    <button type="button" class="delete-workspace-option" id="openDeleteWorkspaceModal" onclick="openDeleteModel()">
+                        
+                                        <i class="fa-solid fa-trash"></i>
+                                        Delete Workspace
+                        
+                                    </button>
+                        
+                                </div>
+                        
+                            </details>
+                            <% } %>
+                    </div>
+
+                </section>
+
+
+                <!-- ==================================================
+                     STATS
+                =================================================== -->
+
+                <section class="stats-grid">
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span>PROJECTS</span>
+
+                            <div class="stat-icon purple">
+
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M4 5a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/>
+                                </svg>
+
+                            </div>
+
+                        </div>
+
+
+                        <strong>
+                            <%= typeof projectCount !== "undefined"
+                                ? projectCount
+                                : 0 %>
+                        </strong>
+
+                        <p>Projects in this workspace</p>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span>TASKS</span>
+
+                            <div class="stat-icon blue">
+
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 4v2h8V7H8Zm0 4v2h8v-2H8Zm0 4v2h5v-2H8Z"/>
+                                </svg>
+
+                            </div>
+
+                        </div>
+
+
+                        <strong>
+                            <%= typeof taskCount !== "undefined"
+                                ? taskCount
+                                : 0 %>
+                        </strong>
+
+                        <p>Total tasks across projects</p>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span>MEMBERS</span>
+
+                            <div class="stat-icon green">
+
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm6-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 21a7 7 0 0 1 14 0H2Zm13.5-8a6 6 0 0 1 6.5 6h-4a9 9 0 0 0-2.5-6Z"/>
+                                </svg>
+
+                            </div>
+
+                        </div>
+
+
+                        <strong>
+                            <%= workspace.members
+                                ? workspace.members.length + 1
+                                : 1 %>
+                        </strong>
+
+                        <p>People collaborating here</p>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span>ACTIVITY</span>
+
+                            <div class="stat-icon orange">
+
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 12h4l2-6 4 12 2-6h6v2h-4.5L13 21 9 9l-1 5H3v-2Z"/>
+                                </svg>
+
+                            </div>
+
+                        </div>
+
+
+                        <strong>
+                            <%= typeof activityCount !== "undefined"
+                                ? activityCount
+                                : 0 %>
+                        </strong>
+
+                        <p>Recent workspace actions</p>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ==================================================
+                     MAIN DASHBOARD GRID
+                =================================================== -->
+
+                <section class="dashboard-grid">
+
+
+                    <!-- PROJECTS -->
+
+                    <div class="dashboard-card projects-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <h2>Projects</h2>
+
+                                <p>
+                                    Keep your team's work organized.
+                                </p>
+
+                            </div>
+
+
+                            <a href="#" class="view-link">
+                                View all
+                                <span>→</span>
+                            </a>
+
+                        </div>
+
+
+                        <% if (
+                            typeof projects !== "undefined" &&
+                            projects.length > 0
+                        ) { %>
+
+                            <div class="project-list">
+
+                                <% projects.slice(0, 4).forEach(project => { %>
+
+                                    <% if (project.canOpen) { %>
+
+                                    <a href="/workspace/<%= workspace._id %>/project/<%= project._id %>" class="project-item">
+
+                                        <div class="project-icon">
+
+                                            <%= project.name
+                                                ? project.name.charAt(0).toUpperCase()
+                                                : "P" %>
+
+                                        </div>
+
+
+                                        <div class="project-details">
+
+                                            <strong>
+                                                <%= project.name %>
+                                            </strong>
+
+                                            <span>
+                                                <%= project.status || "Active" %>
+                                            </span>
+
+                                        </div>
+
+
+                                        <span class="project-arrow">
+                                            →
+                                        </span>
+
+                                    </a>
+
+                                    <% } else { %>
+                                        <button type="button" class="project-item restricted-project" data-project-name="<%= project.name %>"
+                                            onclick="showProjectAccessModal(this)">
+                                    
+                                            <div class="project-icon">
+                                                <%= project.name ? project.name.charAt(0).toUpperCase() : "P" %>
+                                            </div>
+                                    
+                                            <div class="project-details">
+                                                <strong>
+                                                    <%= project.name %>
+                                                </strong>
+                                                <span>Not a member</span>
+                                            </div>
+                                    
+                                            <span class="project-arrow">🔒</span>
+                                    
+                                        </button>
+                                    
+                                    <% } %>
+
+                                <% }) %>
+
+                            </div>
+
+                        <% } else { %>
+
+
+                            <!-- EMPTY PROJECT STATE -->
+
+                            <div class="empty-projects">
+
+                                <div class="empty-icon">
+
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M4 5a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/>
+                                    </svg>
+
+                                </div>
+
+
+                                <h3>No projects yet</h3>
+
+                                <p>
+                                    Create your first project to start
+                                    organizing your team's work.
+                                </p>
+
+
+                                <button type="button" class="open-project-modal">
+                                    <span>+</span>
+                                    Create project
+                                </button>
+
+                            </div>
+
+                        <% } %>
+
+                    </div>
+
+
+                    <!-- MEMBERS -->
+
+                    <div class="dashboard-card members-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <h2>Members</h2>
+
+                                <p>
+                                    People in this workspace.
+                                </p>
+
+                            </div>
+                            <% if(user._id.toString() === workspace.ownerId.toString()) { %>
+                                <button type="button" class="small-add-button open-invite-modal">
+                                    +
+                                </button>
+                            <% } else { %>
+                                <span class="invite-locked" title="Only the workspace owner can invite members">
+                                    🔒 Owner only
+                                </span>
+                            <% } %>    
+                        </div>
+
+
+                        <div class="member-list">
+
+
+                            <!-- OWNER -->
+
+                            <div class="member-item">
+
+                                <div class="member-avatar owner-avatar">
+
+                                    <%= typeof owner !== "undefined" && owner.name
+                                        ? owner.name.charAt(0).toUpperCase()
+                                        : typeof user !== "undefined" && user.name
+                                            ? user.name.charAt(0).toUpperCase()
+                                            : "O" %>
+
+                                </div>
+
+
+                                <div class="member-info">
+
+                                    <strong>
+
+                                        <%= typeof owner !== "undefined" && owner.name
+                                            ? owner.name
+                                            : "Workspace Owner" %>
+
+                                    </strong>
+
+                                    <span>Owner</span>
+
+                                </div>
+
+
+                                <span class="online-dot"></span>
+
+                            </div>
+
+
+                            <!-- MEMBERS -->
+
+                            <% if (
+                                typeof members !== "undefined" &&
+                                members.length > 0
+                            ) { %>
+
+                                <% members.slice(0, 5).forEach(member=> { %>
+                                
+                                    <div class="member-item">
+                                
+                                        <div class="member-avatar">
+                                            <%= member.name ? member.name.charAt(0).toUpperCase() : "M" %>
+                                        </div>
+                                
+                                        <div class="member-info">
+                                
+                                            <strong>
+                                                <%= member.name %>
+                                            </strong>
+                                
+                                            <span>Member</span>
+                                
+                                        </div>
+                                
+                                
+                                        <!-- OWNER ONLY MEMBER ACTION -->
+                                
+                                        <% if (ownerShip) { %>
+                                
+                                            <div class="member-actions">
+                                
+                                                <button type="button" class="member-menu-button" aria-label="Member actions" onclick="tripleDott()"
+                                                    >
+                                                    ⋮
+                                                </button>
+                                
+                                                <div class="member-action-menu" id="member-menu-<%= member._id %>">
+                                
+                                                    <button type="button" class="remove-member-option" onclick="removeMemberBtnn('<%= member.userId %>','<%= member.name %>')" >
+                                                        Remove from workspace
+                                                    </button>
+                                
+                                                </div>
+                                
+                                            </div>
+                                
+                                            <% } %>
+                                
+                                    </div>
+                                
+                                    <% }) %>
+
+                            <% } else { %>
+
+                                <div class="member-empty">
+
+                                    <p>
+                                        No team members yet.
+                                    </p>
+
+                                    <button type="button">
+                                        Invite your first member
+                                    </button>
+
+                                </div>
+
+                            <% } %>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTIVITY -->
+
+                    <div class="dashboard-card activity-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <h2>Recent activity</h2>
+
+                                <p>
+                                    Latest changes in your workspace.
+                                </p>
+
+                            </div>
+
+
+                            <a href="/workspace/<%= workspace._id %>/activity" class="view-link">
+                                View activity
+                                <span>→</span>
+                            </a>
+
+                        </div>
+
+
+                        <% if (
+                            typeof activities !== "undefined" &&
+                            activities.length > 0
+                        ) { %>
+
+                            <div class="activity-list">
+
+                                <% activities.slice(0, 5).forEach(activity => { %>
+
+                                    <div class="activity-item">
+
+                                        <div class="activity-dot"></div>
+
+
+                                        <div class="activity-content">
+
+                                            <p>
+                                                <%= activity.action %>
+                                            </p>
+
+                                            <span>
+                                                Recent activity
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                <% }) %>
+
+                            </div>
+
+                        <% } else { %>
+
+
+                            <div class="activity-empty">
+
+                                <div class="activity-empty-icon">
+                                    ✦
+                                </div>
+
+
+                                <div>
+
+                                    <strong>
+                                        Your activity starts here
+                                    </strong>
+
+                                    <p>
+                                        Project, task and member actions
+                                        will appear here as your team works.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        <% } %>
+
+                    </div>
+
+
+                    <!-- QUICK ACTIONS -->
+
+                    <div class="dashboard-card quick-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <h2>Quick actions</h2>
+
+                                <p>
+                                    Jump into your next task.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="quick-grid">
+
+
+                            <button type="button" class="quick-action" id="project-create2">
+
+                                <div class="quick-icon purple">
+
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7V4Z"/>
+                                    </svg>
+
+                                </div>
+
+                                <div>
+                                    <strong>New project</strong>
+                                    <span>Create a project</span>
+                                </div>
+
+                            </button>
+
+
+                            <button type="button" class="quick-action" id="openProjectModel2">
+
+                                <div class="quick-icon blue">
+
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0H4Zm16-11V8h2V6h-2V4h-2v2h-2v2h2v2h2Z"/>
+                                    </svg>
+
+                                </div>
+
+                                <div>
+                                    <strong>Invite member</strong>
+                                    <span>Grow your team</span>
+                                </div>
+
+                            </button>
+
+                            <a href="/workspace/<%=workspace._id %>/chat">
+                                <button type="button" class="quick-action">
+                            
+                                    <div class="quick-icon green">
+                            
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+                                        </svg>
+                            
+                                    </div>
+                            
+                                    <div>
+                                        <strong>Team chat</strong>
+                                        <span>Start a conversation</span>
+                                    </div>
+                            
+                                </button>
+                            </a>
+
+                            <button type="button" class="quick-action">
+
+                                <div class="quick-icon orange">
+
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M19.4 13a7.7 7.7 0 0 0 .1-1 7.7 7.7 0 0 0-.1-1l2.1-1.6-2-3.4-2.5 1a8 8 0 0 0-1.7-1L15 3h-4l-.4 3a8 8 0 0 0-1.7 1L6.5 6l-2 3.4L6.6 11a7.7 7.7 0 0 0-.1 1 7.7 7.7 0 0 0 .1 1l-2.1 1.6 2 3.4 2.4-1a8 8 0 0 0 1.7 1l.4 3h4l.4-3a8 8 0 0 0 1.7-1l2.4 1 2-3.4L19.4 13ZM13 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/>
+                                    </svg>
+
+                                </div>
+
+                                <div>
+                                    <strong>Settings</strong>
+                                    <span>Manage workspace</span>
+                                </div>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ==================================================
+         MOBILE NAVIGATION
+    =================================================== -->
+
+    <nav class="mobile-navigation">
+
+        <a href="/workspace/<%= workspace._id %>" class="active">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/>
+            </svg>
+
+            <span>Overview</span>
+
+        </a>
+
+
+        <a href="#">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
+            </svg>
+
+            <span>Projects</span>
+
+        </a>
+
+
+        <a href="#">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0H5Z"/>
+            </svg>
+
+            <span>Members</span>
+
+        </a>
+
+
+        <a href="#">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
+            </svg>
+
+            <span>Chat</span>
+
+        </a>
+
+    </nav>
+
+ 
+
+    <div class="modal-overlay" id="inviteModal">
+    
+        <div class="invite-modal">
+    
+            <div class="modal-header">
+    
+                <div class="modal-title-group">
+                    <div class="modal-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0H4Zm16-11V8h2V6h-2V4h-2v2h-2v2h2v2h2Z" />
+                        </svg>
+                    </div>
+    
+                    <div>
+                        <h2>Invite a team member</h2>
+                        <p>Add someone to <strong>
+                                <%= workspace.name %>
+                            </strong></p>
+                    </div>
+                </div>
+    
+                <button type="button" class="modal-close" id="closeInviteModal" aria-label="Close invite modal">
+                    ×
+                </button>
+    
+            </div>
+    
+    
+            <div class="modal-body">
+    
+                <% if (ownerShip) { %>
+    
+                    <div class="invite-info">
+                        <div class="info-icon">i</div>
+    
+                        <p>
+                            Enter the email address associated with the person's
+                            CollabSpace account.
+                        </p>
+                    </div>
+    
+    
+                    <form action="/workspace/<%= workspace._id %>/invite" method="POST" class="invite-form">
+                        
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    
+                        <div class="form-group">
+    
+                            <label for="inviteEmail">
+                                Email address
+                            </label>
+    
+                            <div class="email-input">
+    
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 5h18v14H3V5Zm2 2v.5l7 5 7-5V7H5Zm14 10V10l-7 5-7-5v7h14Z" />
+                                </svg>
+    
+                                <input type="email" id="inviteEmail" name="email" placeholder="teammate@example.com"
+                                    autocomplete="email" required>
+    
+                            </div>
+    
+                        </div>
+    
+    
+                        <div class="invite-note">
+    
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z" />
+                            </svg>
+    
+                            <span>
+                                The person must already have a CollabSpace account.
+                            </span>
+    
+                        </div>
+    
+    
+                        <% if (typeof inviteError !=="undefined" && inviteError) { %>
+    
+                            <div class="invite-message error-message">
+                                <span>!</span>
+                                <p>
+                                    <%= inviteError %>
+                                </p>
+                            </div>
+    
+                            <% } %>
+    
+    
+                                <% if (typeof inviteSuccess !=="undefined" && inviteSuccess) { %>
+    
+                                    <div class="invite-message success-message">
+                                        <span>✓</span>
+                                        <p>
+                                            <%= inviteSuccess %>
+                                        </p>
+                                    </div>
+    
+                                    <% } %>
+    
+    
+                                        <div class="modal-actions">
+    
+                                            <button type="button" class="cancel-button" id="cancelInvite" >
+                                                Cancel
+                                            </button>
+    
+                                            <button type="submit" class="invite-submit">
+    
+                                                <svg viewBox="0 0 24 24">
+                                                    <path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7V4Z" />
+                                                </svg>
+    
+                                                Invite member
+    
+                                            </button>
+    
+                                        </div>
+    
+                    </form>
+    
+    
+                    <% } else { %>
+    
+                        <div class="permission-state">
+    
+                            <div class="permission-icon">
+    
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M17 8h-1V6a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V6Zm3 10.7V18h-2v-1.3a2 2 0 1 1 2 0Z" />
+                                </svg>
+    
+                            </div>
+    
+                            <h3>Owner permission required</h3>
+    
+                            <p>
+                                Only the workspace owner can invite new members
+                                to this workspace.
+                            </p>
+    
+                            <button type="button" class="permission-close" id="permissionClose">
+                                Got it
+                            </button>
+    
+                        </div>
+    
+                        <% } %>
+    
+            </div>
+    
+        </div>
+    
+    </div>
+
+    <div class="remove-member-modal" id="removeMemberModal">
+    
+        <div class="remove-member-dialog">
+    
+            <div class="remove-modal-icon">
+                !
+            </div>
+    
+            <div class="remove-modal-content">
+    
+                <h3>Remove member?</h3>
+    
+                <p>
+                    <strong id="removeMemberName"></strong>
+                    will lose access to this workspace and its projects,
+                    tasks and messages.
+                </p>
+    
+            </div>
+    
+            <form  id="removeMemberForm" method="POST">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    
+                <button type="button" class="remove-cancel-button" >
+                    Cancel
+                </button>
+    
+                <button type="submit" class="remove-confirm-button">
+                    Remove member
+                </button>
+    
+            </form>
+    
+        </div>
+    
+    </div>
+
+
+    <!-- Project Access Restricted Modal -->
+
+    <div class="project-access-overlay" id="projectAccessModal">
+    
+        <div class="project-access-modal">
+    
+            <button type="button" class="project-access-close" onclick="closeProjectAccessModal()" aria-label="Close modal">
+                &times;
+            </button>
+    
+            <div class="project-access-icon">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+    
+            <h2>Project Access Restricted</h2>
+    
+            <p>
+                You are not a member of this project.
+                Please contact the workspace owner or project creator
+                to request access.
+            </p>
+    
+            <div class="project-access-actions">
+                <button type="button" onclick="closeProjectAccessModal()">
+                    Got it
+                </button>
+            </div>
+    
+        </div>
+    
+    </div>
+
+
+    <% if ( (typeof removeMsg !=="undefined" && removeMsg) ) {
+        %>
+        
+        <div id="memberToast" class="member-toast <%= (typeof removeMsg !== " undefined" && removeMsg)
+            ? "toast-success" : "toast-error" %>"
+            role="alert"
+            >
+    
+            <div class="toast-status-icon">
+    
+                <% if (typeof removeSuccess !=="undefined" && removeSuccess) { %>
+                    ✓
+                    <% } else { %>
+                        !
+                        <% } %>
+    
+            </div>
+    
+    
+            <div class="toast-content">
+    
+                <strong>
+                    <%= (typeof removeMsg !=="undefined" && removeMsg) ? removeMsg : "" %>
+                </strong>
+    
+            </div>
+    
+    
+            <button type="button" class="toast-close" id="memberToastClose" aria-label="Close notification" onclick="this.parentElement.remove()">
+                ×
+            </button>
+    
+            <div class="toast-progress"></div>
+    
+        </div>
+    
+    <% } %>
+
+
+    <!-- Delete Workspace Confirmation Modal -->
+    <div class="delete-workspace-overlay" id="deleteWorkspaceModal">
+        <div class="delete-workspace-modal">
+    
+            <div class="delete-workspace-icon">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+    
+            <h2>Delete Workspace?</h2>
+    
+            <p class="delete-workspace-warning">
+                Are you sure you want to delete
+                <strong>
+                    <%= workspace.name %>
+                </strong>?
+            </p>
+    
+            <p class="delete-workspace-description">
+                This action is permanent. All projects, tasks and
+                workspace-related data may be deleted. You cannot
+                undo this action.
+            </p>
+    
+            <div class="delete-workspace-actions">
+                <button type="button" class="cancel-delete-workspace" id="cancelDeleteWorkspace" onclick="closeDeleteModel()">
+                    Cancel
+                </button>
+                <form action="/workspace/<%=workspace._id %>/delete" method="POST">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button type="submit" class="confirm-delete-workspace" id="confirmDeleteWorkspace">
+                        <i class="fa-solid fa-trash-can"></i>
+                        Delete Workspace
+                    </button>
+                </form>
+            </div>
+    
+        </div>
+    </div>
+
+
+    <%- include('../partials/createProject.ejs',{workspace:workspace, projectError: (typeof projectError !== "undefined" && projectError ) ? projectError:''} ) %>
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+        
+        const inviteModal = document.getElementById("inviteModal");
+        const openInviteButtons = document.querySelectorAll(".open-invite-modal");
+        const closeInviteModal = document.getElementById("closeInviteModal");
+        const cancelInvite = document.getElementById("cancelInvite");
+        const permissionClose = document.getElementById("permissionClose");
+        const removeMemberBtn=document.querySelector(".remove-member-option");
+        const tripleDot=document.querySelector(".member-menu-button");
+        const removeModal=document.getElementById("removeMemberModal");
+        const removeModalCancel=document.querySelector(".remove-cancel-button");
+        const removeBtnDiv=document.querySelector(".member-action-menu");
+        const form= document.getElementById("removeMemberForm");
+        const openProjectModel1=document.getElementById("project-create1");
+        const openProjectModel2=document.getElementById("project-create2");
+
+        function openModal() {
+            inviteModal.classList.add("show");
+            document.body.style.overflow = "hidden";
+        }
+        
+        <% if ((typeof inviteError !== "undefined" && inviteError ) || (typeof inviteSuccess !== "undefined" && inviteSuccess)) { %>
+            openModal();
+
+        <% } %>
+
+        function closeModal() {
+            inviteModal.classList.remove("show");
+            document.body.style.overflow = "";
+        }
+
+        openInviteButtons.forEach(button => {
+            button.addEventListener("click", openModal);
+        });
+
+        closeInviteModal.addEventListener("click", closeModal);
+
+        if (cancelInvite) {
+            cancelInvite.addEventListener("click", closeModal);
+        }
+
+        if (permissionClose) {
+            permissionClose.addEventListener("click", closeModal);
+        }
+
+        inviteModal.addEventListener("click", (event) => {
+            if (event.target === inviteModal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
+
+        function tripleDott () {
+            if(removeBtnDiv.classList.contains("show")){
+                removeBtnDiv.classList.remove("show");
+            }else{
+                removeBtnDiv.classList.add("show");
+            }
+        }
+
+        function removeMemberBtnn (MemberId,memberName){
+            const name = document.getElementById("removeMemberName");
+            name.textContent = memberName;
+            form.action=`/workspace/<%= workspace._id %>/member/${MemberId}/remove`;
+
+            removeModal.classList.add("show");
+            document.body.style.overflow = "hidden";
+        }
+
+        removeModalCancel.addEventListener("click",()=>{
+            removeModal.classList.remove("show");
+        })
+
+        const projectModal =
+        document.getElementById("projectModal");
+
+        const openProjectButtons = document.querySelectorAll(".open-project-modal");
+
+        const closeProjectModalButton =
+        document.getElementById("closeProjectModal");
+
+        const cancelProjectCreation =
+        document.getElementById("cancelProjectCreation");
+
+        const projectNameInput =document.getElementById("projectName");
+
+        const projectDescription =document.getElementById("projectDescription");
+
+        const projectDescriptionCount =document.getElementById("projectDescriptionCount");
+
+
+        function openProjectModal() {
+
+            projectModal.classList.add("show");
+
+            document.body.style.overflow = "hidden";
+
+            setTimeout(() => {
+
+                if (projectNameInput) {
+                    projectNameInput.focus();
+                }
+
+            }, 150);
+        }
+
+
+        function closeProjectModal() {
+
+            projectModal.classList.remove("show");
+
+            document.body.style.overflow = "";
+        }
+
+
+        openProjectButtons.forEach(button => {
+
+            button.addEventListener(
+                "click",
+                openProjectModal
+            );
+
+        });
+
+
+        closeProjectModalButton.addEventListener(
+            "click",
+            closeProjectModal
+        );
+
+
+        cancelProjectCreation.addEventListener(
+            "click",
+            closeProjectModal
+        );
+
+
+        projectModal.addEventListener(
+            "click",
+            event => {
+
+                if (event.target === projectModal) {
+                    closeProjectModal();
+                }
+
+            }
+        );
+
+        openProjectModel1.addEventListener("click",(event)=>{
+            if(event.target===openProjectModel1){
+                openProjectModal();
+
+            }
+        })
+        openProjectModel2.addEventListener("click",(event)=>{
+            if(event.target===openProjectModel2){
+                openProjectModal();
+
+            }
+        })
+
+
+        document.addEventListener(
+            "keydown",
+            event => {
+
+                if (
+                    event.key === "Escape" &&
+                    projectModal.classList.contains("show")
+                ) {
+                    closeProjectModal();
+                }
+
+            }
+        );
+
+
+        /* DESCRIPTION COUNTER */
+
+        if (projectDescription) {
+
+            projectDescription.addEventListener("input",() => {
+
+                projectDescriptionCount.textContent =
+                    `${projectDescription.value.length} / 400`;
+
+            });
+
+        }
+
+        const socket=io();
+
+        socket.on("connect",()=>{
+            socket.emit("joinWorkspaceRoom",{
+                workspaceId:"<%= workspace._id %>"
+            })
+        })
+        socket.on("workspaceRoomDashJoined",(msg)=>{
+            console.log(msg)
+        })
+        socket.on("workspaceDashRoomError",(msg)=>{
+            console.log("Error in joining workspace dashboard room",msg)
+        })
+
+        socket.on("memberRemoved",(data)=>{
+            if(data.confirm){
+                window.location.reload();
+            }
+        })
+
+        socket.on("workspaceDeleted",(msg)=>{
+            if(msg && typeof msg === 'string'){
+                window.location.href="/workspaces"
+            }
+        })
+
+        socket.on("disconnect",(reason)=>{
+            if(reason === "io server disconnect") {
+                window.location.href="/login";
+            }
+        })
+        const projectAccessModal =
+            document.getElementById("projectAccessModal");
+
+        function showProjectAccessModal(button) {
+            projectAccessModal.classList.add("active");
+        }
+        function closeProjectAccessModal() {
+            projectAccessModal.classList.remove("active");
+        }
+        projectAccessModal.addEventListener("click", (e) => {
+            if (e.target === projectAccessModal) {
+                closeProjectAccessModal();
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeProjectAccessModal();
+            }
+        });
+
+        const deleteModel=document.getElementById("deleteWorkspaceModal");
+
+        function openDeleteModel(){
+            deleteModel.classList.add("active");
+        }
+
+        function closeDeleteModel() {
+            deleteModel.classList.remove("active");
+        }
+
+        deleteModel.addEventListener("click",(e)=>{
+            if(e.target === deleteModel){
+                deleteModel.classList.remove("active");
+            }
+        })
+
+        document.addEventListener("keydown",(e)=>{
+            if(e.key === "Escape") {
+                deleteModel.classList.remove("active");
+            }
+        })
+
+        <% if (typeof projectError !== "undefined" &&projectError) { %>
+
+            openProjectModal();
+
+        <% } %>
+
+        
+    </script>
+
+</body>
+
+</html>

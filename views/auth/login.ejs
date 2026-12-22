@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | CollabSpace</title>
+
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+
+<body>
+
+    <main class="auth-page">
+
+        <!-- LEFT BRAND SECTION -->
+
+        <section class="brand-panel">
+
+            <div class="brand-content">
+
+                <a href="/" class="brand-logo">
+                    <div class="logo-icon">C</div>
+                    <span>CollabSpace</span>
+                </a>
+
+                <div class="brand-copy">
+
+                    <span class="eyebrow">WORK BETTER, TOGETHER</span>
+
+                    <h1>
+                        Bring your team,
+                        <span>projects and ideas</span>
+                        together.
+                    </h1>
+
+                    <p>
+                        Organize projects, manage tasks, collaborate with your
+                        team and keep everything moving from one workspace.
+                    </p>
+
+                </div>
+
+
+                <!-- FEATURES -->
+
+                <div class="feature-list">
+
+                    <div class="feature-item">
+
+                        <div class="feature-icon">
+                            ✓
+                        </div>
+
+                        <div>
+                            <h3>Organize your projects</h3>
+                            <p>Keep tasks, projects and teamwork in one place.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <div class="feature-icon">
+                            ✓
+                        </div>
+
+                        <div>
+                            <h3>Collaborate in real time</h3>
+                            <p>Stay connected with your team as work happens.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="feature-item">
+
+                        <div class="feature-icon">
+                            ✓
+                        </div>
+
+                        <div>
+                            <h3>Stay focused</h3>
+                            <p>Know what needs attention and keep work moving.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="brand-footer">
+                <span>© 2026 CollabSpace</span>
+                <span>Built for productive teams.</span>
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT LOGIN SECTION -->
+
+        <section class="form-panel">
+
+            <div class="form-wrapper">
+
+
+                <!-- MOBILE BRAND -->
+
+                <a href="/" class="mobile-brand">
+                    <div class="logo-icon">C</div>
+                    <span>CollabSpace</span>
+                </a>
+
+
+                <!-- HEADING -->
+
+                <div class="form-heading">
+
+                    <span class="form-eyebrow">WELCOME BACK</span>
+
+                    <h2>Sign in to your account</h2>
+
+                    <p>
+                        Continue to your workspace and get back to collaborating.
+                    </p>
+
+                </div>
+
+
+                <!-- SERVER ERROR -->
+
+                <% if (typeof error !== "undefined" && error) { %>
+
+                    <div class="form-message error">
+
+                        <span class="message-icon">!</span>
+
+                        <span><%= error %></span>
+
+                    </div>
+
+                <% } %>
+
+
+                <!-- LOGIN FORM -->
+
+                <form action="/login" method="POST" class="login-form">
+
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email address
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <div class="password-label">
+
+                            <label for="password">
+                                Password
+                            </label>
+
+                            <a href="/forgot-password">
+                                Forgot password?
+                            </a>
+
+                        </div>
+
+
+                        <div class="input-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- OPTIONS -->
+
+                    <div class="form-options">
+
+                        <label class="remember-option">
+
+                            <input
+                                type="checkbox"
+                                name="remember"
+                            >
+
+                            <span>Remember me</span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- BUTTON -->
+
+                    <button type="submit" class="login-button">
+
+                        <span>Sign in</span>
+
+                        <span class="button-arrow">→</span>
+
+                    </button>
+
+                </form>
+
+
+                <!-- REGISTER -->
+
+                <div class="register-section">
+
+                    <span>New to CollabSpace?</span>
+
+                    <a href="/register">
+                        Create an account
+                    </a>
+
+                </div>
+
+
+                <!-- SECURITY NOTE -->
+
+                <div class="security-note">
+
+                    <span class="security-icon">✓</span>
+
+                    <span>
+                        Your account is protected with secure authentication.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

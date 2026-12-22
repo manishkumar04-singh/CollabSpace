@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks | CollabSpace</title>
+
+    <link rel="stylesheet" href="/css/sidebar.css">
+    <link rel="stylesheet" href="/css/my-tasks.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <%- include("partials/sidebar",{currentPath:''}) %>
+
+    <main class="main-content">
+
+        <!-- PAGE HEADER -->
+        <section class="tasks-header">
+
+            <div>
+                <span class="page-label">WORK MANAGEMENT</span>
+                <h1>My Tasks</h1>
+                <p>Manage and track all your assigned tasks in one place.</p>
+            </div>
+
+            <a href="/workspaces" class="workspace-btn">
+                <i class="fa-solid fa-plus"></i>
+                Explore Workspaces
+            </a>
+
+        </section>
+
+
+        <!-- TASK STATISTICS -->
+        <section class="task-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon total-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <div>
+                    <p>Total Tasks</p>
+                    <h2><%= stats.total %></h2>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon todo-icon">
+                    <i class="fa-regular fa-circle"></i>
+                </div>
+
+                <div>
+                    <p>To-Do</p>
+                    <h2><%= stats.todo %></h2>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon progress-icon">
+                    <i class="fa-solid fa-spinner"></i>
+                </div>
+
+                <div>
+                    <p>In Progress</p>
+                    <h2><%= stats.inProgress %></h2>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon completed-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <p>Completed</p>
+                    <h2><%= stats.completed %></h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- TASK TOOLBAR -->
+        <section class="tasks-toolbar">
+
+            <div class="toolbar-heading">
+                <div>
+                    <h2>All Assigned Tasks</h2>
+                    <p>Keep track of your work and progress.</p>
+                </div>
+
+                <span class="task-count">
+                    <%= myTasks.length %> Tasks
+                </span>
+            </div>
+
+
+            <div class="task-controls">
+
+                <div class="task-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="taskSearch"
+                        placeholder="Search tasks..."
+                    >
+                </div>
+
+
+                <div class="status-filter">
+                    <i class="fa-solid fa-filter"></i>
+
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="TO-DO">To-Do</option>
+                        <option value="In-Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TASK LIST -->
+        <section class="tasks-container">
+
+            <div class="tasks-grid" id="tasksGrid">
+
+                <% if (myTasks.length > 0) { %>
+
+                    <% myTasks.forEach(task => { %>
+                        <a href="/workspace/<%= task.workspaceId %>/project/<%= task.projectId %>/tasks/<%= task._id %>" class="task-card-link">
+                            <article class="task-card" data-title="<%= task.title %>" data-status="<%= task.status %>">
+                        
+                                <div class="task-card-top">
+                        
+                                    <span class="task-status
+                                                            <%= task.status === 'Completed' ? 'status-completed' :
+                                                            task.status === 'In-Progress' ? 'status-progress' :
+                                                            'status-todo' %>">
+                        
+                                        <%= task.status==='TO-DO' ? 'To-Do' : task.status %>
+                        
+                                    </span>
+                        
+                                    <button class="task-menu" type="button" aria-label="Task options">
+                                        <i class="fa-solid fa-ellipsis"></i>
+                                    </button>
+                        
+                                </div>
+                        
+                        
+                                <div class="task-information">
+                        
+                                    <h3>
+                                        <%= task.title %>
+                                    </h3>
+                        
+                                    <p class="task-description">
+                                        <%= task.description || 'No description provided.' %>
+                                    </p>
+                        
+                                </div>
+                        
+                        
+                                <div class="task-project">
+                        
+                                    <div class="project-icon">
+                                        <i class="fa-solid fa-folder"></i>
+                                    </div>
+                        
+                                    <div>
+                                        <span>Project</span>
+                                        <h4>
+                                            <%= task.projectName %>
+                                        </h4>
+                                    </div>
+                        
+                                </div>
+                        
+                        
+                                <div class="task-card-bottom">
+                        
+                                    <div class="task-workspace">
+                                        <i class="fa-solid fa-users"></i>
+                                        <span>
+                                            <%= task.workspaceName %>
+                                        </span>
+                                    </div>
+                        
+                                    <div class="task-date">
+                                        <i class="fa-regular fa-calendar"></i>
+                                        <span>
+                                            <%= task.dueDate || 'No due date' %>
+                                        </span>
+                                    </div>
+                        
+                                </div>
+                        
+                            </article>
+                        </a>
+
+                    <% }) %>
+
+                <% } else { %>
+
+                    <div class="empty-tasks">
+
+                        <div class="empty-icon">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+
+                        <h3>No tasks assigned yet</h3>
+
+                        <p>
+                            Tasks assigned to you across your workspaces
+                            will appear here.
+                        </p>
+
+                        <a href="/workspaces">
+                            Explore Workspaces
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                <% } %>
+
+            </div>
+
+
+            <!-- NO SEARCH RESULTS -->
+            <div class="no-results" id="noResults">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h3>No matching tasks found</h3>
+                <p>Try changing your search or status filter.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="/js/sidebar.js"></script>
+
+    <script>
+
+        const taskSearch = document.getElementById("taskSearch");
+        const statusFilter = document.getElementById("statusFilter");
+        const taskCards = document.querySelectorAll(".task-card");
+        const noResults = document.getElementById("noResults");
+
+        function filterTasks() {
+
+            const searchValue = taskSearch.value.toLowerCase().trim();
+            const selectedStatus = statusFilter.value;
+
+            let visibleCount = 0;
+
+            taskCards.forEach(card => {
+
+                const title = card.dataset.title.toLowerCase();
+                const status = card.dataset.status;
+
+                const matchesSearch = title.includes(searchValue);
+
+                const matchesStatus =
+                    selectedStatus === "all" ||
+                    status === selectedStatus;
+
+                if (matchesSearch && matchesStatus) {
+
+                    card.style.display = "flex";
+                    visibleCount++;
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+            noResults.style.display =
+                visibleCount === 0 && taskCards.length > 0
+                    ? "block"
+                    : "none";
+
+        }
+
+        taskSearch.addEventListener("input", filterTasks);
+        statusFilter.addEventListener("change", filterTasks);
+
+    </script>
+
+</body>
+</html>

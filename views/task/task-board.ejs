@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="csrf-token" content="<%= csrfToken %>">
+
+    <title>Task Board | CollabSpace</title>
+
+    <link rel="stylesheet" href="/css/task-board.css">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-logo">C</div>
+
+                <div>
+                    <h2>CollabSpace</h2>
+                    <span>Team workspace</span>
+                </div>
+            </div>
+
+
+            <div class="workspace-switcher">
+
+                <div class="workspace-icon">
+                    <%= workspace?.name?.charAt(0).toUpperCase() || "W" %>
+                </div>
+
+                <div class="workspace-switcher-info">
+                    <strong>
+                        <%= workspace?.name || "Workspace" %>
+                    </strong>
+
+                    <span>Workspace</span>
+                </div>
+
+                <span class="switcher-arrow">⌄</span>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                <a href="/workspace/<%= workspace?._id || '' %>">
+                    <span>⌂</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="/workspace/<%=workspace._id %>/project/<%= project._id %>/task">
+                    <span>✓</span>
+                    <span>Tasks</span>
+                </a>
+
+                <a href="/workspace/<%=workspace._id %>/chat">
+                    <span>◉</span>
+                    <span>Messages</span>
+                </a>
+
+                <a href="/workspace/<%=workspace._id %>/activity">
+                    <span>◷</span>
+                    <span>Activity</span>
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a href="/settings">
+                    <span>⚙</span>
+                    <span>Settings</span>
+                </a>
+
+                <a href="/logout">
+                    <span>↪</span>
+                    <span>Logout</span>
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================= MAIN ================= -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button class="mobile-menu-button" type="button">
+                        ☰
+                    </button>
+
+                    <div class="topbar-title">
+                        <span>Project</span>
+                        <strong>
+                            <%= project?.name || "Project Board" %>
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <button class="icon-button" type="button" aria-label="Notifications">
+                        ♧
+                    </button>
+
+                    <div class="user-avatar">
+                        <%= user?.name?.charAt(0).toUpperCase() || "U" %>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+
+            <section class="page-content">
+
+
+                <!-- BREADCRUMB -->
+
+                <div class="breadcrumb">
+
+                    <a href="/workspace/<%= workspace?._id || '' %>">
+                        <%= workspace?.name || "Workspace" %>
+                    </a>
+
+                    <span>/</span>
+
+                    <a href="#">
+                        <%= project?.name || "Project" %>
+                    </a>
+
+                    <span>/</span>
+
+                    <strong>Tasks</strong>
+
+                </div>
+
+
+                <!-- PROJECT HEADER -->
+
+                <section class="project-header">
+
+                    <div class="project-header-left">
+
+                        <a
+                            href="#"
+                            class="back-button"
+                            aria-label="Back to project"
+                        >
+                            ←
+                        </a>
+
+
+                        <div class="project-icon">
+                            ✓
+                        </div>
+
+
+                        <div class="project-heading">
+
+                            <div class="heading-row">
+
+                                <h1>
+                                    <%= project?.name || "Project Board" %>
+                                </h1>
+
+                                <span class="project-status">
+                                    <%= project?.status || "Active" %>
+                                </span>
+
+                            </div>
+
+                            <p>
+                                Manage tasks, assignments and project progress.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="primary-button add-task-button"
+                    >
+                        <span>+</span>
+                        Add Task
+                    </button>
+
+                </section>
+
+
+                <!-- STATS -->
+
+                <section class="task-stats">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon total">
+                            #
+                        </div>
+
+                        <div>
+                            <span>Total Tasks</span>
+                            <strong><%= task.length %></strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon todo">
+                            ○
+                        </div>
+
+                        <div>
+                            <span>To Do</span>
+                            <strong><%= todoList.length %></strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon progress">
+                            ◐
+                        </div>
+
+                        <div>
+                            <span>In Progress</span>
+                            <strong><%= inprogressList.length %></strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon completed">
+                            ✓
+                        </div>
+
+                        <div>
+                            <span>Completed</span>
+                            <strong><%= completedList.length %></strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- KANBAN BOARD -->
+
+                <section class="kanban-section">
+
+
+                    <!-- TODO -->
+
+                    <div class="kanban-column todo-column">
+
+                        <div class="column-header">
+
+                            <div class="column-title">
+
+                                <span class="column-dot todo-dot"></span>
+
+                                <h2>To Do</h2>
+
+                                <span class="task-count">
+                                    <%= todoList.length %>
+                                </span>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="column-add"
+                                aria-label="Add task to To Do"
+                            >
+                                +
+                            </button>
+
+                        </div>
+                    
+
+                        <div class="task-list" data-status="TO-DO">
+
+                        <% if (!(todoList.length === 0)) { %>
+                            
+                            <% todoList.forEach(item =>{ %>
+                            <a href="/workspace/<%= workspace._id %>/project/<%= project._id %>/tasks/<%= item._id %>" 
+                                 data-status="TO-DO">
+                                <article class="task-card" data-task-id="<%= item._id %>" draggable="true">
+                            
+                                    <div class="task-card-top">
+                            
+                                        <span class="priority <%= item.priority === 'High' ? 'high':  
+                                            item.priority === 'Low' ? 'low': 'medium' %>" >
+                                            <%= item.priority %>
+                                        </span>
+                            
+                                        <button type="button" class="task-menu" aria-label="Task options">
+                                            ⋮
+                                        </button>
+                            
+                                    </div>
+                            
+                            
+                                    <h3>
+                                        <%= item.title %>
+                                    </h3>
+                            
+                                    <p>
+                                        <%= item.description %>
+                                    </p>
+                            
+                            
+                                    <div class="task-card-footer">
+                            
+                                        <div class="assignee">
+                            
+                                            <div class="avatar purple">
+                                                <%= item.creatorName.charAt(0).toUpperCase() %>
+                                            </div>
+                            
+                                            <span>
+                                                <%= item.creatorName %>
+                                            </span>
+                            
+                                        </div>
+                            
+                            
+                                        <span class="deadline">
+                                            ◷ <%= item.date %>
+                                        </span>
+                            
+                                    </div>
+                            
+                                </article>
+                            </a>
+                            <% }) %>
+                        
+                        <% } else {%>    
+                            <article class="task-card">
+                                <h3>
+                                    No task in TO-DO list.
+                                </h3>
+                                <p>
+                                    Add a task to add in to-do list.
+                                </p>
+                            </article>
+                        <% } %>
+                        </div>
+                    
+
+                        <button type="button" class="column-add-task">
+                            + Add task
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- IN PROGRESS -->
+
+                    <div class="kanban-column progress-column">
+
+                        <div class="column-header">
+
+                            <div class="column-title">
+
+                                <span class="column-dot progress-dot"></span>
+
+                                <h2>In Progress</h2>
+
+                                <span class="task-count">
+                                    <%= inprogressList.length %>
+                                </span>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="column-add"
+                                aria-label="Add task to In Progress"
+                            >
+                                +
+                            </button>
+
+                        </div>
+
+
+                        <div class="task-list" data-status="In-Progress">
+
+                        <% if (!(inprogressList.length === 0)) { %>
+                            <% inprogressList.forEach(item => { %>
+                            <a href="/workspace/<%= workspace._id %>/project/<%= project._id %>/tasks/<%= item._id %>" 
+                                 data-status="In-Progress">
+                                <article class="task-card" data-task-id="<%= item._id %>" draggable="true">
+                            
+                                    <div class="task-card-top">
+                            
+                                        <span class="priority high">
+                                            <%= item.priority %>
+                                        </span>
+                            
+                                        <button type="button" class="task-menu">
+                                            ⋮
+                                        </button>
+                            
+                                    </div>
+                            
+                            
+                                    <h3>
+                                        <%= item.title %>
+                                    </h3>
+                            
+                                    <p>
+                                        <%= item.description %>
+                                    </p>
+                            
+                            
+                                    <div class="task-card-footer">
+                            
+                                        <div class="assignee">
+                            
+                                            <div class="avatar purple">
+                                                <%= item.creatorName.charAt(0).toUpperCase() %>
+                                            </div>
+                            
+                                            <span>
+                                                <%= item.creatorName %>
+                                            </span>
+                            
+                                        </div>
+                            
+                            
+                                        <span class="deadline">
+                                            ◷ <%= item.date %>
+                                        </span>
+                            
+                                    </div>
+                            
+                                </article>
+                            </a>
+                            <% }) %>
+                        <% } else {%>    
+                            <article class="task-card">
+                                <h3>
+                                    No task in in-Progress list.
+                                </h3>
+                                <p>
+                                    Add a task to add in in-Progress list.
+                                </p>
+                            </article>
+                        <% } %>
+
+
+                        </div>
+
+
+                        <button type="button" class="column-add-task">
+                            + Add task
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- COMPLETED -->
+
+                    <div class="kanban-column completed-column">
+
+                        <div class="column-header">
+
+                            <div class="column-title">
+
+                                <span class="column-dot completed-dot"></span>
+
+                                <h2>Completed</h2>
+
+                                <span class="task-count">
+                                    <%= completedList.length %>
+                                </span>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="column-add"
+                                aria-label="Add task to Completed"
+                            >
+                                +
+                            </button>
+
+                        </div>
+
+
+                        <div class="task-list" data-status="Completed">
+                        <% if (!(completedList.length === 0)) { %>
+                            <% completedList.forEach(item => { %>
+                            <a href="/workspace/<%= workspace._id %>/project/<%= project._id %>/tasks/<%= item._id %>" 
+                                 data-status="Completed">
+                                <article class="task-card completed-card" data-task-id="<%= item._id %>" draggable="true">
+                            
+                                    <div class="task-card-top">
+                            
+                                        <span class="priority medium">
+                                            <%= item.priority %>
+                                        </span>
+                            
+                                        <button type="button" class="task-menu">
+                                            ⋮
+                                        </button>
+                            
+                                    </div>
+                            
+                            
+                                    <h3>
+                                        <%= item.title %>
+                                    </h3>
+                            
+                                    <p>
+                                        <%= item.description %>
+                                    </p>
+                            
+                            
+                                    <div class="task-card-footer">
+                            
+                                        <div class="assignee">
+                            
+                                            <div class="avatar purple">
+                                                <%= item.creatorName.charAt(0).toUpperCase() %>
+                                            </div>
+                            
+                                            <span>
+                                                <%= item.creatorName %>
+                                            </span>
+                            
+                                        </div>
+                            
+                            
+                                        <span class="completed-label">
+                                            ✓ Done
+                                        </span>
+                            
+                                    </div>
+                            
+                                </article>
+                            </a>
+                            <% }) %>
+                        <% } else {%>    
+                            <article class="task-card">
+                                <h3>
+                                    No task has benn completed upto now.
+                                </h3>
+                            </article>
+                        <% } %>
+
+
+                        </div>
+
+
+                        <button type="button" class="column-add-task">
+                            + Add task
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EMPTY STATE INFORMATION -->
+
+                <section class="board-tip">
+
+                    <div class="tip-icon">
+                        ✦
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Keep your project moving
+                        </strong>
+
+                        <p>
+                            Create tasks, assign them to team members,
+                            and move them through each stage as work
+                            progresses.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- MOBILE NAV -->
+
+    <nav class="mobile-bottom-nav">
+
+        <a href="#">
+            <span>⌂</span>
+            <small>Home</small>
+        </a>
+
+        <a href="#" class="active">
+            <span>▦</span>
+            <small>Projects</small>
+        </a>
+
+        <a href="#">
+            <span>✓</span>
+            <small>Tasks</small>
+        </a>
+
+        <a href="#">
+            <span>◉</span>
+            <small>Chat</small>
+        </a>
+
+        <a href="#">
+            <span>☰</span>
+            <small>More</small>
+        </a>
+
+    </nav>
+
+    <% if ( (typeof taskUpdateMsg !=="undefined" && taskUpdateMsg) ) { %>
+    
+        <div id="memberToast" class="member-toast <%= (typeof taskUpdateMsg !== " undefined" && taskUpdateMsg )
+            ? "toast-success" : "toast-error" %>"
+            role="alert"
+            >
+    
+            <div class="toast-status-icon">
+    
+                <% if (typeof taskUpdateMsg !=="undefined" && taskUpdateMsg) { %>
+                    ✓
+                    <% } else { %>
+                        !
+                        <% } %>
+    
+            </div>
+    
+    
+            <div class="toast-content">
+    
+                <strong>
+                    <%= (typeof taskUpdateMsg !=="undefined" && taskUpdateMsg) ? taskUpdateMsg : "" %>
+                </strong>
+    
+            </div>
+    
+    
+            <button type="button" class="toast-close" id="memberToastClose" aria-label="Close notification"
+                onclick="this.parentElement.remove()">
+                ×
+            </button>
+    
+            <div class="toast-progress"></div>
+    
+        </div>
+    
+        <% } %>
+    <!-- =========================================================
+             CREATE TASK MODAL
+        ========================================================= -->
+    
+    <div class="task-create-modal" id="task-create-modal">
+    
+        <div class="task-create-modal-overlay" id="task-create-modal-overlay"></div>
+    
+        <div class="task-create-modal-box">
+    
+            <!-- Header -->
+            <div class="task-create-modal-header">
+    
+                <div>
+                    <span class="task-modal-eyebrow">
+                        NEW TASK
+                    </span>
+    
+                    <h2>Create a task</h2>
+    
+                    <p>
+                        Add a new task to this project.
+                    </p>
+                </div>
+    
+                <button type="button" class="task-create-modal-close" id="close-task-create-modal" aria-label="Close">
+                    ×
+                </button>
+    
+            </div>
+    
+    
+            <!-- Form -->
+            <form action="/workspace/<%= workspace._id %>/project/<%= project._id %>/task1/create" method="POST"
+                class="task-create-form">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <!-- Error message -->
+    
+                <div class="task-form-error" id="task-form-error">
+                    <span class="task-error-icon">!</span>
+    
+                    <span id="task-form-error-text">
+                        <%= taskDataMsg %>
+                    </span>
+                </div>
+    
+    
+                <!-- Task title -->
+    
+                <div class="task-form-group">
+    
+                    <label for="task-title">
+                        Task title
+                        <span>*</span>
+                    </label>
+    
+                    <input type="text" id="task-title" name="title" placeholder="e.g. Design login page" maxlength="120"
+                        required autocomplete="off">
+    
+                    <small>
+                        Give your task a clear and short title.
+                    </small>
+    
+                </div>
+    
+    
+                <!-- Description -->
+    
+                <div class="task-form-group">
+    
+                    <label for="task-description">
+                        Description
+                    </label>
+    
+                    <textarea id="task-description" name="description" placeholder="Describe what needs to be done..."
+                        maxlength="1000" rows="4"></textarea>
+    
+                    <small>
+                        Add any details that will help complete the task.
+                    </small>
+    
+                </div>
+    
+    
+                <!-- Priority + Deadline -->
+    
+                <div class="task-form-row">
+    
+                    <div class="task-form-group">
+    
+                        <label for="task-priority">
+                            Priority
+                        </label>
+    
+                        <select id="task-priority" name="priority">
+    
+                            <option value="Low">
+                                Low
+                            </option>
+    
+                            <option value="Medium" selected>
+                                Medium
+                            </option>
+    
+                            <option value="High">
+                                High
+                            </option>
+    
+                        </select>
+    
+                    </div>
+    
+    
+                    <div class="task-form-group">
+    
+                        <label for="task-deadline">
+                            Deadline
+                        </label>
+    
+                        <input type="date" id="task-deadline" name="deadline">
+    
+                    </div>
+    
+                </div>
+    
+    
+                <!-- Actions -->
+    
+                <div class="task-create-form-actions">
+    
+                    <button type="button" class="task-cancel-button" id="cancel-task-create-modal">
+                        Cancel
+                    </button>
+    
+                    <button type="submit" class="task-create-submit-button">
+                        <span>+</span>
+                        Create task
+                    </button>
+    
+                </div>
+    
+            </form>
+    
+        </div>
+    
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+        const addTaskBtn1=document.querySelector(".primary-button.add-task-button");
+        const addTaskBtn2=document.querySelectorAll(".column-add-task");
+        const taskCreateModal=document.getElementById("task-create-modal");
+        const closweTaskModal=document.getElementById("close-task-create-modal");
+        const cancelTaskModal=document.getElementById("cancel-task-create-modal");
+        const taskDataError=document.getElementById("task-form-error")
+        function openTaskCreateModal () {
+            taskCreateModal.classList.add("show");
+            document.body.style.overflow="hidden";
+        }
+
+        function closeTaskCreateModal () {
+            taskCreateModal.classList.remove("show");
+            document.body.style.overflow="";
+        }
+
+        <% if(typeof taskDataMsg !== "undefined" && taskDataMsg ) { %>
+            openTaskCreateModal();
+            taskDataError.classList.add("show")
+        <% } %>    
+
+
+        addTaskBtn1.addEventListener("click",openTaskCreateModal);
+        addTaskBtn2.forEach(item=>{
+            item.addEventListener("click",openTaskCreateModal);
+        })
+        
+        closweTaskModal.addEventListener("click",closeTaskCreateModal);
+        cancelTaskModal.addEventListener("click",closeTaskCreateModal);
+
+        let dragTaskId=null;
+        const taskColumn=document.querySelectorAll(".task-card");
+        taskColumn.forEach(card=>{
+            card.addEventListener("dragstart",(event)=>{
+                dragTaskId = event.currentTarget.dataset.taskId;;
+
+                
+            })
+        })
+
+        document.querySelectorAll(".task-list").forEach(column => {
+
+            column.addEventListener("dragover", function(event) {
+
+                event.preventDefault();
+
+            });
+
+        });
+        let newStatus=null;
+        document.querySelectorAll(".task-list").forEach(column => {
+
+            column.addEventListener("drop", function(event) {
+
+                event.preventDefault();
+                /*this.classList.remove("drag-over");*/
+
+                newStatus = this.dataset.status;
+
+                fetch(
+                    `/workspace/<%= workspace._id %>/project/<%= project._id %>/task/${dragTaskId}/status`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded",
+                            "x-csrf-token": document.querySelector('meta[name="csrf-token"]').content
+                        },
+
+                        body: new URLSearchParams({
+                            status: newStatus
+                        })
+                    }
+                ).then(response => {
+
+                    if (!response.ok) {
+                        throw new Error("Failed to update task status.");
+                    }
+
+                    window.location.reload();
+
+                })
+                .catch(error => {
+
+                    console.error("Status update error:", error);
+                    alert("Unable to update task status. Please try again.");
+
+                });
+
+            });
+
+        });
+
+        /*document.querySelectorAll(".task-card").forEach(card => {
+
+            card.addEventListener("dragstart", function() {
+                this.classList.add("dragging");
+            });
+
+            card.addEventListener("dragend", function() {
+                this.classList.remove("dragging");
+            });
+
+        });*/
+        /*document.querySelectorAll(".task-list").forEach(column => {
+
+            column.addEventListener("dragenter", function() {
+                this.classList.add("drag-over");
+             });
+
+            column.addEventListener("dragleave", function(event) {
+
+                if (!this.contains(event.relatedTarget)) {
+                    this.classList.remove("drag-over");
+                }
+
+            });
+
+        });*/
+
+        const socket = io();
+// Register event listeners outside connect
+
+        socket.on("messageReceived", (message) => {
+            console.log("Message:", message);
+        });
+
+        socket.on("roomMessage", (message) => {
+            console.log("Room message received:", message);
+        });
+
+        socket.on("projectRoomError", (data) => {
+            console.log("Error in making room:", data);
+        });
+
+        socket.on("projectTestUpdate", (message) => {
+            console.log("Project room update:", message);
+        });
+
+        socket.on("statusUpadtedMsg", (data) => {
+            console.log("Real-time task update received!");
+            console.log("Task ID:", data.taskId);
+            console.log("New Status:", data.newStatus);
+             
+
+            
+            window.location.reload();
+        });
+
+        socket.on("taskCreateMsg",(data)=>{
+            if(data){
+                try {
+                    window.location.reload()
+                }catch (err){
+                    if(err){
+                        alert ("Unable to show real time status.")
+                    }
+                }
+            }
+        })
+
+        socket.on("deleteUpdatedMsg",(data)=>{
+            console.log("DELETE EVENT RECEIVED!");
+            console.log("DATA:", data);
+            if(data){
+                try {
+                    window.location.reload()
+                }
+                catch (error){
+                    console.log("THe error is :-----",error)
+                    alert("Unable to update task status. Please try again.");
+                }
+            }
+        })
+
+        socket.on("editTaskMsg",(data)=>{
+            try {
+                if(data){
+                    window.location.reload();
+                }
+            }catch(err){
+                if(err) {
+                    alert ("The error in upadating task is:-",err);
+                }
+            }
+        })
+
+        socket.on("connect", () => {
+
+            console.log("Connected to Socket.IO server:", socket.id);
+
+
+            socket.emit("joinProjectRoom", {
+                workspaceId: "<%= workspace._id %>",
+                projectId: "<%= project._id %>"
+            });
+
+        });
+        socket.on("disconnect",(reason)=>{
+            if(reason === "io server disconnect") {
+                window.location.href="/login";
+            }
+        })
+
+        
+    </script>
+
+
+</body>
+</html>

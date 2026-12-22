@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Workspaces | CollabSpace</title>
+
+    <link rel="stylesheet" href="/css/workspaces.css">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-top">
+
+                <a href="/overview" class="brand">
+                    <div class="brand-icon">C</div>
+                    <span>CollabSpace</span>
+                </a>
+
+                <nav class="sidebar-nav">
+
+                    <a href="/overview" class="nav-item">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/>
+                            </svg>
+                        </span>
+
+                        <span>Overview</span>
+                    </a>
+
+                    <a href="/workspaces" class="nav-item active">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 5a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/>
+                            </svg>
+                        </span>
+
+                        <span>Workspaces</span>
+                    </a>
+
+                    <a href="/my-tasks" class="nav-item">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 4v8h3V8H7Zm5 0v5h3V8h-3Zm5 0v7h2V8h-2Z"/>
+                            </svg>
+                        </span>
+
+                        <span>My Tasks</span>
+                    </a>
+
+
+                </nav>
+
+            </div>
+
+
+            <!-- SIDEBAR BOTTOM -->
+
+            <div class="sidebar-bottom">
+
+                <div class="upgrade-card">
+
+                    <div class="upgrade-icon">✦</div>
+
+                    <h4>Upgrade your workspace</h4>
+
+                    <p>
+                        Unlock more projects, storage and collaboration features.
+                    </p>
+
+                    <button type="button">
+                        Explore Pro
+                    </button>
+
+
+                </div>
+
+                <a href="/subscription" class="nav-item">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="5" width="18" height="14" rx="2" />
+                            <path d="M3 10h18" />
+                            <path d="M7 15h4" />
+                        </svg>
+                    </span>
+                
+                    <span>Billing & Subscription</span>
+                </a>
+
+                
+                <a href="/logout">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5v-2H5V6h5V4Zm5.6 4.6L14.2 10H9v2h5.2l1.4 1.4L17 12l-1.4-1.4ZM17 7l5 5-5 5v-3h-4v-4h4V7Z"/>
+                        </svg>
+                    </span>
+                    <button type="submit">Logout</button>
+                </a>
+                
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================= MAIN ================= -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="mobile-brand">
+                    <div class="brand-icon">C</div>
+                    <span>CollabSpace</span>
+                </div>
+
+
+                <div class="topbar-actions">
+
+                    <button class="icon-button" type="button" aria-label="Notifications">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 11a2 2 0 0 0 4 0h-4Z"/>
+                        </svg>
+
+                        <span class="notification-dot"></span>
+
+                    </button>
+
+
+                    <div class="user-profile">
+
+                        <div class="avatar">
+                            <%= typeof user !== "undefined" && user.name
+                                ? user.name.charAt(0).toUpperCase()
+                                : "U" %>
+                        </div>
+
+                        <div class="user-info">
+
+                            <strong>
+                                <%= typeof user !== "undefined" && user.name
+                                    ? user.name
+                                    : "User" %>
+                            </strong>
+
+                            <span>Your account</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE -->
+
+            <div class="page-container">
+
+                <!-- HERO -->
+
+                <section class="workspace-hero">
+
+                    <div class="hero-content">
+
+                        <span class="eyebrow">YOUR COLLABORATION HUB</span>
+
+                        <h1>Your workspaces</h1>
+
+                        <p>
+                            Create focused spaces for your teams, projects and
+                            ideas. Everything your team needs starts here.
+                        </p>
+
+                    </div>
+
+
+                    <a href="/workspace/create" class="create-button">
+
+                        <span class="plus-icon">+</span>
+
+                        <span>Create workspace</span>
+
+                    </a>
+
+                </section>
+
+
+                <!-- STATS -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon purple">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 5a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <span>Total workspaces</span>
+
+                            <strong>
+                                <%= typeof workspaces !== "undefined"
+                                    ? workspaces.length
+                                    : 0 %>
+                            </strong>
+                        </div>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon blue">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0ZM4 21a8 8 0 0 1 16 0H4Z"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <span>Owned by you</span>
+
+                            <strong>
+                                <%= typeof ownedCount !== "undefined"
+                                    ? ownedCount
+                                    : 0 %>
+                            </strong>
+                        </div>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon green">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2 15 8l7 .9-5 4.8 1.3 6.8L12 17.3 5.7 20.5 7 13.7 2 8.9 9 8l3-6Z"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <span>Active projects</span>
+
+                            <strong>
+                                <%= typeof projectCount !== "undefined"
+                                    ? projectCount
+                                    : 0 %>
+                            </strong>
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- WORKSPACE SECTION -->
+
+                <section class="workspace-section">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h2>All workspaces</h2>
+
+                            <p>
+                                Select a workspace to continue collaborating.
+                            </p>
+                        </div>
+
+
+                        <div class="search-box">
+
+                            <svg viewBox="0 0 24 24">
+                                <path d="m21 21-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/>
+                            </svg>
+
+                            <input
+                                type="text"
+                                placeholder="Search workspaces..."
+                                aria-label="Search workspaces"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WORKSPACE GRID -->
+
+                    <% if (
+                        typeof workspaces !== "undefined" &&
+                        workspaces.length > 0
+                    ) { %>
+
+                        <div class="workspace-grid">
+
+                            <% workspaces.forEach(workspace => { %>
+
+                                <a
+                                    href="/workspace/<%= workspace._id %>"
+                                    class="workspace-card"
+                                >
+
+                                    <div class="card-top">
+
+                                        <div class="workspace-logo">
+
+                                            <%= workspace.name
+                                                ? workspace.name.charAt(0).toUpperCase()
+                                                : "W" %>
+
+                                        </div>
+
+
+                                        <span class="role-badge">
+
+                                            <%= workspace.ownerId &&
+                                                typeof user !== "undefined" &&
+                                                workspace.ownerId.toString() === user._id.toString()
+                                                ? "OWNER"
+                                                : "MEMBER" %>
+
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="workspace-card-content">
+
+                                        <h3>
+                                            <%= workspace.name %>
+                                        </h3>
+
+                                        <p>
+                                            Collaborate with your team and manage
+                                            everything from one workspace.
+                                        </p>
+
+                                    </div>
+
+
+                                    <div class="workspace-meta">
+
+                                        <div class="member-stack">
+
+                                            <span class="member-avatar">A</span>
+                                            <span class="member-avatar">M</span>
+                                            <span class="member-avatar">+</span>
+
+                                        </div>
+
+                                        <span class="member-count">
+
+                                            <%= workspace.members
+                                                ? workspace.members.length + 1
+                                                : 1 %>
+                                            members
+
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="card-footer">
+
+                                        <span>Open workspace</span>
+
+                                        <span class="arrow">→</span>
+
+                                    </div>
+
+                                </a>
+
+                            <% }) %>
+
+                        </div>
+
+                    <% } else { %>
+
+
+                        <!-- EMPTY STATE -->
+
+                        <div class="empty-state">
+
+                            <div class="empty-visual">
+
+                                <div class="visual-card card-one"></div>
+                                <div class="visual-card card-two"></div>
+
+                                <div class="empty-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M4 5a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/>
+                                    </svg>
+                                </div>
+
+                            </div>
+
+
+                            <h3>Create your first workspace</h3>
+
+                            <p>
+                                Workspaces bring your team, projects, tasks and
+                                conversations together in one organized place.
+                            </p>
+
+
+                            <a href="/workspace/create" class="empty-button">
+
+                                <span>+</span>
+                                Create workspace
+
+                            </a>
+
+                        </div>
+
+                    <% } %>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- MOBILE NAVIGATION -->
+
+    <nav class="mobile-navigation">
+
+        <a href="/dashboard">
+            <svg viewBox="0 0 24 24">
+                <path d="M4 13h6V4H4v9Zm0 7h6v-5H4v5Zm10 0h6v-9h-6v9Zm0-16v5h6V4h-6Z"/>
+            </svg>
+
+            <span>Home</span>
+        </a>
+
+
+        <a href="/workspaces" class="active">
+            <svg viewBox="0 0 24 24">
+                <path d="M4 5a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/>
+            </svg>
+
+            <span>Spaces</span>
+        </a>
+
+
+        <a href="#">
+            <svg viewBox="0 0 24 24">
+                <path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
+            </svg>
+
+            <span>Projects</span>
+        </a>
+
+
+        <a href="/logout">
+            <svg viewBox="0 0 24 24">
+                <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5v-2H5V6h5V4Zm7 3 5 5-5 5v-3h-5v-4h5V7Z"/>
+            </svg>
+
+            <span>Logout</span>
+        </a>
+
+    </nav>
+
+
+    <% if ( (typeof removeMsg !=="undefined" && removeMsg) ) {
+        %>
+        
+        <div id="memberToast" class="member-toast <%= (typeof removeMsg !== " undefined" && removeMsg)
+            ? "toast-success" : "toast-error" %>"
+            role="alert"
+            >
+    
+            <div class="toast-status-icon">
+    
+                <% if (typeof removeSuccess !=="undefined" && removeSuccess) { %>
+                    ✓
+                    <% } else { %>
+                        !
+                        <% } %>
+    
+            </div>
+    
+    
+            <div class="toast-content">
+    
+                <strong>
+                    <%= (typeof removeMsg !=="undefined" && removeMsg) ? removeMsg : "" %>
+                </strong>
+    
+            </div>
+    
+    
+            <button type="button" class="toast-close" id="memberToastClose" aria-label="Close notification" onclick="this.parentElement.remove()">
+                ×
+            </button>
+    
+            <div class="toast-progress"></div>
+    
+        </div>
+    
+    <% } %>
+
+</body>
+
+</html>

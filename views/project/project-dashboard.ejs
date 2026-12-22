@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Project | CollabSpace</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/project-dashboard.css"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="project-page">
+
+
+        <!-- =========================================
+             SIDEBAR
+        ========================================== -->
+
+        <aside class="project-sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-mark">
+                    C
+                </div>
+
+                <span>
+                    CollabSpace
+                </span>
+
+            </div>
+
+
+            <div class="sidebar-workspace">
+
+                <span class="workspace-label">
+                    WORKSPACE
+                </span>
+
+                <div class="workspace-switcher">
+
+                    <div class="workspace-avatar">
+                        <%= typeof workspace !== "undefined" &&
+                            workspace.name
+                            ? workspace.name.charAt(0).toUpperCase()
+                            : "W" %>
+                    </div>
+
+                    <div class="workspace-switcher-info">
+
+                        <strong>
+                            <%= typeof workspace !== "undefined" &&
+                                workspace.name
+                                ? workspace.name
+                                : "Workspace" %>
+                        </strong>
+
+                        <span>
+                            Current workspace
+                        </span>
+
+                    </div>
+
+                    <span class="switcher-arrow">
+                        ▾
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <nav class="project-navigation">
+
+                <a
+                    href="/workspace/<%= (typeof workspace !== 'undefined' && workspace) ? workspace._id:'' %>"
+                    class="project-nav-item"
+                >
+                    <span class="nav-icon">←</span>
+                    <span>Workspace</span>
+                </a>
+
+
+                <a
+                    href="/overview"
+                    class="project-nav-item active"
+                >
+                    <span class="nav-icon">▦</span>
+                    <span>Overview</span>
+                </a>
+
+
+                <a
+                    href="/my-tasks"
+                    class="project-nav-item"
+                >
+                    <span class="nav-icon">✓</span>
+                    <span>My-Tasks</span>
+                </a>
+
+
+                <a
+                    href="#members"
+                    class="project-nav-item"
+                >
+                    <span class="nav-icon">♙</span>
+                    <span>Members</span>
+                </a>
+
+
+                <a
+                    href="/activity"
+                    class="project-nav-item"
+                >
+                    <span class="nav-icon">◷</span>
+                    <span>Activity</span>
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="/logout"
+                    class="sidebar-logout"
+                >
+                    <span>↪</span>
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =========================================
+             MAIN AREA
+        ========================================== -->
+
+        <main class="project-main">
+
+
+            <!-- TOPBAR -->
+
+            <header class="project-topbar">
+
+                <div class="mobile-brand">
+
+                    <div class="brand-mark">
+                        C
+                    </div>
+
+                    <strong>
+                        CollabSpace
+                    </strong>
+
+                </div>
+
+
+                <div class="topbar-spacer"></div>
+
+
+                <div class="topbar-user">
+
+                    <div class="topbar-avatar">
+
+                        <%= typeof user !== "undefined" &&
+                            user.name
+                            ? user.name.charAt(0).toUpperCase()
+                            : "U" %>
+
+                    </div>
+
+                    <div class="topbar-user-info">
+
+                        <strong>
+                            <%= typeof user !== "undefined" &&
+                                user.name
+                                ? user.name
+                                : "User" %>
+                        </strong>
+
+                        <span>
+                            Team member
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENT -->
+
+            <div class="project-content">
+
+
+                <!-- =====================================
+                     BREADCRUMB
+                ====================================== -->
+
+                <div class="project-breadcrumb">
+
+                    <a
+                        href="/workspace/<%= (typeof workspace !== 'undefined' && workspace) ? workspace._id:'#' %>"
+                    >
+                        <%= (typeof workspace !== 'undefined' && workspace) ? workspace.name:'' %>
+                    </a>
+
+                    <span>›</span>
+
+                    <span>
+                        Project
+                    </span>
+
+                </div>
+
+
+                <!-- =====================================
+                     PROJECT HERO
+                ====================================== -->
+
+                <section class="project-hero" id="overview">
+
+                    <div class="project-hero-main">
+
+                        <div class="project-icon">
+
+                            <%= typeof project !== "undefined" &&
+                                project.name
+                                ? project.name.charAt(0).toUpperCase()
+                                : "P" %>
+
+                        </div>
+
+
+                        <div class="project-title-area">
+
+                            <div class="project-title-row">
+
+                                <h1>
+
+                                    <%= typeof project !== "undefined" &&
+                                        project.name
+                                        ? project.name
+                                        : "Project Name" %>
+
+                                </h1>
+
+
+                                <span class="project-status <%= (typeof project !== 'undefined' && project.status) ? project.status.toLowerCase(): 'active' %>">
+
+                                    <span></span>
+
+                                    <%= typeof project !== "undefined" &&
+                                        project.status
+                                        ? project.status
+                                        : "Active" %>
+
+                                </span>
+
+                            </div>
+
+
+                            <p>
+
+                                <%= typeof project !== "undefined" &&
+                                    project.description
+                                    ? project.description
+                                    : "No project description has been added yet." %>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="project-hero-actions">
+
+                        <button
+                            type="button"
+                            class="secondary-project-button"
+                        >
+                            Edit project
+                        </button>
+
+                        <button
+                            type="button"
+                            class="primary-project-button"
+                        >
+                            + Add task
+                        </button>
+
+
+                        <% if (typeof ownerShip !=="undefined" && ownerShip) { %>
+                        
+                            <details class="project-menu">
+                        
+                                <summary class="project-menu-button" aria-label="Project options">
+                                    ⋮
+                                </summary>
+                        
+                                <div class="project-menu-dropdown">
+                        
+                                    <button type="button" class="delete-project-option">
+                                        <span>🗑</span>
+                                        Delete project
+                                    </button>
+                        
+                                </div>
+                        
+                            </details>
+                        
+                            <% } %>
+
+
+                    </div>
+
+                </section>
+
+
+                <!-- =====================================
+                     STATS
+                ====================================== -->
+
+                <section class="project-stats">
+
+                    <div class="project-stat-card">
+
+                        <div class="stat-icon purple">
+                            ✓
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Total Tasks
+                            </span>
+
+                            <strong>
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="project-stat-card">
+
+                        <div class="stat-icon blue">
+                            ◷
+                        </div>
+
+                        <div>
+
+                            <span>
+                                In Progress
+                            </span>
+
+                            <strong>
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="project-stat-card">
+
+                        <div class="stat-icon green">
+                            ✓
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Completed
+                            </span>
+
+                            <strong>
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="project-stat-card">
+
+                        <div class="stat-icon orange">
+                            ♙
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Members
+                            </span>
+
+                            <strong>
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =====================================
+                     MAIN GRID
+                ====================================== -->
+
+                <div class="project-dashboard-grid">
+
+
+                    <!-- TASK PREVIEW -->
+
+                    <section class="project-panel tasks-panel" id="tasks">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <h2>
+                                    Tasks
+                                </h2>
+
+                                <p>
+                                    Track the work being done on this project.
+                                </p>
+
+                            </div>
+
+
+                            <a
+                                href="#"
+                                class="panel-link"
+                            >
+                                View all
+                            </a>
+
+                        </div>
+
+
+                        <div class="task-empty-state">
+
+                            <div class="empty-task-icon">
+                                ✓
+                            </div>
+
+                            <h3>
+                                No tasks yet
+                            </h3>
+
+                            <p>
+                                Create your first task and start
+                                organizing the project work.
+                            </p>
+
+                            <button
+                                type="button"
+                                class="empty-primary-button"
+                            >
+                                + Create task
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- PROJECT INFORMATION -->
+
+                    <section class="project-panel info-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <h2>
+                                    Project information
+                                </h2>
+
+                                <p>
+                                    Basic project details.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="project-info-list">
+
+                            <div class="project-info-row">
+
+                                <span>
+                                    Status
+                                </span>
+
+                                <strong class="info-status">
+                                    <span></span>
+                                    <%= typeof project !== "undefined" &&
+                                        project.status
+                                        ? project.status
+                                        : "Active" %>
+                                </strong>
+
+                            </div>
+
+
+                            <div class="project-info-row">
+
+                                <span>
+                                    Created by
+                                </span>
+
+                                <strong>
+                                    Project creator
+                                </strong>
+
+                            </div>
+
+
+                            <div class="project-info-row">
+
+                                <span>
+                                    Created
+                                </span>
+
+                                <strong>
+                                    Recently
+                                </strong>
+
+                            </div>
+
+
+                            <div class="project-info-row">
+
+                                <span>
+                                    Workspace
+                                </span>
+
+                                <strong>
+                                    <%= (typeof workspace !== 'undefined' && workspace) ? workspace.name:'' %>
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- MEMBERS -->
+
+                    
+                    <section class="project-panel members-panel" id="members">
+                    
+                        <!-- PANEL HEADER -->
+                    
+                        <div class="panel-heading members-heading">
+                    
+                            <div>
+                                <h2>
+                                    Project members
+                                </h2>
+                    
+                                <p>
+                                    People working on this project.
+                                </p>
+                            </div>
+                    
+                    
+                            <% if (typeof ownerShip !=="undefined" && ownerShip) { %>
+                    
+                                <button type="button" class="panel-action-button" id="open-project-member-modal">
+                                    <span>+</span>
+                                    Add member
+                                </button>
+                    
+                                <% } %>
+                    
+                        </div>
+                    
+                    
+                        <!-- MEMBERS CONTENT -->
+                    
+                        <% if ( typeof projectMembers !=="undefined" && projectMembers && projectMembers.length> 0
+                            ) { %>
+                    
+                    
+                            <div class="project-members-list">
+                    
+                                <% projectMembers.forEach((member, index)=> { %>
+                    
+                                    <div class="project-member-card">
+                    
+                                        <!-- AVATAR -->
+                    
+                                        <div class="project-member-avatar">
+                    
+                                            <% if (member.profileImage) { %>
+                    
+                                                <img src="<%= member.profileImage %>" alt="<%= member.name %>">
+                    
+                                                <% } else { %>
+                    
+                                                    <span>
+                                                        <%= member.name ? member.name.charAt(0).toUpperCase() : "U" %>
+                                                    </span>
+                    
+                                                    <% } %>
+                    
+                                        </div>
+                    
+                    
+                                        <!-- MEMBER INFORMATION -->
+                    
+                                        <div class="project-member-info">
+                    
+                                            <h3>
+                                                <%= member.name || "Unknown User" %>
+                                            </h3>
+                    
+                                            <p>
+                                                <%= member.email || "No email available" %>
+                                            </p>
+                    
+                                        </div>
+                    
+                    
+                                        <!-- MEMBER ROLE -->
+                    
+                                        <div class="project-member-role">
+                    
+                                            <% if ( project && project.creatorId && member.userId &&
+                                                project.creatorId.toString()===member.userId.toString() ) { %>
+                    
+                                                <span class="member-role owner">
+                                                    Project creator
+                                                </span>
+                    
+                                                <% } else { %>
+                    
+                                                    <span class="member-role member">
+                                                        Member
+                                                    </span>
+                    
+                                                    <% } %>
+                    
+                                        </div>
+                    
+                    
+                                        <!-- MEMBER MENU -->
+                    
+                                        <% if ( typeof ownerShip !=="undefined" && ownerShip && project && project.creatorId &&
+                                            member.userId && project.creatorId.toString() !==member.userId.toString() ) { %>
+                    
+                                            <div class="member-actions">
+                    
+                                                <button type="button" class="member-menu-button" aria-label="Member options"
+                                                    onclick="toggleProjectMemberMenu('<%= index %>')">
+                                                    ⋮
+                                                </button>
+                    
+                    
+                                                <div class="member-menu" id="project-member-menu-<%= index %>">
+                                                <form action="/workspace/<%= workspace._id %>/project/<%= project._id %>/remove/member" method="POST" >
+                                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                                    <input type="hidden" name="userId" value="<%= member.userId %>" >
+                                                    <button type="submit" class="remove-project-member-option"
+                                                        data-user-id="<%= member.userId %>" data-user-name="<%= member.name %>">
+                                                        Remove from project
+                                                    </button>
+                                                </form>
+                                                </div>
+                    
+                                            </div>
+                    
+                                            <% } %>
+                    
+                                    </div>
+                    
+                                    <% }) %>
+                    
+                            </div>
+                    
+                    
+                            <!-- MEMBER COUNT -->
+                    
+                            <div class="members-footer">
+                    
+                                <span>
+                                    <strong>
+                                        <%= projectMembers.length %>
+                                    </strong>
+                                    <%= projectMembers.length===1 ? "member" : "members" %>
+                                        working on this project
+                                </span>
+                    
+                            </div>
+                    
+                    
+                            <% } else { %>
+                    
+                    
+                                <!-- EMPTY STATE -->
+                    
+                                <div class="project-members-empty">
+                    
+                                    <div class="members-empty-icon">
+                                        ♙
+                                    </div>
+                    
+                                    <h3>
+                                        No project members yet
+                                    </h3>
+                    
+                                    <p>
+                                        Add workspace members to this project so you can
+                                        assign tasks and collaborate with them.
+                                    </p>
+                    
+                    
+                                    <% if ( typeof ownerShip !=="undefined" && ownerShip ) { %>
+                    
+                                        <button type="button" class="empty-add-member-button" id="open-project-member-modal-empty">
+                                            <span>+</span>
+                                            Add first member
+                                        </button>
+                    
+                                        <% } %>
+                    
+                                </div>
+                    
+                    
+                                <% } %>
+                    
+                    </section>
+
+
+                    <!-- ACTIVITY -->
+
+                    <section
+                        class="project-panel activity-panel"
+                        id="activity"
+                    >
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <h2>
+                                    Recent activity
+                                </h2>
+
+                                <p>
+                                    Latest project updates.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="activity-empty">
+
+                            <div class="activity-empty-icon">
+                                ◷
+                            </div>
+
+                            <p>
+                                No recent activity.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <!-- =========================================
+             MOBILE BOTTOM NAV
+        ========================================== -->
+
+        <nav class="mobile-project-nav">
+
+            <a
+                href="/workspace/<%= (typeof workspace !== 'undefined' && workspace) ? workspace._id:''%>"
+            >
+                <span>←</span>
+                Workspace
+            </a>
+
+            <a
+                href="#overview"
+                class="active"
+            >
+                <span>▦</span>
+                Overview
+            </a>
+
+            <a href="#tasks">
+                <span>✓</span>
+                Tasks
+            </a>
+
+            <a href="#activity">
+                <span>◷</span>
+                Activity
+            </a>
+
+        </nav>
+
+    </div>
+
+    <!-- ADD PROJECT MEMBER MODAL -->
+    
+    <div class="project-member-modal" id="project-member-modal">
+    
+        <div class="project-member-modal-overlay" id="project-member-modal-overlay"></div>
+    
+        <div class="project-member-modal-box">
+    
+            <!-- Header -->
+            <div class="project-member-modal-header">
+    
+                <div>
+                    <span class="modal-eyebrow">PROJECT TEAM</span>
+    
+                    <h2>Add project member</h2>
+    
+                    <p>
+                        Select a workspace member to add to this project.
+                    </p>
+                </div>
+    
+                <button type="button" class="project-member-modal-close" id="close-project-member-modal" aria-label="Close">
+                    ×
+                </button>
+    
+            </div>
+    
+    
+    
+    
+            <!-- Member List -->
+            <div class="workspace-member-list" id="workspace-member-list">
+    
+                <% if ( typeof workspaceMembers !=="undefined" && workspaceMembers && workspaceMembers.length> 0
+                    ) { %>
+    
+                    <% workspaceMembers.forEach((member)=> { %>
+    
+                        <div class="workspace-member-item" data-member-name="<%= (member.name || '').toLowerCase() %>"
+                            data-member-email="<%= (member.email || '').toLowerCase() %>">
+    
+                            <!-- Avatar -->
+                            <div class="workspace-member-avatar">
+    
+                                <% if (member.profileImage) { %>
+    
+                                    <img src="<%= member.profileImage %>" alt="<%= member.name %>">
+    
+                                    <% } else { %>
+    
+                                        <span>
+                                            <%= member.name ? member.name.charAt(0).toUpperCase() : "U" %>
+                                        </span>
+    
+                                        <% } %>
+    
+                            </div>
+    
+    
+                            <!-- User information -->
+                            <div class="workspace-member-info">
+    
+                                <h3>
+                                    <%= member.name || "Unknown User" %>
+                                </h3>
+    
+                                <p>
+                                    <%= member.email || "No email available" %>
+                                </p>
+    
+                            </div>
+    
+    
+                            <!-- Add / Added -->
+                            <div class="workspace-member-action">
+    
+                                <% if (member.alreadyAdded) { %>
+    
+                                    <span class="member-added-badge">
+                                        ✓ Added
+                                    </span>
+    
+                                    <% } else { %>
+    
+                                        <form action="/workspace/<%= workspace._id %>/project/<%= project._id %>/member/add"
+                                            method="POST">
+                                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    
+                                            <input type="hidden" name="userId" value="<%= member.userId %>">
+    
+                                            <button type="submit" class="add-project-member-button">
+                                                Add
+                                            </button>
+    
+                                        </form>
+    
+                                        <% } %>
+    
+                            </div>
+    
+                        </div>
+    
+                        <% }) %>
+    
+    
+                            <!-- No search result -->
+                            <div class="no-member-search-result" id="no-member-search-result">
+                                <div class="no-result-icon">⌕</div>
+    
+                                <h3>No member found</h3>
+    
+                                <p>
+                                    Try searching with another name or email.
+                                </p>
+                            </div>
+    
+    
+                    <% } else { %>
+    
+                                <div class="workspace-members-empty">
+    
+                                    <div class="empty-member-icon">
+                                        ♙
+                                    </div>
+    
+                                    <h3>No workspace members</h3>
+    
+                                    <p>
+                                        Add members to the workspace before adding
+                                        them to this project.
+                                    </p>
+    
+                                </div>
+    
+                    <% } %>
+    
+            </div>
+    
+    
+            <!-- Footer -->
+            <div class="project-member-modal-footer">
+    
+                <span>
+                    Workspace members can be added to this project.
+                </span>
+    
+                <button type="button" class="modal-cancel-button" id="cancel-project-member-modal">
+                    Close
+                </button>
+    
+            </div>
+    
+        </div>
+    
+    </div>
+
+    <% if ( (typeof removeMsg !=="undefined" && removeMsg) ) {
+        %>
+        
+        <div id="memberToast" class="member-toast <%= (typeof removeMsg !== " undefined" && removeMsg)
+            ? "toast-success" : "toast-error" %>"
+            role="alert"
+            >
+    
+            <div class="toast-status-icon">
+    
+                <% if (typeof removeSuccess !=="undefined" && removeSuccess) { %>
+                    ✓
+                    <% } else { %>
+                        !
+                        <% } %>
+    
+            </div>
+    
+    
+            <div class="toast-content">
+    
+                <strong>
+                    <%= (typeof removeMsg !=="undefined" && removeMsg) ? removeMsg : "" %>
+                </strong>
+    
+            </div>
+    
+    
+            <button type="button" class="toast-close" id="memberToastClose" aria-label="Close notification" onclick="this.parentElement.remove()">
+                ×
+            </button>
+    
+            <div class="toast-progress"></div>
+    
+        </div>
+    
+    <% } %>
+
+    <!-- =========================================================
+         CREATE TASK MODAL
+    ========================================================= -->
+    
+    <div class="task-create-modal" id="task-create-modal">
+    
+        <div class="task-create-modal-overlay" id="task-create-modal-overlay"></div>
+    
+        <div class="task-create-modal-box">
+    
+            <!-- Header -->
+            <div class="task-create-modal-header">
+    
+                <div>
+                    <span class="task-modal-eyebrow">
+                        NEW TASK
+                    </span>
+    
+                    <h2>Create a task</h2>
+    
+                    <p>
+                        Add a new task to this project.
+                    </p>
+                </div>
+    
+                <button type="button" class="task-create-modal-close" id="close-task-create-modal" aria-label="Close">
+                    ×
+                </button>
+    
+            </div>
+    
+    
+            <!-- Form -->
+            <form action="/workspace/<%= workspace._id %>/project/<%= project._id %>/task/create" method="POST"
+                class="task-create-form">
+    
+                <!-- Error message -->
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <div class="task-form-error" id="task-form-error">
+                    <span class="task-error-icon">!</span>
+    
+                    <span id="task-form-error-text"> <%= taskDataMsg %> </span>
+                </div>
+    
+    
+                <!-- Task title -->
+    
+                <div class="task-form-group">
+    
+                    <label for="task-title">
+                        Task title
+                        <span>*</span>
+                    </label>
+    
+                    <input type="text" id="task-title" name="title" placeholder="e.g. Design login page" maxlength="120"
+                        required autocomplete="off">
+    
+                    <small>
+                        Give your task a clear and short title.
+                    </small>
+    
+                </div>
+    
+    
+                <!-- Description -->
+    
+                <div class="task-form-group">
+    
+                    <label for="task-description">
+                        Description
+                    </label>
+    
+                    <textarea id="task-description" name="description" placeholder="Describe what needs to be done..."
+                        maxlength="1000" rows="4"></textarea>
+    
+                    <small>
+                        Add any details that will help complete the task.
+                    </small>
+    
+                </div>
+    
+    
+                <!-- Priority + Deadline -->
+    
+                <div class="task-form-row">
+    
+                    <div class="task-form-group">
+    
+                        <label for="task-priority">
+                            Priority
+                        </label>
+    
+                        <select id="task-priority" name="priority">
+    
+                            <option value="Low">
+                                Low
+                            </option>
+    
+                            <option value="Medium" selected>
+                                Medium
+                            </option>
+    
+                            <option value="High">
+                                High
+                            </option>
+    
+                        </select>
+    
+                    </div>
+    
+    
+                    <div class="task-form-group">
+    
+                        <label for="task-deadline">
+                            Deadline
+                        </label>
+    
+                        <input type="date" id="task-deadline" name="deadline">
+    
+                    </div>
+    
+                </div>
+    
+    
+                <!-- Actions -->
+    
+                <div class="task-create-form-actions">
+    
+                    <button type="button" class="task-cancel-button" id="cancel-task-create-modal">
+                        Cancel
+                    </button>
+    
+                    <button type="submit" class="task-create-submit-button">
+                        <span>+</span>
+                        Create task
+                    </button>
+    
+                </div>
+    
+            </form>
+    
+        </div>
+    
+    </div>
+
+
+
+    <!-- Delete Project Confirmation Modal -->
+    <div class="delete-modal-overlay" id="deleteProjectModal">
+    
+        <div class="delete-modal">
+    
+            <button type="button" class="delete-modal-close" id="closeDeleteModal" aria-label="Close modal">
+                &times;
+            </button>
+    
+            <div class="delete-modal-icon">
+                <i class="fa-solid fa-trash"></i>
+            </div>
+    
+            <h2>Delete Project?</h2>
+    
+            <p class="delete-modal-message">
+                Are you sure you want to delete this project?
+                All associated tasks and activities will also be deleted.
+                This action cannot be undone.
+            </p>
+    
+            <div class="delete-modal-actions">
+    
+                <button type="button" class="delete-cancel-btn" id="cancelDelete">
+                    Cancel
+                </button>
+    
+                <form action="/workspace/<%= workspace._id %>/project/<%= project._id %>/delete" method="POST"
+                    id="deleteProjectForm">
+    
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    
+                    <button type="submit" class="delete-confirm-btn">
+                        <i class="fa-solid fa-trash"></i>
+                        Delete Project
+                    </button>
+    
+                </form>
+    
+            </div>
+    
+        </div>
+    
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+        const projectMemberModal =
+        document.getElementById("project-member-modal");
+        const openProjectMemberModal =
+            document.getElementById("open-project-member-modal");
+        
+        const openProjectMemberModalEmpty =
+            document.getElementById("open-project-member-modal-empty");
+
+        const closeProjectMemberModal =
+            document.getElementById("close-project-member-modal");
+
+        const cancelProjectMemberModal =
+            document.getElementById("cancel-project-member-modal");
+
+        const projectMemberModalOverlay =
+            document.getElementById("project-member-modal");
+        const addTask=document.querySelector(".primary-project-button");
+        const taskModelOverlay=document.getElementById("task-create-modal");
+        const createTaskBtn=document.querySelector(".empty-primary-button");
+        const cancelTaskBtn=document.getElementById("cancel-task-create-modal");
+        const taskErrorArea=document.getElementById("task-form-error");
+        
+        addTask.addEventListener("click",()=>{
+            taskModelOverlay.classList.add("show");
+            document.body.style.overflow="hidden";
+        })
+
+        createTaskBtn.addEventListener("click",()=>{
+            taskModelOverlay.classList.add("show");
+            document.body.style.overflow="hidden";
+        })
+        cancelTaskBtn.addEventListener("click",()=>{
+            taskModelOverlay.classList.remove("show");
+            document.body.style.overflow="";
+        })
+
+        
+        cancelProjectMemberModal.addEventListener("click",()=>{
+            projectMemberModalOverlay.classList.remove("show");
+            document.body.style.overflow="";
+        })
+        closeProjectMemberModal.addEventListener("click",()=>{
+            projectMemberModalOverlay.classList.remove("show");
+            document.body.style.overflow="";
+        })
+        function toggleProjectMemberMenu(index) {
+
+            const menu =
+                document.getElementById(`project-member-menu-${index}`);
+
+            document.querySelectorAll(".member-menu.show").forEach(item => {
+
+                if (item !== menu) {
+                    item.classList.remove("show");
+                }
+
+            });
+
+            menu.classList.toggle("show");
+        }
+
+        const socket=io();
+
+        socket.on("connect",()=>{
+            console.log("Socket is sucessfully connected.");
+            socket.emit("joinProjectRoom",{
+                projectId: "<%= project._id %>",
+                workspaceId:"<%= workspace._id %>"
+            })
+        })
+
+        socket.on("projectDeleted",(msg)=>{
+            console.log("Project deleted event received:", msg);
+            if(msg && typeof msg === 'string'){
+                window.location.href = "/workspace/<%= workspace._id %>";
+            }
+        })
+
+        socket.on("projectRoomError",(msg)=>{
+            console.log("Error :-",msg);
+        })
+
+        socket.on("workspaceDeleted",(msg)=>{
+            if(msg && typeof msg === 'string') {
+                window.location.href="/workspaces"
+            }
+        })
+
+        socket.on("disconnect",(reason)=>{
+            if(reason === "io server disconnect") {
+                window.location.href="/login";
+            }
+        })
+
+        const deleteModal = document.getElementById("deleteProjectModal");
+        const closeDeleteModal = document.getElementById("closeDeleteModal");
+        const cancelDelete = document.getElementById("cancelDelete");
+    
+        <% if (typeof ownerShip !== 'undedfined' && ownerShip) { %>
+
+
+            document.querySelector(".delete-project-option").addEventListener("click", (event) => {
+                event.preventDefault();
+                deleteModal.classList.add("active");
+            });
+
+            closeDeleteModal.addEventListener("click", () => {
+                deleteModal.classList.remove("active");
+            });
+            cancelDelete.addEventListener("click", () => {
+                deleteModal.classList.remove("active");
+            });
+            deleteModal.addEventListener("click", (e) => {
+                if (e.target === deleteModal) {
+                    deleteModal.classList.remove("active");
+                }
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    deleteModal.classList.remove("active");
+                }
+            });
+
+        <% } %>
+        
+        <% if (typeof taskDataMsg !== "undefined" && taskDataMsg) { %>
+            taskModelOverlay.classList.add("show");
+            taskErrorArea.classList.add("show");
+            document.body.style.overflow="hidden";
+        <% } %>
+   
+
+        <% if ( (typeof removeMsg !=="undefined" && removeMsg) ) { %>
+            document.getElementById("memberToast").classList.add("show");
+
+        <% } %> 
+        <% if ( typeof ownerShip !=="undefined" && ownerShip ) { %>
+            openProjectMemberModal.addEventListener("click",()=>{
+                projectMemberModalOverlay.classList.add("show");
+                document.body.style.overflow="hidden";
+            })
+        <% } %>    
+    </script>
+
+</body>
+
+</html>

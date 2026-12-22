@@ -1,0 +1,1126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | CollabSpace</title>
+
+    <link rel="stylesheet" href="/css/settings.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="settings-layout">
+
+    <!-- Sidebar -->
+    <aside class="settings-sidebar">
+
+        <div class="sidebar-logo">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>CollabSpace</span>
+        </div>
+
+        <div class="sidebar-heading">ACCOUNT</div>
+
+        <nav class="sidebar-nav">
+            <a href="/workspaces">
+                <i class="fa-solid fa-house"></i>
+                <span>Workspaces</span>
+            </a>
+
+            <a href="#" class="active">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <i class="fa-regular fa-circle-question"></i>
+                <div>
+                    <strong>Need help?</strong>
+                    <small>We're here to help you.</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="settings-main">
+
+        <!-- Topbar -->
+        <header class="settings-topbar">
+            <div>
+                <span class="breadcrumb">Account / Settings</span>
+            </div>
+
+            <a href="/workspaces" class="back-button">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to workspaces</span>
+            </a>
+        </header>
+
+
+        <!-- Page Heading -->
+        <section class="settings-heading">
+            <div>
+                <h1>Settings</h1>
+                <p>Manage your account preferences and security.</p>
+            </div>
+        </section>
+
+        <% if (editError || editSuccess) { %>
+            <div class="settings-alert <%= editSuccess ? 'success' : 'error' %>">
+                <span class="alert-message">
+                    <%= editSuccess || editError %>
+                </span>
+        
+                <button type="button" class="alert-close" onclick="this.parentElement.remove()">
+                    &times;
+                </button>
+            </div>
+            <% } %>
+
+
+        <!-- Settings Content -->
+        <div class="settings-content">
+
+            <!-- Profile Information -->
+            <section class="settings-card" id="profile-settings">
+
+                <div class="card-heading">
+                    <div class="card-icon profile-icon">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h2>Profile Information</h2>
+                        <p>Manage your personal account information.</p>
+                    </div>
+                </div>
+
+                <div class="profile-preview">
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div class="profile-preview-info">
+                        <strong><%= user.name %></strong>
+                        <span>Update your name and email address.</span>
+                    </div>
+                </div>
+
+                <div class="settings-info-row">
+                    <div>
+                        <strong><%= user.name %></strong>
+                        <span>Your account display name</span>
+                    </div>
+                    <button type="button" class="edit-button" id="openEditName">
+                        Edit
+                    </button>
+                </div>
+
+                <div class="settings-info-row">
+                    <div>
+                        <strong><%= user.email %></strong>
+                        <span>Your registered email address</span>
+                    </div>
+                    <button type="button" class="edit-button" id="changeEmailBtn" onclick="openEmailChangeModel()">
+                        Edit
+                    </button>
+                </div>
+
+            </section>
+
+
+            <!-- Password & Security -->
+            <section class="settings-card" id="security-settings">
+
+                <div class="card-heading">
+                    <div class="card-icon security-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div>
+                        <h2>Password & Security</h2>
+                        <p>Keep your account secure.</p>
+                    </div>
+                </div>
+
+                <div class="settings-info-row">
+                    <div>
+                        <strong>Password</strong>
+                        <span>Change your account password.</span>
+                    </div>
+
+                    <button type="button" class="edit-button" onclick="changePasswordModel()">
+                        Change
+                    </button>
+                </div>
+
+                <div class="settings-info-row">
+                    <div>
+                        <strong>Active Sessions</strong>
+                        <span>Manage your logged-in devices.</span>
+                    </div>
+                    <a href="/setting/manage-sessions">
+                        <button type="button" class="edit-button">
+                            Manage
+                        </button>
+                    </a>
+                </div>
+
+            </section>
+
+
+            <!-- Notifications -->
+            <section class="settings-card" id="notification-settings">
+
+                <div class="card-heading">
+                    <div class="card-icon notification-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </div>
+
+                    <div>
+                        <h2>Notifications</h2>
+                        <p>Choose how you receive updates.</p>
+                    </div>
+                </div>
+
+                <div class="settings-info-row">
+                    <div>
+                        <strong>Email Notifications</strong>
+                        <span>Receive important updates through email.</span>
+                    </div>
+
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="settings-info-row">
+                    <div>
+                        <strong>Workspace Notifications</strong>
+                        <span>Get notified about workspace activities.</span>
+                    </div>
+
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+            </section>
+
+
+            <!-- Account Management -->
+            <section class="settings-card" id="account-settings">
+
+                <div class="card-heading">
+                    <div class="card-icon account-icon">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+
+                    <div>
+                        <h2>Account Management</h2>
+                        <p>Manage your account access.</p>
+                    </div>
+                </div>
+
+                <div class="settings-info-row">
+                    <div>
+                        <strong>Log Out</strong>
+                        <span>Sign out from your current session.</span>
+                    </div>
+
+                    <a href="/logout" class="edit-button logout-button">
+                        Log Out
+                    </a>
+                </div>
+
+            </section>
+
+        </div>
+
+        <footer class="settings-footer">
+            © <%= new Date().getFullYear() %> CollabSpace. All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- Edit Name Modal -->
+<div class="edit-name-overlay" id="editNameModal">
+
+    <div class="edit-name-modal">
+
+        <!-- Modal Header -->
+        <div class="edit-name-header">
+            <div>
+                <h2>Edit Your Name</h2>
+                <p>Update your account display name.</p>
+            </div>
+
+            <button type="button"
+                    class="close-edit-modal"
+                    id="closeEditNameModal"
+                    aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <% if (typeof nameEditError !== "undefined" && nameEditError) { %>
+        <div class="name-error-message">
+            <%= nameEditError || "" %>
+        </div>
+        <% } %>
+        <!-- Form -->
+        <form action="/settings/profile/edit" method="POST">
+
+            <input type="hidden"
+                   name="_csrf"
+                   value="<%= csrfToken %>">
+
+            <div class="edit-name-body">
+
+                <label for="editUserName">Full Name</label>
+
+                <input
+                    type="text"
+                    id="editUserName"
+                    name="name"
+                    value="<%= user.name %>"
+                    placeholder="Enter your full name"
+                    minlength="2"
+                    maxlength="60"
+                    autocomplete="name"
+                    required
+                >
+
+                <small>Your name will be visible to workspace members.</small>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="edit-name-footer">
+
+                <button type="button"
+                        class="cancel-edit-name"
+                        id="cancelEditName">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="save-edit-name">
+                    <i class="fa-solid fa-check"></i>
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- Change Email Modal -->
+<div class="edit-name-overlay" id="changeEmailModal">
+
+    <div class="edit-name-modal email-modal">
+
+        <!-- Header -->
+        <div class="edit-name-header">
+            <div>
+                <h2>Change Email Address</h2>
+                <p>Update and verify your new email address.</p>
+            </div>
+
+            <button type="button"
+                    class="close-edit-modal"
+                    id="closeEmailModal"
+                    aria-label="Close modal" onclick="closeChangeEMailModel()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Step 1: Enter New Email -->
+        <form id="emailRequestForm" action="/settings/email/send-otp" method="POST">
+
+            <input type="hidden"
+                   name="_csrf"
+                   value="<%= csrfToken %>">
+
+            <div class="edit-name-body">
+
+                <div class="email-current-info">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <div>
+                        <strong>Current Email</strong>
+                        <span><%= user.email %></span>
+                    </div>
+                </div>
+
+                <label for="newEmail">New Email Address</label>
+
+                <input
+                    type="email"
+                    id="newEmail"
+                    name="newEmail"
+                    placeholder="Enter your new email address"
+                    autocomplete="email"
+                    required
+                >
+
+                <% if (newEmailError) { %>
+                    <div class="email-form-error">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>
+                            <%= newEmailError %>
+                        </span>
+                    </div>
+                    <% } %>
+
+                <small>We'll send a verification code to this email address.</small>
+
+            </div>
+
+            <div class="edit-name-footer">
+
+                <button type="button"
+                        class="cancel-edit-name"
+                        id="cancelEmailModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="save-edit-name">
+                    Send OTP
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- Step 2: Verify OTP -->
+        <form id="emailVerifyForm"
+              action="/settings/email/verify-otp"
+              method="POST"
+              >
+
+            <input type="hidden"
+                   name="_csrf"
+                   value="<%= csrfToken %>">
+
+            <input type="hidden"
+                   name="newEmail"
+                   value="<%= pendingEmail || '' %>"
+                   id="verifyNewEmail">
+
+            <div class="edit-name-body">
+
+                <div class="otp-info">
+                    <div class="otp-icon">
+                        <i class="fa-solid fa-envelope-circle-check"></i>
+                    </div>
+
+                    <h3>Verify Your Email</h3>
+
+                    <p>
+                        We've sent a verification code to
+                        <strong id="otpEmailDisplay"></strong>.
+                    </p>
+                </div>
+
+                <label for="emailOtp">Verification Code</label>
+
+                <input
+                    type="text"
+                    id="emailOtp"
+                    name="otp"
+                    placeholder="Enter 6-digit OTP"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    maxlength="6"
+                    pattern="[0-9]{5}"
+                    required
+                >
+
+                <% if (otpWrong) { %>
+                    <div class="email-form-error">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>
+                            <%= otpWrong %>
+                        </span>
+                    </div>
+                    <% } %>
+
+                <small>Enter the 6-digit verification code sent to your new email.</small>
+
+            </div>
+
+            <div class="edit-name-footer">
+
+                <button type="button"
+                        class="cancel-edit-name"
+                        id="backToEmailForm">
+                    Back
+                </button>
+
+                <button type="submit" class="save-edit-name">
+                    Verify Email
+                    <i class="fa-solid fa-check"></i>
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+
+
+<!-- =========================================
+     CHANGE PASSWORD MODAL
+========================================= -->
+
+<div class="change-password-overlay" id="changePasswordModal">
+
+    <div class="change-password-modal">
+
+        <!-- HEADER -->
+        <div class="password-modal-header">
+
+            <div>
+                <h2>Change Password</h2>
+                <p>Keep your account secure with a strong password.</p>
+            </div>
+
+            <button type="button"
+                    class="close-password-modal"
+                    id="closePasswordModal"
+                    aria-label="Close modal"  onclick="closePasswordModal()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- =====================================
+             FORM 1: NORMAL PASSWORD CHANGE
+        ====================================== -->
+
+        <form id="changePasswordForm"
+              action="/settings/password/change"
+              method="POST">
+
+            <input type="hidden"
+                   name="_csrf"
+                   value="<%= csrfToken %>">
+
+
+            <div class="password-form-body">
+
+                <div class="password-security-info">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <div>
+                        <strong>Password Security</strong>
+                        <span>Enter your current password to continue.</span>
+                    </div>
+
+                </div>
+
+
+                <!-- CURRENT PASSWORD -->
+
+                <label for="currentPassword">
+                    Current Password
+                </label>
+
+                <div class="password-input-wrapper">
+
+                    <input type="password"
+                           id="currentPassword"
+                           name="currentPassword"
+                           placeholder="Enter current password"
+                           autocomplete="current-password"
+                           required>
+
+                    <button type="button"
+                            class="toggle-password"
+                            data-target="currentPassword"
+                            aria-label="Show password">
+
+                        <i class="fa-regular fa-eye"></i>
+
+                    </button>
+
+                </div>
+
+
+                <% if (currentPasswordError) { %>
+
+                    <div class="password-form-error">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span><%= currentPasswordError %></span>
+                    </div>
+
+                <% } %>
+
+
+                <!-- FORGOT PASSWORD -->
+
+                <div class="forgot-password-link">
+
+                    <button type="button" id="openForgotPassword" onclick="emailVerifyOtpPass()">
+                        Forgot your current password?
+                    </button>
+
+                </div>
+
+
+                <!-- NEW PASSWORD -->
+
+                <label for="newPassword">
+                    New Password
+                </label>
+
+                <div class="password-input-wrapper">
+
+                    <input type="password"
+                           id="newPassword"
+                           name="newPassword"
+                           placeholder="Enter new password"
+                           autocomplete="new-password"
+                           required>
+
+                    <button type="button"
+                            class="toggle-password"
+                            data-target="newPassword"
+                            aria-label="Show password">
+
+                        <i class="fa-regular fa-eye"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <label for="confirmPassword">
+                    Confirm New Password
+                </label>
+
+                <div class="password-input-wrapper">
+
+                    <input type="password"
+                           id="confirmPassword"
+                           name="confirmPassword"
+                           placeholder="Confirm new password"
+                           autocomplete="new-password"
+                           required>
+
+                    <button type="button"
+                            class="toggle-password"
+                            data-target="confirmPassword"
+                            aria-label="Show password">
+
+                        <i class="fa-regular fa-eye"></i>
+
+                    </button>
+
+                </div>
+
+
+                <% if (passwordChangeError) { %>
+
+                    <div class="password-form-error">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span><%= passwordChangeError %></span>
+                    </div>
+
+                <% } %>
+
+
+                <div class="password-hint">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Use a strong password that you haven't used before.
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="password-modal-footer">
+
+                <button type="button"
+                        class="password-cancel-btn"
+                        id="cancelPasswordModal" onclick="closePasswordModal()">
+
+                    Cancel
+
+                </button>
+
+                <button type="submit"
+                        class="password-submit-btn">
+
+                    Update Password
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+
+        <!-- =====================================
+             FORM 2: REQUEST OTP
+        ====================================== -->
+
+        <form id="passwordOtpRequestForm"
+              action="/settings/password/send-otp"
+              method="POST">
+
+            <input type="hidden"
+                   name="_csrf"
+                   value="<%= csrfToken %>">
+
+            <input type="hidden" name="email" value="<%= user.email %>" >
+            <div class="password-form-body">
+
+                <div class="password-otp-icon">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                </div>
+
+
+                <div class="password-otp-heading">
+
+                    <h3>Forgot Your Password?</h3>
+
+                    <p>
+                        We'll send a verification code to your registered
+                        email address to help you reset your password.
+                    </p>
+
+                </div>
+
+
+                <!-- REGISTERED EMAIL -->
+
+                <div class="password-registered-email">
+
+                    <i class="fa-solid fa-envelope-circle-check"></i>
+
+                    <div>
+
+                        <strong>Registered Email</strong>
+
+                        <span><%= user.email %></span>
+
+                    </div>
+
+                </div>
+
+
+                <% if (passwordOtpRequestError) { %>
+
+                    <div class="password-form-error">
+
+                        <i class="fa-solid fa-circle-exclamation"></i>
+
+                        <span><%= passwordOtpRequestError %></span>
+
+                    </div>
+
+                <% } %>
+
+
+                <div class="password-hint">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    Your account password will remain unchanged until
+                    OTP verification is successful.
+
+                </div>
+
+            </div>
+
+
+            <div class="password-modal-footer">
+
+                <button type="button"
+                        class="password-cancel-btn"
+                        id="backToPasswordForm" onclick="changePasswordModel()">
+
+                    Back
+
+                </button>
+
+                <button type="submit"
+                        class="password-submit-btn">
+
+                    Send OTP
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+
+        <!-- =====================================
+             FORM 3: VERIFY OTP + RESET PASSWORD
+        ====================================== -->
+
+        
+        <form id="passwordOtpVerifyForm" action="/settings/password/verify-otp" method="POST">
+        
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        
+            <div class="password-form-body">
+        
+                <div class="password-otp-icon">
+                    <i class="fa-solid fa-envelope-circle-check"></i>
+                </div>
+        
+                <div class="password-otp-heading">
+                    <h3>Verify Your Email</h3>
+                    <p>
+                        We've sent a verification code to
+                        <strong>
+                            <%= user.email %>
+                        </strong>.
+                    </p>
+                </div>
+        
+                <label for="passwordOtp">Verification Code</label>
+        
+                <input type="text" id="passwordOtp" name="otp" placeholder="Enter 5-digit OTP" inputmode="numeric"
+                    autocomplete="one-time-code" maxlength="6" pattern="[0-9]{5}" required>
+        
+                <% if (passwordOtpWrong) { %>
+                    <div class="password-form-error">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>
+                            <%= passwordOtpWrong %>
+                        </span>
+                    </div>
+                    <% } %>
+        
+                        <div class="password-hint">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            Verify your email before resetting your password.
+                        </div>
+        
+            </div>
+        
+            <div class="password-modal-footer">
+        
+                <button type="button" class="password-cancel-btn" id="backToOtpRequest" onclick="emailVerifyOtpPass()">
+                    Back
+                </button>
+        
+                <button type="submit" class="password-submit-btn">
+                    Verify OTP
+                    <i class="fa-solid fa-check"></i>
+                </button>
+        
+            </div>
+        
+        </form>
+
+
+        <form id="passwordResetForm" action="/settings/password/reset" method="POST">
+        
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        
+            <div class="password-form-body">
+        
+                <div class="password-otp-icon">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+        
+                <div class="password-otp-heading">
+                    <h3>Set New Password</h3>
+                    <p>
+                        Your email has been verified.
+                        Create a new password for your account.
+                    </p>
+                </div>
+        
+                <label for="resetNewPassword">New Password</label>
+        
+                <div class="password-input-wrapper">
+        
+                    <input type="password" id="resetNewPassword" name="newPassword" placeholder="Enter new password"
+                        autocomplete="new-password" required>
+        
+                    <button type="button" class="toggle-password" data-target="resetNewPassword" aria-label="Show password">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+        
+                </div>
+        
+                <label for="resetConfirmPassword">
+                    Confirm New Password
+                </label>
+        
+                <div class="password-input-wrapper">
+        
+                    <input type="password" id="resetConfirmPassword" name="confirmPassword" placeholder="Confirm new password"
+                        autocomplete="new-password" required>
+        
+                    <button type="button" class="toggle-password" data-target="resetConfirmPassword" aria-label="Show password">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+        
+                </div>
+        
+                <% if (passwordResetError) { %>
+                    <div class="password-form-error">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>
+                            <%= passwordResetError %>
+                        </span>
+                    </div>
+                    <% } %>
+        
+            </div>
+        
+            <div class="password-modal-footer">
+        
+                <button type="button" class="password-cancel-btn" id="backToPasswordOtp" onclick="passwordOtpVerifyFormPassword();">
+                    Back
+                </button>
+        
+                <button type="submit" class="password-submit-btn">
+                    Reset Password
+                    <i class="fa-solid fa-check"></i>
+                </button>
+        
+            </div>
+        
+        </form>
+
+
+
+    </div>
+
+</div>
+
+
+
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+    const editNameModal = document.getElementById("editNameModal");
+
+    const openEditName = document.getElementById("openEditName");
+    const closeEditName = document.getElementById("closeEditNameModal");
+    const cancelEditName = document.getElementById("cancelEditName");
+
+    openEditName.addEventListener("click",(e)=>{
+        if(e.target === openEditName) {
+            editNameModal.classList.add("active");
+            document.body.style.overflow="hidden";
+        }
+    })
+
+    closeEditName.addEventListener("click",(e)=>{
+        if(e.target === closeEditName) {
+            editNameModal.classList.remove("active");
+            document.body.style.overflow="";
+        }
+    })
+
+    cancelEditName.addEventListener("click",(e)=>{
+        if(e.target === cancelEditName) {
+            editNameModal.classList.remove("active");
+            document.body.style.overflow="";
+        }
+    })
+
+    document.addEventListener("keydown",(e)=>{
+        if(e.key === "Escape") {
+            editNameModal.classList.remove("active");
+            document.body.style.overflow="";
+        }
+    })
+
+    const changeEmailModal=document.getElementById("changeEmailModal");
+    const emailRequestForm=document.getElementById("emailRequestForm");
+    const emailVerifyForm=document.getElementById("emailVerifyForm");
+    const closeEmailModal=document.getElementById("closeEmailModal");
+
+    function openEmailChangeModel(){
+        changeEmailModal.classList.add("active");
+        emailRequestForm.classList.add("active");
+        emailVerifyForm.classList.remove("active");
+    }
+
+    function closeChangeEMailModel() {
+        changeEmailModal.classList.remove("active");
+        emailRequestForm.classList.remove("active");
+    }
+
+    changeEmailModal.addEventListener("click",(e)=>{
+        if(e.target === changeEmailModal){
+            changeEmailModal.classList.remove("active");
+            emailRequestForm.classList.remove("active");
+        }
+    })
+
+    document.addEventListener("keydown",(e)=>{
+        if(e.key === "Escape") {
+           changeEmailModal.classList.remove("active");
+           emailRequestForm.classList.remove("active"); 
+        }
+    })
+
+    const changePasswordModal=document.getElementById("changePasswordModal");
+    const changePasswordForm=document.getElementById("changePasswordForm");
+    const passwordOtpRequestForm=document.getElementById("passwordOtpRequestForm");
+    const passwordOtpVerifyForm=document.getElementById("passwordOtpVerifyForm");
+    const passwordResetForm=document.getElementById("passwordResetForm");
+
+    function changePasswordModel() {
+        changePasswordModal.classList.add("active");
+        changePasswordForm.classList.add("active");
+        passwordOtpRequestForm.classList.remove("active");
+        passwordOtpVerifyForm.classList.remove("active");
+        passwordResetForm.classList.remove("active")
+    }
+
+    function closePasswordModal(){
+        changePasswordModal.classList.remove("active");
+        changePasswordForm.classList.remove("active");
+        passwordOtpRequestForm.classList.remove("active");
+        passwordOtpVerifyForm.classList.remove("active");
+        passwordResetForm.classList.remove("active");
+    }
+
+    function emailVerifyOtpPass(){
+        changePasswordModal.classList.add("active");
+        changePasswordForm.classList.remove("active");
+        passwordOtpRequestForm.classList.add("active");
+        passwordOtpVerifyForm.classList.remove("active");
+        passwordResetForm.classList.remove("active")
+    }
+
+    function passwordOtpVerifyFormPassword(){
+        changePasswordModal.classList.add("active");
+        changePasswordForm.classList.remove("active");
+        passwordOtpRequestForm.classList.remove("active");
+        passwordOtpVerifyForm.classList.add("active");
+        passwordResetForm.classList.remove("active");
+    }
+
+    function passwordResetFormm(){
+        changePasswordModal.classList.add("active");
+        changePasswordForm.classList.remove("active");
+        passwordOtpRequestForm.classList.remove("active");
+        passwordOtpVerifyForm.classList.remove("active");
+        passwordResetForm.classList.add("active");
+    }
+    
+
+    changePasswordModal.addEventListener("click",(e)=>{
+        if(e.target === changePasswordModal) {
+            closePasswordModal();
+        }
+    })
+
+    document.addEventListener("keydown",(e)=>{
+        if(e.key === "Escape") {
+            closePasswordModal();
+        }
+    })
+
+    document.querySelectorAll(".toggle-password").forEach(button =>{
+        button.addEventListener("click",()=>{
+            const inputId=button.dataset.target;
+            const i=button.querySelector("i");
+            const inputType=document.getElementById(inputId);
+
+            if(inputType.type === "password"){
+                inputType.type="text";
+                i.classList.remove("fa-eye");
+                i.classList.add("fa-eye-slash")
+            }else {
+                inputType.type="password";
+                i.classList.remove("fa-eye-slash")
+                i.classList.add("fa-eye");
+            }
+
+        })
+    })
+
+
+
+
+    <% if(newEmailError) { %>
+        changeEmailModal.classList.add("active");
+        emailRequestForm.classList.add("active");
+    <% } %> 
+    
+    <% if (pendingEmail) { %>
+        changeEmailModal.classList.add("active");
+        emailRequestForm.classList.remove("active")
+        emailVerifyForm.classList.add("active");
+    <% } %>
+
+    <% if(otpWrong) { %>
+        changeEmailModal.classList.add("active");
+        emailRequestForm.classList.remove("active")
+        emailVerifyForm.classList.add("active");
+    <% } %>    
+
+    <% if(typeof nameEditError !== "undefined" && nameEditError) { %> 
+        editNameModal.classList.add("active");
+        document.body.style.overflow="hidden";
+    <% } %>
+
+    <% if (currentPasswordError) { %>
+        changePasswordModel();
+    <% } %>    
+
+    <% if (mailSended) { %>
+        passwordOtpVerifyFormPassword();
+    <% } %>
+    
+    <% if (otpVerified || passwordResetError) { %>
+        passwordResetFormm();
+    <% } %>    
+    
+
+
+
+</script>
+
+
+</body>
+</html>

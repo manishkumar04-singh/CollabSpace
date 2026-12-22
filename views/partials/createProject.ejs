@@ -1,0 +1,208 @@
+<!-- =========================================
+     CREATE PROJECT MODAL
+========================================= -->
+
+<div class="project-modal-overlay" id="projectModal">
+
+    <div
+        class="project-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="projectModalTitle"
+    >
+
+        <!-- HEADER -->
+
+        <div class="project-modal-header">
+
+            <div class="project-modal-title">
+
+                <div class="project-modal-icon">
+                    +
+                </div>
+
+                <div>
+                    <h2 id="projectModalTitle">
+                        Create new project
+                    </h2>
+
+                    <p>
+                        Start a new project inside this workspace.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="project-modal-close"
+                id="closeProjectModal"
+                aria-label="Close create project modal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <form
+            action="/workspace/<%= workspace._id %>/project/create"
+            method="POST"
+            class="project-create-form"
+            id="createProjectForm"
+        >
+
+
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+            <!-- SERVER ERROR -->
+
+            <% if (
+                typeof projectError !== "undefined" &&
+                projectError
+            ) { %>
+
+                <div class="project-form-message error">
+
+                    <div class="project-message-icon">
+                        !
+                    </div>
+
+                    <span>
+                        <%= projectError %>
+                    </span>
+
+                </div>
+
+            <% } %>
+
+
+            <!-- PROJECT NAME -->
+
+            <div class="project-form-group">
+
+                <label for="projectName">
+                    Project name
+                    <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="projectName"
+                    name="name"
+                    placeholder="e.g. Career website redesign"
+                    maxlength="80"
+                    autocomplete="off"
+                    required
+                >
+
+                <div class="project-field-info">
+                    Give your project a clear and recognizable name.
+                </div>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="project-form-group">
+
+                <div class="project-label-row">
+
+                    <label for="projectDescription">
+                        Description
+                    </label>
+
+                    <span>Optional</span>
+
+                </div>
+
+                <textarea
+                    id="projectDescription"
+                    name="description"
+                    placeholder="What is this project about?"
+                    maxlength="400"
+                    rows="4"
+                ></textarea>
+
+                <div class="project-field-bottom">
+
+                    <span>
+                        Add a short summary of the project.
+                    </span>
+
+                    <span id="projectDescriptionCount">
+                        0 / 400
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div class="project-form-group">
+
+                <label for="projectStatus">
+                    Status
+                </label>
+
+                <div class="project-select-wrapper">
+
+                    <select
+                        id="projectStatus"
+                        name="status"
+                    >
+                        <option value="active" selected>
+                            Active
+                        </option>
+
+                        <option value="planning">
+                            Planning
+                        </option>
+
+                        <option value="completed">
+                            Completed
+                        </option>
+                    </select>
+
+                    <span class="project-select-arrow">
+                        ▾
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="project-modal-footer">
+
+                <button
+                    type="button"
+                    class="project-cancel-button"
+                    id="cancelProjectCreation"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="project-submit-button"
+                >
+                    <span>+</span>
+                    Create Project
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
