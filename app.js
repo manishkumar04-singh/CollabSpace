@@ -757,11 +757,13 @@ app.post("/forgot-password/verify-otp",async(req,res)=>{
 
     try {
         if (!email || !otp || !/^\d{6}$/.test(otp)) {
+            req.session.forgotEmail=email;
             req.session.wrongOtp = "Enter a valid 6-digit OTP.";
             return res.redirect("/login");
         }
         const otps=await db.getdb().collection("otps").findOne({email:email});
         if (!otps) {
+            req.session.forgotEmail=email;
             req.session.wrongOtp = "OTP not found. Please request a new OTP.";
             return res.redirect("/login");
         }
@@ -782,6 +784,7 @@ app.post("/forgot-password/verify-otp",async(req,res)=>{
             req.session.otpVerified=true;
             return res.redirect("/login")
         }else{
+            req.session.forgotEmail=email;
             req.session.wrongOtp="Enter the correct otp"
             return res.redirect("/login")
         }
@@ -801,6 +804,7 @@ app.post("/forgot-password/reset",async (req,res)=>{
 
     try {
         if(!newPassword || !confirmPassword){
+            req.session.verifiedEmail=email
             req.session.wrongPass="Enter a valid password"
             return res.redirect("/login")
         }
@@ -815,6 +819,7 @@ app.post("/forgot-password/reset",async (req,res)=>{
             req.session.sucessPassChange="Sucessfully changes password";
             return res.redirect("/login")
         }else{
+            req.session.verifiedEmail=email
             req.session.wrongPass="New and Confirm password doesn't match"
             return res.redirect("/login")
         }
