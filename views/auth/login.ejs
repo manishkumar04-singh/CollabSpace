@@ -547,7 +547,7 @@
             openVerifyOtpModel()
         <% } %>
 
-        <% if(otpVerified) { %>
+        <% if(otpVerified || wrongPass) { %>
             forgotPasswordModal.classList.add("active");
             forgotEmailStep.classList.remove("active");
             forgotOtpStep.classList.remove("active");

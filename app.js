@@ -585,15 +585,22 @@ app.get("/login",(req,res)=>{
     const forgotEmail=req.session.forgotEmail || null;
     const wrongOtp=req.session.wrongOtp || null;
     const errorPassChange=req.session.errorPassChange || null;
-
+    const sucessPassChange=req.session.sucessPassChange || null
+    const wrongPass=req.session.wrongPass || null
+    const verifiedEmail=req.session.verifiedEmail || null;
     delete req.session.wrongEmail;
     delete req.session.otpSended ;
     delete req.session.forgotEmail
     delete req.session.error;
     delete req.session.wrongOtp;
     delete req.session.errorPassChange;
+    delete req.session.sucessPassChange
+    delete req.session.wrongPass ;
+    delete req.session.verifiedEmail
 
-    res.render("auth/login",{error:error});
+    res.render("auth/login",{error:error,
+        wrongEmail,wrongOtp,otpSended,forgotEmail,errorPassChange,sucessPassChange,wrongPass,verifiedEmail
+    });
 })
 app.post("/login",loginLimiter,async (req,res)=>{
     const data=req.body;
