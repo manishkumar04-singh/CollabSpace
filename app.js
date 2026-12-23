@@ -770,7 +770,7 @@ app.post("/forgot-password/verify-otp",async(req,res)=>{
         if (new Date() > otps.expiresAt) {
 
             await db.getdb().collection("otps").deleteOne({
-                _id: otpData._id
+                _id: otps._id
             });
 
             req.session.wrongOtp = "OTP has expired. Please request a new one.";
