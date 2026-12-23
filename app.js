@@ -2320,7 +2320,33 @@ CollabSpace Security Team
         req.session.verifyOtp=false;
         await db.getdb().collection("otps").deleteMany({email:oldEmail});
         await db.getdb().collection("otps").insertOne({email:oldEmail,otp:otpHash,expiryAt:expires});
-        await transporter.sendMail(options);
+        const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+            method: "POST",
+            headers: {
+                "accept": "application/json",
+                "api-key": process.env.BREVO_API_KEY,
+                "content-type": "application/json"
+            },
+            body: JSON.stringify({
+                sender: {
+                    name: "CollabSpace Security Team",
+                    email: process.env.EMAIL_FROM
+                },
+                to: [
+                    {
+                        email: email,
+                        name: name
+                    }
+                ],
+                subject: options.subject,
+                textContent: options.text
+            })
+        });
+
+        if (!response.ok) {
+            const error = await response.text();
+            throw new Error(`Brevo email failed: ${error}`);
+        }
         req.session.newEmail=newEmail;
         return res.redirect("/settings");
     } catch(error) {
@@ -2446,7 +2472,33 @@ CollabSpace Security Team
         await db.getdb().collection("otps").deleteMany({ email: email });
         await db.getdb().collection("otps").insertOne({ email: email, otp: otpHash, expiryAt: expires });
 
-        await transporter.sendMail(options);
+        const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+            method: "POST",
+            headers: {
+                "accept": "application/json",
+                "api-key": process.env.BREVO_API_KEY,
+                "content-type": "application/json"
+            },
+            body: JSON.stringify({
+                sender: {
+                    name: "CollabSpace Security Team",
+                    email: process.env.EMAIL_FROM
+                },
+                to: [
+                    {
+                        email: email,
+                        name: name
+                    }
+                ],
+                subject: options.subject,
+                textContent: options.text
+            })
+        });
+
+        if (!response.ok) {
+            const error = await response.text();
+            throw new Error(`Brevo email failed: ${error}`);
+        }
         req.session.mailSended=true;
         return res.redirect("/settings");
     }catch(err) {
