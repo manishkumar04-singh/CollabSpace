@@ -780,15 +780,15 @@ app.post("/forgot-password/verify-otp",async(req,res)=>{
         if(compare) {
             req.session.verifiedEmail=email
             req.session.otpVerified=true;
-            return res.redirect("login")
+            return res.redirect("/login")
         }else{
             req.session.wrongOtp="Enter the correct otp"
-            return res.redirect("login")
+            return res.redirect("/login")
         }
     }catch(err){
         console.log("The error in verifyin otp for forgot pass :---",err);
         req.session.errorPassChange="Something went wrong !"
-        return res.redirect("login")
+        return res.redirect("/login")
     }
 })
 
