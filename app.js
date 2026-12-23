@@ -588,6 +588,8 @@ app.get("/login",(req,res)=>{
     const sucessPassChange=req.session.sucessPassChange || null
     const wrongPass=req.session.wrongPass || null
     const verifiedEmail=req.session.verifiedEmail || null;
+    const otpVerified=req.session.otpVerified || null;
+    delete req.session.otpVerified ;
     delete req.session.wrongEmail;
     delete req.session.otpSended ;
     delete req.session.forgotEmail
@@ -599,7 +601,7 @@ app.get("/login",(req,res)=>{
     delete req.session.verifiedEmail
 
     res.render("auth/login",{error:error,
-        wrongEmail,wrongOtp,otpSended,forgotEmail,errorPassChange,sucessPassChange,wrongPass,verifiedEmail
+        wrongEmail,wrongOtp,otpSended,forgotEmail,errorPassChange,sucessPassChange,wrongPass,verifiedEmail,otpVerified
     });
 })
 app.post("/login",loginLimiter,async (req,res)=>{
