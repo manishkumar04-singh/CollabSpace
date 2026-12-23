@@ -496,6 +496,7 @@ const { csrfSync } = require("csrf-sync");
 const { parse } = require("nodemailer/lib/shared/url.js");
 const { resolve } = require("dns");
 const { rejects } = require("assert");
+const { json } = require("stream/consumers");
 
 const {
     generateToken,
@@ -579,7 +580,19 @@ app.post("/register",registerLimiter,async (req,res) => {
 
 app.get("/login",(req,res)=>{
     const error=req.session.error || null;
+    const wrongEmail=req.session.wrongEmail || null;
+    const otpSended=req.session.otpSended || null;
+    const forgotEmail=req.session.forgotEmail || null;
+    const wrongOtp=req.session.wrongOtp || null;
+    const errorPassChange=req.session.errorPassChange || null;
+
+    delete req.session.wrongEmail;
+    delete req.session.otpSended ;
+    delete req.session.forgotEmail
     delete req.session.error;
+    delete req.session.wrongOtp;
+    delete req.session.errorPassChange;
+
     res.render("auth/login",{error:error});
 })
 app.post("/login",loginLimiter,async (req,res)=>{
@@ -633,6 +646,173 @@ app.post("/login",loginLimiter,async (req,res)=>{
     }else{
         req.session.error="Invalid password."
         return res.redirect("/login");
+    }
+})
+app.post("/forgot-password/send-otp",async (req,res)=>{
+
+
+    const data=req.body.email;
+
+    const enteredEmail = req.body.email?.trim().toLowerCase();
+
+    if (!enteredEmail) {
+        req.session.error = "Please enter your email address.";
+        return res.redirect("/login");
+    }
+
+    
+
+    try {
+        const user = await db.getdb().collection("users").findOne({ email: enteredEmail });
+
+        if (!user) {
+            req.session.wrongEmail = "Enter correct email linked to this account.";
+            return res.redirect("/login");
+        }
+
+        const { name } = user;
+
+        const otp = Math.floor((Math.random() * 100000) + 900000).toString();
+        const expires = new Date(Date.now() + 5 * 60 * 1000);
+
+        const otpHash = await brcypt.hash(otp, 10);
+
+        const option = {
+            subject: `Password change request verification.`,
+            text: `
+Hello ${name}!,
+
+We received a request to change the email associated with your CareerConnect account.
+
+Your verification code is:
+
+${otp}
+
+This code will expire in 5 minutes.
+
+For your security, please do not share this verification code with anyone. CollabSpace will never ask you to provide your OTP by email, phone, or message.
+
+If you did not request a password reset, you can safely ignore this email. Your account will remain unchanged.
+
+Regards,
+CollabSpace Security Team
+            `
+        }
+        const response=await fetch("https://api.brevo.com/v3/smtp/email", {
+            method:"POST",
+            headers:{
+                "accept":"application/json",
+                "content-type":"application/json",
+                "api-key":process.env.BREVO_API_KEY
+            },
+            body:JSON.stringify({
+                sender:{
+                    name:"CollabSpace Security Team ",
+                    email:process.env.EMAIL_FROM
+                },
+                to:[
+                    {
+                        name:name,
+                        email:enteredEmail
+                    }
+                ],
+                subject:option.subject,
+                textContent:option.text
+            })
+
+        })
+
+        if(!response.ok) {
+            req.session.error="Failed to send otp.Please try again"
+            return res.redirect("/login")
+        }
+
+        await db.getdb().collection("otps").deleteMany({email:enteredEmail});
+        await db.getdb().collection("otps").insertOne({email:enteredEmail,otp:otpHash,expiresAt:expires});
+        
+        req.session.forgotEmail = enteredEmail;
+        req.session.otpSended=true;
+        return res.redirect("/login")
+    }catch (err){
+        req.session.errorPassChange="Failed to send otp.Please try again!";
+        return res.redirect("/login")
+    }
+
+})
+
+app.post("/forgot-password/verify-otp",async(req,res)=>{
+    const data=req.body
+
+    const otp=data.otp?.trim().toString();
+    const email=data.email?.trim().toLowerCase();
+
+    try {
+        if (!email || !otp || !/^\d{6}$/.test(otp)) {
+            req.session.wrongOtp = "Enter a valid 6-digit OTP.";
+            return res.redirect("/login");
+        }
+        const otps=await db.getdb().collection("otps").findOne({email:email});
+        if (!otps) {
+            req.session.wrongOtp = "OTP not found. Please request a new OTP.";
+            return res.redirect("/login");
+        }
+        if (new Date() > otps.expiresAt) {
+
+            await db.getdb().collection("otps").deleteOne({
+                _id: otpData._id
+            });
+
+            req.session.wrongOtp = "OTP has expired. Please request a new one.";
+            return res.redirect("/login");
+        }
+        const {otp:oldOtp}=otps;
+
+        const compare=await brcypt.compare(otp,oldOtp);
+        if(compare) {
+            req.session.verifiedEmail=email
+            req.session.otpVerified=true;
+            return res.redirect("login")
+        }else{
+            req.session.wrongOtp="Enter the correct otp"
+            return res.redirect("login")
+        }
+    }catch(err){
+        console.log("The error in verifyin otp for forgot pass :---",err);
+        req.session.errorPassChange="Something went wrong !"
+        return res.redirect("login")
+    }
+})
+
+app.post("/forgot-password/reset",async (req,res)=>{
+    const data=req.body;
+    const email=data.email?.trim().toLowerCase();
+
+    const newPassword=data.newPassword.trim();
+    const confirmPassword=data.confirmPassword.trim();
+
+    try {
+        if(!newPassword || !confirmPassword){
+            req.session.wrongPass="Enter a valid password"
+            return res.redirect("/login")
+        }
+
+        if(newPassword === confirmPassword ) {
+            const passHash=await brcypt.hash(newPassword,10);
+            const result=await db.getdb().collection("users").updateOne({email:email},{$set:{password:passHash}});
+            if(result.modifiedCount === 0){
+                req.session.errorPassChange="Can't changes password.Please try again";
+                req.session.errorPassChange="Can't changes password.Please try again";
+            }
+            req.session.sucessPassChange="Sucessfully changes password";
+            return res.redirect("/login")
+        }else{
+            req.session.wrongPass="New and Confirm password doesn't match"
+            return res.redirect("/login")
+        }
+    }catch(err){
+        console.log("The error in changinf forgoten password:---",err);
+        req.session.errorPassChange="Can't changes password.Please try again";
+        return res.redirect("/login")
     }
 })
 

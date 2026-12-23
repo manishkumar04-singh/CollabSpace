@@ -131,6 +131,31 @@
                 </div>
 
 
+                <!-- Password Reset Notifications -->
+                
+                <% if (errorPassChange) { %>
+                    <div class="password-notification error-notification">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                
+                        <span>
+                            <%= errorPassChange %>
+                        </span>
+                    </div>
+                    <% } %>
+                
+                
+                <% if (sucessPassChange) { %>
+                    <div class="password-notification success-notification">
+                        <i class="fa-solid fa-circle-check"></i>
+                
+                        <span>
+                            <%= sucessPassChange %>
+                        </span>
+                    </div>
+                    <% } %>
+
+
+
                 <!-- SERVER ERROR -->
 
                 <% if (typeof error !== "undefined" && error) { %>
@@ -185,9 +210,9 @@
                                 Password
                             </label>
 
-                            <a href="/forgot-password">
+                            <button type="button" onclick="openForgetPassModel()">
                                 Forgot password?
-                            </a>
+                            </button>
 
                         </div>
 
@@ -269,6 +294,269 @@
         </section>
 
     </main>
+
+
+    <!-- Forgot Password Modal -->
+    <div class="forgot-modal-overlay" id="forgotPasswordModal">
+    
+        <div class="forgot-modal">
+    
+            <!-- Close Button -->
+            <button type="button" class="forgot-close-btn" id="closeForgotModal">
+                &times;
+            </button>
+    
+            <!-- ========================= -->
+            <!-- STEP 1: ENTER EMAIL -->
+            <!-- ========================= -->
+    
+            <div class="forgot-step active" id="forgotEmailStep">
+    
+                <div class="forgot-icon">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+    
+                <h2>Forgot Password?</h2>
+    
+                <p class="forgot-description">
+                    Don't worry! Enter your registered email address.
+                    We'll send you a verification code to reset your password.
+                </p>
+    
+                <form action="/forgot-password/send-otp" method="POST">
+    
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    
+                    <div class="forgot-input-group">
+                        <label for="forgotEmail">Email Address</label>
+    
+                        <div class="forgot-input-wrapper">
+                            <i class="fa-regular fa-envelope"></i>
+    
+                            <input type="email" id="forgotEmail" name="email" placeholder="Enter your registered email"
+                                required>
+                        </div>
+
+                        <!-- Email Error Message -->
+                        <div class="forgot-error">
+                            <% if (wrongEmail) { %>
+                                <p class="forgot-error-message">
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+                                    <%= wrongEmail %>
+                                </p>
+                                <% } else { %>
+                                    <p class="forgot-error-message"></p>
+                                    <% } %>
+                        </div>
+                    </div>
+    
+                    <p class="forgot-error" id="forgotEmailError"></p>
+    
+                    <button type="submit" class="forgot-submit-btn">
+                        Send Verification Code
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+    
+                </form>
+    
+                <div class="forgot-footer">
+                    Remember your password?
+                    <a href="#" class="back-to-login">Back to Login</a>
+                </div>
+    
+            </div>
+    
+    
+            <!-- ========================= -->
+            <!-- STEP 2: VERIFY OTP -->
+            <!-- ========================= -->
+    
+            <div class="forgot-step" id="forgotOtpStep">
+    
+                <div class="forgot-icon">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                </div>
+    
+                <h2>Verify Your Email</h2>
+    
+                <p class="forgot-description">
+                    We've sent a verification code to your registered email address.
+                    Enter the code below to continue.
+                </p>
+    
+                <form action="/forgot-password/verify-otp" method="POST">
+    
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    
+                    <div class="forgot-input-group">
+                        <label for="forgotOtp">Verification Code</label>
+    
+                        <div class="forgot-input-wrapper">
+                            <i class="fa-solid fa-key"></i>
+    
+                            <input type="text" id="forgotOtp" name="otp" placeholder="Enter 6-digit OTP" maxlength="6"
+                                inputmode="numeric" pattern="[0-9]{6}" required>
+                            
+                            <input type="hidden" name="email" value="<%= forgotEmail || '' %>"  >      
+                        </div>
+
+                        <div class="forgot-error">
+                            <% if (wrongOtp) { %>
+                                <p class="forgot-error-message">
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+                                    <%= wrongOtp %>
+                                </p>
+                                <% } else { %>
+                                    <p class="forgot-error-message"></p>
+                                    <% } %>
+                        </div>
+                    </div>
+    
+                    <p class="forgot-error" id="forgotOtpError"></p>
+    
+                    <button type="submit" class="forgot-submit-btn">
+                        Verify OTP
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+    
+                </form>
+    
+                <div class="forgot-footer">
+                    Didn't receive the code?
+                    <a href="#" id="resendForgotOtp">Resend OTP</a>
+                </div>
+    
+            </div>
+    
+    
+            <!-- ========================= -->
+            <!-- STEP 3: RESET PASSWORD -->
+            <!-- ========================= -->
+    
+            <div class="forgot-step" id="forgotResetStep">
+    
+                <div class="forgot-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+    
+                <h2>Create New Password</h2>
+    
+                <p class="forgot-description">
+                    Your email has been verified. Create a strong new password
+                    for your account.
+                </p>
+    
+                <form action="/forgot-password/reset" method="POST">
+    
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                    <input type="hidden" name="email" value="<%= verifiedEmail %>" >
+    
+                    <div class="forgot-input-group">
+                        <label for="newForgotPassword">New Password</label>
+    
+                        <div class="forgot-input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+    
+                            <input type="password" id="newForgotPassword" name="newPassword"
+                                placeholder="Enter new password" required minlength="8">
+    
+                            <i class="fa-regular fa-eye password-toggle" data-target="newForgotPassword"></i>
+                        </div>
+                    </div>
+    
+                    <div class="forgot-input-group">
+                        <label for="confirmForgotPassword">Confirm Password</label>
+    
+                        <div class="forgot-input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+    
+                            <input type="password" id="confirmForgotPassword" name="confirmPassword"
+                                placeholder="Confirm new password" required minlength="8">
+    
+                            <i class="fa-regular fa-eye password-toggle" data-target="confirmForgotPassword"></i>
+                        </div>
+
+                        <% if (wrongPass) { %>
+                            <p class="forgot-error-message">
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                                <%= wrongPass %>
+                            </p>
+                            <% } else { %>
+                                <p class="forgot-error-message"></p>
+                                <% } %>
+                    </div>
+    
+                    <p class="forgot-error" id="forgotPasswordError"></p>
+    
+                    <button type="submit" class="forgot-submit-btn">
+                        Reset Password
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+    
+                </form>
+    
+            </div>
+    
+        </div>
+    
+    </div>
+
+    <script>
+        
+        const forgotPasswordModal=document.getElementById("forgotPasswordModal");
+        const forgotEmailStep=document.getElementById("forgotEmailStep");
+        const forgotOtpStep=document.getElementById("forgotOtpStep");
+        const forgotResetStep=document.getElementById("forgotResetStep");
+    
+        function openForgetPassModel() {
+            forgotPasswordModal.classList.add("active");
+            forgotEmailStep.classList.add("active");
+            forgotOtpStep.classList.remove("active");
+            forgotResetStep.classList.remove("active");
+            document.body.style.overflow="hidden"
+        }
+
+        function closeForgetPassModel() {
+            forgotPasswordModal.classList.remove("active");
+            forgotEmailStep.classList.remove("active");
+            forgotOtpStep.classList.remove("active");
+            forgotResetStep.classList.remove("active");
+            document.body.style.overflow=""
+        }
+
+        function openVerifyOtpModel(){
+            forgotPasswordModal.classList.add("active");
+            forgotEmailStep.classList.remove("active");
+            forgotOtpStep.classList.add("active");
+            forgotResetStep.classList.remove("active");
+            document.body.style.overflow="hidden"
+        }
+
+        document.addEventListener("keydown",(e)=>{
+            if(e.key === "Escape") {
+                closeForgetPassModel();
+            }
+        })
+
+        <% if (wrongEmail) { %>
+            openForgetPassModel();
+        <% } %>
+        
+        <% if(otpSended || wrongOtp) { %>
+            openVerifyOtpModel()
+        <% } %>
+
+        <% if(otpVerified) { %>
+            forgotPasswordModal.classList.add("active");
+            forgotEmailStep.classList.remove("active");
+            forgotOtpStep.classList.remove("active");
+            forgotResetStep.classList.add("active");
+            document.body.style.overflow="hidden"
+        <% } %>
+        
+    </script>
+
 
 </body>
 
