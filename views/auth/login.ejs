@@ -302,7 +302,7 @@
         <div class="forgot-modal">
     
             <!-- Close Button -->
-            <button type="button" class="forgot-close-btn" id="closeForgotModal">
+            <button type="button" class="forgot-close-btn" id="closeForgotModal" onclick="closeForgetPassModel()">
                 &times;
             </button>
     
@@ -532,6 +532,8 @@
             forgotResetStep.classList.remove("active");
             document.body.style.overflow="hidden"
         }
+
+        
 
         document.addEventListener("keydown",(e)=>{
             if(e.key === "Escape") {
