@@ -676,7 +676,7 @@ app.post("/forgot-password/send-otp",async (req,res)=>{
 
         if (!user) {
             req.session.wrongEmail = "Enter correct email linked to this account.";
-            return res.redirect("/login");
+            return res.redirect("/");
         }
 
         const { name } = user;
