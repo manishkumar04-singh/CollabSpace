@@ -568,7 +568,7 @@ app.post("/register",registerLimiter,async (req,res) => {
             return res.redirect("/register");
         }
         
-        res.redirect("/login")
+        res.redirect("/")
 
     } catch(error) {
         console.error("Registration error:", error);
@@ -578,7 +578,7 @@ app.post("/register",registerLimiter,async (req,res) => {
     }
 })
 
-app.get("/login",(req,res)=>{
+app.get("/",(req,res)=>{
     const error=req.session.error || null;
     const wrongEmail=req.session.wrongEmail || null;
     const otpSended=req.session.otpSended || null;
@@ -604,11 +604,11 @@ app.get("/login",(req,res)=>{
         wrongEmail,wrongOtp,otpSended,forgotEmail,errorPassChange,sucessPassChange,wrongPass,verifiedEmail,otpVerified
     });
 })
-app.post("/login",loginLimiter,async (req,res)=>{
+app.post("/",loginLimiter,async (req,res)=>{
     const data=req.body;
     if (!(data.email && data.password)){
         req.session.error="Fill the field Properly";
-        return res.redirect("/login");
+        return res.redirect("/");
     }
     const details={
         email:data.email.trim().toLowerCase(),
@@ -618,7 +618,7 @@ app.post("/login",loginLimiter,async (req,res)=>{
     const user=await db.getdb().collection("users").findOne({email:details.email});
     if(!user){
         req.session.error="Invalid email";
-        return res.redirect("/login");
+        return res.redirect("/");
     }
 
     const {password,_id}=user;
@@ -654,7 +654,7 @@ app.post("/login",loginLimiter,async (req,res)=>{
         });
     }else{
         req.session.error="Invalid password."
-        return res.redirect("/login");
+        return res.redirect("/");
     }
 })
 app.post("/forgot-password/send-otp",async (req,res)=>{
@@ -666,7 +666,7 @@ app.post("/forgot-password/send-otp",async (req,res)=>{
 
     if (!enteredEmail) {
         req.session.error = "Please enter your email address.";
-        return res.redirect("/login");
+        return res.redirect("/");
     }
 
     
@@ -733,7 +733,7 @@ CollabSpace Security Team
 
         if(!response.ok) {
             req.session.error="Failed to send otp.Please try again"
-            return res.redirect("/login")
+            return res.redirect("/")
         }
 
         await db.getdb().collection("otps").deleteMany({email:enteredEmail});
@@ -741,10 +741,10 @@ CollabSpace Security Team
         
         req.session.forgotEmail = enteredEmail;
         req.session.otpSended=true;
-        return res.redirect("/login")
+        return res.redirect("/")
     }catch (err){
         req.session.errorPassChange="Failed to send otp.Please try again!";
-        return res.redirect("/login")
+        return res.redirect("/")
     }
 
 })
@@ -759,13 +759,13 @@ app.post("/forgot-password/verify-otp",async(req,res)=>{
         if (!email || !otp || !/^\d{6}$/.test(otp)) {
             req.session.forgotEmail=email;
             req.session.wrongOtp = "Enter a valid 6-digit OTP.";
-            return res.redirect("/login");
+            return res.redirect("/");
         }
         const otps=await db.getdb().collection("otps").findOne({email:email});
         if (!otps) {
             req.session.forgotEmail=email;
             req.session.wrongOtp = "OTP not found. Please request a new OTP.";
-            return res.redirect("/login");
+            return res.redirect("/");
         }
         if (new Date() > otps.expiresAt) {
 
@@ -774,7 +774,7 @@ app.post("/forgot-password/verify-otp",async(req,res)=>{
             });
 
             req.session.wrongOtp = "OTP has expired. Please request a new one.";
-            return res.redirect("/login");
+            return res.redirect("/");
         }
         const {otp:oldOtp}=otps;
 
@@ -782,16 +782,16 @@ app.post("/forgot-password/verify-otp",async(req,res)=>{
         if(compare) {
             req.session.verifiedEmail=email
             req.session.otpVerified=true;
-            return res.redirect("/login")
+            return res.redirect("/")
         }else{
             req.session.forgotEmail=email;
             req.session.wrongOtp="Enter the correct otp"
-            return res.redirect("/login")
+            return res.redirect("/")
         }
     }catch(err){
         console.log("The error in verifyin otp for forgot pass :---",err);
         req.session.errorPassChange="Something went wrong !"
-        return res.redirect("/login")
+        return res.redirect("/")
     }
 })
 
@@ -806,7 +806,7 @@ app.post("/forgot-password/reset",async (req,res)=>{
         if(!newPassword || !confirmPassword){
             req.session.verifiedEmail=email
             req.session.wrongPass="Enter a valid password"
-            return res.redirect("/login")
+            return res.redirect("/")
         }
 
         if(newPassword === confirmPassword ) {
@@ -817,16 +817,16 @@ app.post("/forgot-password/reset",async (req,res)=>{
                 req.session.errorPassChange="Can't changes password.Please try again";
             }
             req.session.sucessPassChange="Sucessfully changes password";
-            return res.redirect("/login")
+            return res.redirect("/")
         }else{
             req.session.verifiedEmail=email
             req.session.wrongPass="New and Confirm password doesn't match"
-            return res.redirect("/login")
+            return res.redirect("/")
         }
     }catch(err){
         console.log("The error in changinf forgoten password:---",err);
         req.session.errorPassChange="Can't changes password.Please try again";
-        return res.redirect("/login")
+        return res.redirect("/")
     }
 })
 
@@ -846,6 +846,7 @@ app.get("/logout",async (req,res)=>{
             })
         })
         await db.getdb().collection("activeSessions").deleteOne({sessionId:currentSessionId})
+        return res.redirect("/")
     }catch (err) {
         console.log("The error in logout is:---",err);
     }
@@ -2866,9 +2867,7 @@ app.post("/settings/sessions/revoke-others",Auth,async (req,res)=>{
     }
 })
 
-app.get("/",Auth,(req,res)=>{
-    return res.redirect("/login");
-})
+
 
 app.use((req, res, next) => {
     res.status(404).render("errors/404");
