@@ -6,6 +6,7 @@ const { RedisStore } = require("connect-redis");
 const { createAdapter } = require("@socket.io/redis-adapter");
 
 const { Server } = require("socket.io");
+const crypto=require("crypto");
 const path=require("path");
 const express=require("express");
 const http = require("http");
@@ -589,16 +590,15 @@ app.get("/",(req,res)=>{
     const wrongPass=req.session.wrongPass || null
     const verifiedEmail=req.session.verifiedEmail || null;
     const otpVerified=req.session.otpVerified || null;
-    delete req.session.otpVerified ;
+
     delete req.session.wrongEmail;
     delete req.session.otpSended ;
-    delete req.session.forgotEmail
     delete req.session.error;
     delete req.session.wrongOtp;
     delete req.session.errorPassChange;
     delete req.session.sucessPassChange
     delete req.session.wrongPass ;
-    delete req.session.verifiedEmail
+
 
     res.render("auth/login",{error:error,
         wrongEmail,wrongOtp,otpSended,forgotEmail,errorPassChange,sucessPassChange,wrongPass,verifiedEmail,otpVerified
@@ -681,7 +681,7 @@ app.post("/forgot-password/send-otp",async (req,res)=>{
 
         const { name } = user;
 
-        const otp = Math.floor((Math.random() * 100000) + 900000).toString();
+        const otp = crypto.randomInt(100000, 1000000).toString();
         const expires = new Date(Date.now() + 5 * 60 * 1000);
 
         const otpHash = await brcypt.hash(otp, 10);
@@ -796,6 +796,16 @@ app.post("/forgot-password/verify-otp",async(req,res)=>{
 })
 
 app.post("/forgot-password/reset",async (req,res)=>{
+    if (
+        !req.session.otpVerified ||
+        !req.session.verifiedEmail ||
+        req.session.verifiedEmail !== email
+    ) {
+        return res.status(403).send("Unauthorized password reset request.");
+    }
+    delete req.session.otpVerified;
+    delete req.session.verifiedEmail;
+    delete req.session.forgotEmail;
     const data=req.body;
     const email=data.email?.trim().toLowerCase();
 
