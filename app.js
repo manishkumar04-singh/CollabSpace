@@ -1731,7 +1731,7 @@ ${yourName}
     const sockets = await io.in(roomName).fetchSockets();
 
     for (const socket of sockets) {
-        if (socket.data.userId?.toString() === mId.toString()) {
+        if (socket.data.userId?.toString() === uId.toString()) {
             await socket.leave(roomName);
         }
     }
