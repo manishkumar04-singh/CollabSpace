@@ -1600,9 +1600,9 @@ app.post("/workspace/:id/project/:idd/member/add",Auth,checkObjectId,async (req,
             text: `
 Hello ${name}!,
 
-I’m letting you know that you’ve been added to the [Project Name] project team. 
+I’m letting you know that you’ve been added to the ${project.name} project team. 
 
-We’ll be collaborating on [brief goal/milestone], and your main point of contact for scope or scheduling is [Name].
+We’ll be collaborating on [brief goal/milestone].
 
 Please check your access to [Tool/Folder/Repo], and let me know if anything needs adjusting. 
 
@@ -1667,10 +1667,16 @@ app.post("/workspace/:id/project/:idd/remove/member",Auth,checkObjectId,async (r
         }
     }
 
-    if(!hasAccess){
-        return res.status(403).send("Acsess Denied.")
+    if(!ownerShip){
+        req.session.popMsg="Only owner can remove member.";
+        return res.redirect("/workspace/"+wId+"/project/"+pId);
+        
     }
+    const user=await db.getdb().collection("users").findOne({_id:uId});
+    const {name:yourName}=user;
 
+    const invitedUser=await db.getdb().collection("users").findOne({_id:userid})
+    const {name}=invitedUser
     const {modifiedCount} =await db.getdb().collection("projects").updateOne({_id:pId,workspaceId:wId},{
         $pull:{
             members:{userId:userid}
@@ -1680,6 +1686,45 @@ app.post("/workspace/:id/project/:idd/remove/member",Auth,checkObjectId,async (r
         req.session.popMsg="Unable to remove member."
         return res.redirect("/workspace/"+wId+"/project/"+pId);
     }
+
+    const option = {
+            subject: `Removed from [Project Name]`,
+            text: `
+Hello ${name}!,
+
+Letting you know that you’ve been removed from [Project Name], so you won’t receive further notifications or updates from the project board and channels.
+
+If this was done in error or you still need access to any specific files, just reply here or reach out to [Contact Name].
+
+Best,
+By workspace owner,
+${yourName}
+            `
+        }
+
+    
+    await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: {
+            "accept": "application/json",
+            "api-key": process.env.BREVO_API_KEY,
+            "content-type": "application/json"
+        },
+        body: JSON.stringify({
+            sender: {
+                name: "Collabspace Team",
+                email: process.env.EMAIL_FROM
+            },
+            to: [
+                {
+                    name: name,
+                    email: email,
+                }
+            ],
+            subject: option.subject,
+            textContent: option.text
+        })
+    })
 
     const roomName = `project${pId}`;
 
