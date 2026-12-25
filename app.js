@@ -1676,7 +1676,7 @@ app.post("/workspace/:id/project/:idd/remove/member",Auth,checkObjectId,async (r
     const {name:yourName}=user;
 
     const invitedUser=await db.getdb().collection("users").findOne({_id:userid})
-    const {name}=invitedUser
+    const {name,email}=invitedUser
     const {modifiedCount} =await db.getdb().collection("projects").updateOne({_id:pId,workspaceId:wId},{
         $pull:{
             members:{userId:userid}
