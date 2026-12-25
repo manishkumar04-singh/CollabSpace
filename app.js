@@ -1611,32 +1611,30 @@ ${yourName}
             `
         }
 
-    try {
-        await fetch("https://api.brevo.com/v3/smtp/email",{
-            method:"POST",
-            headers:{
-                "accept":"application/json",
-                "api-key":process.env.BREVO_API_KEY,
-                "content-type":"application/json"
+    
+    await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: {
+            "accept": "application/json",
+            "api-key": process.env.BREVO_API_KEY,
+            "content-type": "application/json"
+        },
+        body: JSON.stringify({
+            sender: {
+                name: "Collabspace Team",
+                email: process.env.EMAIL_FROM
             },
-            body:JSON.stringify({
-                sender:{
-                    name:"Collabspace Team",
-                    email:email
-                },
-                to:[
-                    {
-                        name:name,
-                        email:process.env.EMAIL_FROM,
-                    }
-                ],
-                subject:option.subject,
-                textContent:option.text
-            })
+            to: [
+                {
+                    name: name,
+                    email: email,
+                }
+            ],
+            subject: option.subject,
+            textContent: option.text
         })
-    }catch(err) {
-        console.log("Error in sending mail for adding project member is :--",err);
-    }
+    })
+    
 
     req.session.popMsg="Member succesfully added."
     
