@@ -490,6 +490,7 @@ const { parse } = require("nodemailer/lib/shared/url.js");
 const { resolve } = require("dns");
 const { rejects } = require("assert");
 const { json } = require("stream/consumers");
+const { stringify } = require("querystring");
 
 const {
     generateToken,
@@ -1578,6 +1579,10 @@ app.post("/workspace/:id/project/:idd/member/add",Auth,checkObjectId,async (req,
     
 
     const user=await db.getdb().collection("users").findOne({_id:uId});
+    const {name:yourName}=user;
+
+    const invitedUser=await db.getdb().collection("users").findOne({_id:userid});
+    const {name,email}=invitedUser;
 
     const {modifiedCount}= await db.getdb().collection("projects").updateOne({_id:pId,workspaceId:wId},{$push:{members:{
         userId:userid,addedAt:new Date()
@@ -1589,6 +1594,49 @@ app.post("/workspace/:id/project/:idd/member/add",Auth,checkObjectId,async (req,
     }
 
     await db.getdb().collection("activities").insertOne({workspaceId:wId,userId:uId,action:"Member added to project",entityType:"Project",entityId:pId,createdAt:new Date()})
+
+    const option = {
+            subject: `Welcome to the ${project.name} team`,
+            text: `
+Hello ${name}!,
+
+I’m letting you know that you’ve been added to the [Project Name] project team. 
+
+We’ll be collaborating on [brief goal/milestone], and your main point of contact for scope or scheduling is [Name].
+
+Please check your access to [Tool/Folder/Repo], and let me know if anything needs adjusting. 
+
+Regards,
+${yourName}
+            `
+        }
+
+    try {
+        await fetch("https://api.brevo.com/v3/smtp/email",{
+            method:"POST",
+            headers:{
+                "accept":"application/json",
+                "api-key":process.env.BREVO_API_KEY,
+                "content-type":"application/json"
+            },
+            body:JSON.stringify({
+                sender:{
+                    name:"Collabspace Team",
+                    email:email
+                },
+                to:[
+                    {
+                        name:name,
+                        email:process.env.EMAIL_FROM,
+                    }
+                ],
+                subject:option.subject,
+                textContent:option.text
+            })
+        })
+    }catch(err) {
+        console.log("Error in sending mail for adding project member is :--",err);
+    }
 
     req.session.popMsg="Member succesfully added."
     
